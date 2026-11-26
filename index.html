@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocolo Sofá Novo™ – Limpe seu Sofá em Casa em 20 Minutos sem Máquina Cara</title>
+  <meta name="description" content="Guia digital passo a passo para limpar e tirar manchas do seu sofá em casa em 20 minutos, sem encharcar a espuma e com secagem em até 2 horas.">
+
+  <!-- Preconnect leve para fontes e capa do vídeo (sem carregar JS pesado do YouTube antes do clique) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="dns-prefetch" href="https://www.youtube.com">
+
+  <!-- =========================================================
+       META PIXEL CODE (Facebook Ads)
+       Pixel ID Oficial Ativo: 1428548336100912
+       Rastreamento limpo: PageView + ViewContent na página.
+       InitiateCheckout oficial dispara apenas dentro da Cakto.
+       ========================================================= -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    const META_PIXEL_ID = '1428548336100912';
+    fbq('init', '1428548336100912');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+      content_name: 'Protocolo Sofa Novo',
+      value: 37.00,
+      currency: 'BRL'
+    });
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=1428548336100912&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0F172A;
+      background: #F5F8F8;
+      line-height: 1.62;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    /* ===== PALETTE TOKENS ===== */
+    :root {
+      --bg-soft:       #F5F8F8;
+      --bg-card:       #FFFFFF;
+      --slate:         #0F2933;
+      --slate-deep:    #081A21;
+      --teal:          #0D9488;
+      --teal-light:    #2DD4BF;
+      --teal-soft:     #CCFBF1;
+      --verde:         #15803D;
+      --verde-top:     #16A34A;
+      --verde-borda:   #14532D;
+      --alerta:        #B91C1C;
+      --alerta-soft:   #FEF2F2;
+      --texto:         #0F172A;
+      --texto-muted:   #475569;
+      --sombra:        0 6px 24px rgba(15, 41, 51, .07);
+      --sombra-hover:  0 12px 36px rgba(15, 41, 51, .13);
+      --radius:        16px;
+      --radius-sm:     10px;
+    }
+
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--slate); }
+    h1 { font-weight: 800; }
+    h2 { font-weight: 800; }
+    h3 { font-weight: 700; }
+
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 18px; }
+    .section   { padding: 56px 0; }
+    .text-center { text-align: center; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes pulse-cta-green {
+      0%, 100% { box-shadow: 0 6px 24px rgba(22, 163, 74, .38), 0 0 0 0 rgba(22, 163, 74, .5); }
+      50%      { box-shadow: 0 8px 30px rgba(22, 163, 74, .52), 0 0 0 12px rgba(22, 163, 74, 0); }
+    }
+    @keyframes unmute-pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.03); }
+    }
+    @keyframes thumb-breathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.04); }
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fade-up .45s ease-out both; }
+
+    /* ===== TOP ALERT BAR ===== */
+    .top-bar {
+      background: var(--slate-deep);
+      color: #CCFBF1;
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      letter-spacing: .02em;
+    }
+    .top-bar strong { color: #2DD4BF; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 26px 16px 42px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .14) 0%, transparent 62%),
+        linear-gradient(180deg, #FFFFFF 0%, #F5F8F8 100%);
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 44px 20px 56px; }
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(13, 148, 136, .32);
+      color: #0F766E;
+      font-size: .73rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.46rem, 4.3vw, 2.38rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+    }
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: clamp(.92rem, 2.3vw, 1.08rem);
+      color: var(--texto-muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.55;
+    }
+
+    /* ===== VIDEO POCKET VSL (LITE FACADE VERTICAL 9:16) ===== */
+    .vsl-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 18px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(15, 41, 51, .22);
+      border: 2px solid rgba(13, 148, 136, .48);
+      background: #081A21;
+    }
+    @media (min-width: 768px) {
+      .vsl-wrapper { max-width: 340px; margin-bottom: 24px; }
+    }
+    .vsl-ratio {
+      position: relative;
+      padding-bottom: 177.78%;
+      background: #081A21;
+      overflow: hidden;
+    }
+    .vsl-ratio iframe,
+    .vsl-thumb {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .vsl-thumb {
+      object-fit: cover;
+      animation: thumb-breathe 6s ease-in-out infinite;
+    }
+
+    /* ===== SMART UNMUTE / PLAY OVERLAY ===== */
+    .vsl-unmute-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: radial-gradient(circle at center, rgba(8, 26, 33, .22) 0%, rgba(8, 26, 33, .62) 100%);
+      cursor: pointer;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .vsl-unmute-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .vsl-unmute-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #CCFBF1 45%, #99F6E4 100%);
+      color: var(--slate-deep);
+      border: 2.5px solid #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 100px;
+      box-shadow: 0 0 28px rgba(45, 212, 191, .8), 0 8px 24px rgba(0,0,0,.5);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      text-align: left;
+      animation: unmute-pulse 1.8s infinite ease-in-out;
+      width: 100%;
+      max-width: 280px;
+    }
+    .vsl-unmute-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--slate) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vsl-unmute-content {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .vsl-unmute-alert {
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      color: #0F766E;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .vsl-unmute-title {
+      font-size: .92rem;
+      font-weight: 900;
+      color: var(--slate-deep);
+      text-transform: uppercase;
+    }
+    .vsl-unmute-sub {
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--texto-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== FAIXA DE PROVA RÁPIDA ===== */
+    .hero-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 580px;
+      margin: 0 auto 20px;
+    }
+    .proof-pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 148, 136, .26);
+      border-radius: 12px;
+      padding: 10px 6px;
+      box-shadow: 0 3px 10px rgba(15, 41, 51, .05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+    .proof-pill-top {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--texto-muted);
+      text-transform: uppercase;
+    }
+    .proof-pill-main {
+      font-size: .85rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+    @media (min-width: 640px) {
+      .proof-pill { padding: 12px 14px; }
+      .proof-pill-main { font-size: .95rem; }
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .btn-cta {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(.96rem, 2.6vw, 1.12rem);
+      padding: 17px 24px;
+      border: none;
+      border-bottom: 4px solid var(--verde-borda);
+      border-radius: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: .01em;
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+      transition: transform .18s ease, filter .2s ease;
+      animation: pulse-cta-green 2.2s infinite;
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.05);
+    }
+    .btn-cta:active {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+    .btn-cta-sub {
+      display: block;
+      font-size: .74rem;
+      font-weight: 600;
+      opacity: .94;
+      margin-top: 3px;
+    }
+    .cta-note {
+      display: block;
+      margin-top: 10px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--texto-muted);
+    }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar {
+      background: var(--slate);
+      padding: 14px 16px;
+      text-align: center;
+      color: rgba(255,255,255,.94);
+      font-size: .82rem;
+      font-weight: 500;
+      display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; align-items: center;
+    }
+    .trust-bar span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-bar svg { width: 16px; height: 16px; fill: var(--teal-light); flex-shrink: 0; }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-label {
+      display: inline-block;
+      font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.45rem, 3.8vw, 2.1rem);
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .section-desc {
+      color: var(--texto-muted);
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: clamp(.92rem, 2.2vw, 1.02rem);
+    }
+
+    /* ===== SEÇÃO PROBLEMA OCULTO ===== */
+    .alert-grid {
+      display: grid;
+      gap: 18px;
+      text-align: left;
+    }
+    @media (min-width: 768px) {
+      .alert-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .alert-card {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--alerta);
+    }
+    .alert-tag {
+      display: inline-block;
+      background: var(--alerta-soft);
+      color: var(--alerta);
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .alert-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--slate);
+    }
+    .alert-card p {
+      font-size: .9rem;
+      color: var(--texto-muted);
+    }
+
+    /* ===== SEÇÃO CRONOGRAMA DE 20 MINUTOS ===== */
+    .steps-section {
+      background: #FFFFFF;
+    }
+    .steps-grid {
+      display: grid;
+      gap: 20px;
+      text-align: left;
+    }
+    @media (min-width: 768px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step-card {
+      background: var(--bg-soft);
+      border: 1px solid rgba(13, 148, 136, .22);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: .85rem;
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: .9rem;
+      color: var(--texto-muted);
+    }
+
+    /* ===== DELIVERABLES & BONUS (DARK SLATE) ===== */
+    .deliverables-section {
+      background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%);
+      color: #FFFFFF;
+    }
+    .deliverables-section .section-label { color: var(--teal-light); }
+    .deliverables-section .section-title { color: #FFFFFF; }
+    .deliverables-section .section-desc  { color: rgba(255,255,255,.82); }
+
+    .benefit-grid { display: grid; gap: 16px; text-align: left; }
+    @media (min-width: 640px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
+
+    .benefit-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius-sm);
+      padding: 20px 18px;
+    }
+    .benefit-item--bonus {
+      border-color: rgba(45, 212, 191, .45);
+      background: rgba(13, 148, 136, .16);
+    }
+    .benefit-check {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--verde-top);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .benefit-check svg { width: 16px; height: 16px; fill: #fff; }
+    .benefit-item h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; font-size: .96rem;
+      color: var(--teal-light);
+      margin-bottom: 4px;
+    }
+    .benefit-item p { color: rgba(255,255,255,.86); font-size: .88rem; }
+
+    /* ===== PROVA SOCIAL (AVALIAÇÕES VERIFICADAS) ===== */
+    .reviews-section {
+      background: #FFFFFF;
+    }
+    .reviews-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F0FDF4;
+      border: 1px solid rgba(22, 163, 74, .28);
+      color: var(--verde);
+      font-size: .82rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .reviews-grid {
+      display: grid;
+      gap: 18px;
+      text-align: left;
+    }
+    @media (min-width: 768px) {
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .review-card {
+      background: var(--bg-soft);
+      border: 1px solid rgba(13, 148, 136, .2);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-stars {
+      color: #F59E0B;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .review-text {
+      font-size: .9rem;
+      color: var(--texto);
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 41, 51, .08);
+      font-size: .8rem;
+    }
+    .review-author strong {
+      display: block;
+      color: var(--slate);
+    }
+    .review-author span {
+      color: var(--texto-muted);
+      font-size: .74rem;
+    }
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(22, 163, 74, .12);
+      color: var(--verde);
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ===== COMPARATIVO + OFERTA ===== */
+    .price-section {
+      background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .1) 0%, transparent 60%), var(--bg-soft);
+    }
+    .compare-box {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      display: grid;
+      gap: 14px;
+      text-align: left;
+    }
+    @media (min-width: 640px) {
+      .compare-box { grid-template-columns: 1fr 1fr; }
+    }
+    .compare-col {
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      border: 1px solid #CBD5E1;
+    }
+    .compare-col--win {
+      border: 2px solid var(--verde-top);
+      background: #F0FDF4;
+    }
+    .compare-col h4 {
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+      color: var(--texto-muted);
+    }
+    .compare-col--win h4 { color: var(--verde); }
+    .compare-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--alerta);
+      margin-bottom: 8px;
+    }
+    .compare-col--win .compare-price { color: var(--verde); }
+    .compare-col ul {
+      list-style: none;
+      font-size: .86rem;
+      color: var(--texto-muted);
+    }
+    .compare-col li { margin-bottom: 5px; }
+
+    .price-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      box-shadow: 0 12px 44px rgba(15, 41, 51, .12);
+      border: 2px solid rgba(13, 148, 136, .38);
+      text-align: center;
+    }
+    .price-old {
+      font-size: 1rem; color: var(--texto-muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .price-new {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3rem, 8vw, 4.1rem);
+      font-weight: 800;
+      color: var(--slate);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .price-tag {
+      display: inline-block;
+      background: rgba(21, 128, 61, .12);
+      color: var(--verde);
+      font-weight: 800; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 22px;
+    }
+
+    /* ===== GUARANTEE & FAQ ===== */
+    .guarantee {
+      display: flex; gap: 18px; align-items: center;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--sombra);
+      border-left: 5px solid var(--verde-top);
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: left;
+    }
+    @media (max-width: 640px) {
+      .guarantee { flex-direction: column; text-align: center; }
+    }
+    .guarantee-badge {
+      flex-shrink: 0;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde) 0%, var(--verde-top) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .guarantee-badge svg { width: 30px; height: 30px; fill: #fff; }
+    .guarantee h3 { font-size: 1.05rem; color: var(--verde); margin-bottom: 6px; }
+    .guarantee p { font-size: .9rem; color: var(--texto-muted); }
+
+    .faq-list { max-width: 680px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid #CBD5E1; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%;
+      background: none; border: none;
+      padding: 18px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: .98rem; font-weight: 700;
+      color: var(--slate);
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      text-align: left;
+    }
+    .faq-q::after {
+      content: '+';
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--teal);
+      transition: transform .3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .3s;
+      color: var(--texto-muted);
+      font-size: .92rem;
+      text-align: left;
+    }
+    .faq-item.open .faq-a {
+      max-height: 320px;
+      padding-bottom: 18px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--slate-deep);
+      color: rgba(255,255,255,.72);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: .78rem;
+    }
+    footer a { color: rgba(255,255,255,.88); text-decoration: underline; }
+
+    /* ===== STICKY MOBILE CTA BAR ===== */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #FFFFFF;
+      border-top: 2px solid rgba(13, 148, 136, .35);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 -4px 20px rgba(15, 41, 51, .14);
+      z-index: 9990;
+      transform: translateY(100%);
+      transition: transform .3s ease;
+    }
+    .mobile-sticky-bar.visible { transform: translateY(0); }
+    @media (min-width: 768px) {
+      .mobile-sticky-bar { display: none !important; }
+    }
+    .sticky-price-info { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .sticky-price-label { font-size: .68rem; font-weight: 700; color: var(--texto-muted); text-transform: uppercase; }
+    .sticky-price-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--slate); }
+    .sticky-btn {
+      background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
+      color: #FFFFFF;
+      font-weight: 800; font-size: .82rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      border-bottom: 3px solid var(--verde-borda);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== WHATSAPP FLOATING BUTTON ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 78px; right: 16px;
+      background-color: #25D366;
+      color: white;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
+      z-index: 9999;
+      transition: transform .3s ease;
+    }
+    @media (min-width: 768px) {
+      .whatsapp-float { bottom: 24px; right: 24px; width: 60px; height: 60px; }
+    }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
+    .whatsapp-float:hover { transform: scale(1.08); color: white; }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  🛋️ <strong>Protocolo Sofá Novo™</strong> · Cronograma caseiro de 20 minutos para deixar seu sofá limpo e cheiroso
+</div>
+
+<!-- =========================================================
+     HERO SECTION (PRIMEIRA DOBRA + LITE POCKET VSL VERTICAL)
+     ========================================================= -->
+<section class="hero" id="hero-top">
+  <div class="hero-inner fade-up">
+    <div class="hero-badge">
+      ✨ Sem máquina cara · Sem encharcar o sofá
+    </div>
+
+    <h1>
+      Limpe e tire as manchas do seu sofá em casa em <span>20 minutos</span>, economize até R$&nbsp;250 e deixe ele seco em <span>2 horas</span>
+    </h1>
+
+    <p class="hero-sub">
+      Assista ao vídeo rápido abaixo e veja como tirar sujeira encrostada, gordura dos braços e manchas usando itens baratos de mercado — <strong>sem deixar mancha amarelada em volta nem cheiro de cachorro molhado</strong>.
+    </p>
+
+    <!-- POCKET VSL – Carregamento Instantâneo (Lite Facade 9:16) -->
+    <div class="vsl-wrapper">
+      <div class="vsl-ratio" id="vsl-container">
+        <img
+          id="vsl-thumb"
+          class="vsl-thumb"
+          src="https://i.ytimg.com/vi/DX6ueuWQiM0/maxresdefault.jpg"
+          alt="Protocolo Sofá Novo – Vídeo Explicativo"
+          fetchpriority="high"
+        >
+
+        <!-- BOTÃO DE INICIAR COM SOM (CARREGA O PLAYER SOMENTE NO TOQUE) -->
+        <div class="vsl-unmute-overlay" id="vsl-unmute-overlay" onclick="iniciarVideoVSL()">
+          <button class="vsl-unmute-btn" id="vsl-unmute-btn" type="button" aria-label="Assistir vídeo com som">
+            <span class="vsl-unmute-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+            </span>
+            <span class="vsl-unmute-content">
+              <span class="vsl-unmute-alert">🔊 VÍDEO RÁPIDO · 90 SEGUNDOS</span>
+              <span class="vsl-unmute-title">TOQUE PARA OUVIR</span>
+              <span class="vsl-unmute-sub">Ver o cronograma de 20 minutos</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAIXA DE PROVA RÁPIDA -->
+    <div class="hero-proof-strip">
+      <div class="proof-pill">
+        <span class="proof-pill-top">Cronograma</span>
+        <span class="proof-pill-main">20 Minutos</span>
+      </div>
+      <div class="proof-pill">
+        <span class="proof-pill-top">Economia</span>
+        <span class="proof-pill-main">Até R$ 250</span>
+      </div>
+      <div class="proof-pill">
+        <span class="proof-pill-top">Secagem</span>
+        <span class="proof-pill-main">Em até 2h</span>
+      </div>
+    </div>
+
+    <!-- CTA ABAIXO DO VÍDEO -->
+    <div id="cta-hero-wrapper">
+      <a href="#oferta" class="btn-cta js-checkout-link" id="cta-hero">
+        QUERO O PROTOCOLO SOFÁ NOVO POR R$&nbsp;37
+        <span class="btn-cta-sub">Guia digital completo · Acesso imediato no WhatsApp e E-mail</span>
+      </a>
+      <small class="cta-note">🔒 Compra 100% segura · Garantia incondicional de 7 dias</small>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span>
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+    Sem Manchar o Tecido
+  </span>
+  <span>
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    Sem Máquina Extratora Cara
+  </span>
+  <span>
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10z"/></svg>
+    Acesso Imediato no WhatsApp
+  </span>
+</div>
+
+<!-- =========================================================
+     SEÇÃO 2 – POR QUE RECEITAS CASEIRAS MANCHAM O SOFÁ
+     ========================================================= -->
+<section class="section">
+  <div class="container text-center">
+    <span class="section-label">O que ninguém te explica</span>
+    <h2 class="section-title">Por que passar pano úmido ou vinagre com bicarbonato piora a mancha?</h2>
+    <p class="section-desc">
+      Quando você tenta limpar um sofá do jeito errado, acontecem três coisas que estragam a aparência do tecido:
+    </p>
+
+    <div class="alert-grid">
+      <div class="alert-card">
+        <span class="alert-tag">Erro 1 · Mancha em Volta</span>
+        <h3>Esfregar Só o Lugar da Mancha</h3>
+        <p>Molhar só um pedacinho empurra a sujeira para dentro e, quando seca, a marca escura sobe para as bordas formando aquele contorno amarelado feio.</p>
+      </div>
+      <div class="alert-card">
+        <span class="alert-tag">Erro 2 · Cheiro Ruim</span>
+        <h3>Encharcar a Espuma de Dentro</h3>
+        <p>Jogar água demais deixa o interior do sofá molhado por vários dias, criando mofo e aquele cheiro forte de cachorro molhado na sala inteira.</p>
+      </div>
+      <div class="alert-card">
+        <span class="alert-tag">Erro 3 · Tecido Áspero</span>
+        <h3>Usar Sabão Comum ou Receita Forte</h3>
+        <p>Detergente de cozinha, sabão em pó ou excesso de bicarbonato deixam o tecido duro e fazem grudar ainda mais poeira nos dias seguintes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 3 – O CRONOGRAMA DE 20 MINUTOS
+     ========================================================= -->
+<section class="section steps-section">
+  <div class="container text-center">
+    <span class="section-label">Passo a passo simples</span>
+    <h2 class="section-title">Como funciona o Cronograma de 20 Minutos</h2>
+    <p class="section-desc">
+      Você abre o guia ilustrado no celular e segue três etapas rápidas, sem fazer bagunça e sem molhar a espuma:
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">Minutos 0 a 5</div>
+        <h3>Misturinha Segura e Borrifada Leve</h3>
+        <p>Você mistura 4 itens simples de mercado (menos de R$ 25 no total) e borrifa só uma névoa leve de uma costura na outra, sem encharcar.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Minutos 5 a 15</div>
+        <h3>Escovinha Macia + Pano Seco</h3>
+        <p>Passa uma escova de cerdas macias para soltar a gordura e o suor, e em seguida passa o pano de microfibra seco — a sujeira sai toda no pano.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Minutos 15 a 20</div>
+        <h3>Acabamento e Secagem em 2 Horas</h3>
+        <p>Alinha o tecido com o pano limpo e deixa ventilar. Como a espuma de dentro ficou seca, o sofá fica pronto para usar em até 2 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 4 – O QUE VOCÊ RECEBE HOJE (GUIA DIGITAL + BÔNUS)
+     ========================================================= -->
+<section class="section deliverables-section">
+  <div class="container text-center">
+    <span class="section-label">Entrega imediata no celular</span>
+    <h2 class="section-title">Tudo o que vem dentro do Protocolo Sofá Novo™</h2>
+    <p class="section-desc">
+      Um guia digital ilustrado, direto ao ponto e fácil de ler enquanto você limpa o sofá em casa.
+    </p>
+
+    <div class="benefit-grid">
+      <div class="benefit-item">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>Cronograma Ilustrado de 20 Minutos</h3>
+          <p>O passo a passo completo com fotos mostrando exatamente como limpar braços, assentos e encosto sem deixar mancha marcada.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>Lista de Compras por Menos de R$ 25</h3>
+          <p>Os 4 itens baratos de mercado e as medidas exatas para fazer sua misturinha caseira sem desbotar suede, linho ou veludo.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>Guia Rápido Tira-Manchas e Pet</h3>
+          <p>O que passar na hora em manchas de café, comida, suco, caneta e como tirar o cheiro de xixi de cachorro ou gato de verdade.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>Checklist Para Abrir no Celular</h3>
+          <p>Resumo prático de 1 página para você consultar no mercado e acompanhar cada etapa enquanto limpa.</p>
+        </div>
+      </div>
+      <div class="benefit-item benefit-item--bonus">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>BÔNUS 1 · Guia Colchão Limpo Sem Encharcar</h3>
+          <p>Como tirar manchas amareladas de suor e deixar colchões de casal e solteiro limpos e cheirosos no mesmo dia.</p>
+        </div>
+      </div>
+      <div class="benefit-item benefit-item--bonus">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>BÔNUS 2 · Cadeiras da Sala e Bancos de Carro</h3>
+          <p>Como renovar cadeiras estofadas da mesa de jantar e bancos de tecido do carro em 15 minutos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 5 – PROVA SOCIAL (AVALIAÇÕES VERIFICADAS)
+     ========================================================= -->
+<section class="section reviews-section">
+  <div class="container text-center">
+    <span class="section-label">Resultados reais em casa</span>
+    <h2 class="section-title">Quem aplicou o cronograma em 20 minutos aprovou</h2>
+    <div class="reviews-summary">
+      ★★★★★ 4,9/5 de avaliação · Clientes verificados
+    </div>
+
+    <div class="reviews-grid">
+      <!-- Depoimento 1 -->
+      <div class="review-card">
+        <div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Eu achava que só alugando uma máquina cara daria para tirar aquela gordura escura dos braços do meu sofá retrátil. Segui o cronograma de 20 minutos com borrifador e pano seco e o pano saiu preto de sujeira. Ficou novo!"
+          </p>
+        </div>
+        <div class="review-author">
+          <div>
+            <strong>Patrícia Almeida</strong>
+            <span>Campinas, SP · Sofá Suede Retrátil</span>
+          </div>
+          <span class="verified-badge">✓ Compra verificada</span>
+        </div>
+      </div>
+
+      <!-- Depoimento 2 -->
+      <div class="review-card">
+        <div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Uma vez tentei limpar uma mancha de café com sabão e água e ficou uma marca amarela gigante e cheiro de cachorro molhado. Fazendo o assento inteiro com pouca umidade como ensina no guia, a mancha sumiu e secou em menos de 2 horas."
+          </p>
+        </div>
+        <div class="review-author">
+          <div>
+            <strong>Mariana Ribeiro</strong>
+            <span>Curitiba, PR · Sofá de Linho Cinza</span>
+          </div>
+          <span class="verified-badge">✓ Compra verificada</span>
+        </div>
+      </div>
+
+      <!-- Depoimento 3 -->
+      <div class="review-card">
+        <div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Me cobraram R$ 290 só para limpar o sofá da sala, fora as 6 cadeiras da mesa. Gastei R$ 37 no protocolo e R$ 22 nos itens do mercado, limpei o sofá, as cadeiras e ainda tirei o cheiro de xixi do meu cachorro no colchão."
+          </p>
+        </div>
+        <div class="review-author">
+          <div>
+            <strong>Rodrigo Vasconcelos</strong>
+            <span>Niterói, RJ · Sofá + Cadeiras</span>
+          </div>
+          <span class="verified-badge">✓ Compra verificada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 6 – COMPARATIVO E OFERTA
+     ========================================================= -->
+<section class="section price-section" id="oferta">
+  <div class="container text-center">
+    <span class="section-label">Faça as contas</span>
+    <h2 class="section-title">Na primeira limpeza o protocolo já se paga 6 vezes</h2>
+
+    <div class="compare-box">
+      <div class="compare-col">
+        <h4>Empresa de Limpeza</h4>
+        <div class="compare-price">R$ 200 a R$ 350</div>
+        <ul>
+          <li>❌ Cobrado <strong>por visita e por peça</strong></li>
+          <li>❌ Caiu café ou sujou de novo? Paga tudo outra vez</li>
+          <li>❌ Precisa agendar e esperar dias em casa</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-col--win">
+        <h4>Protocolo Sofá Novo™</h4>
+        <div class="compare-price">R$ 37,00 (Único)</div>
+        <ul>
+          <li>✅ Limpe <strong>sofás, cadeiras e colchões</strong> quantas vezes quiser</li>
+          <li>✅ Guia digital seu para sempre no celular</li>
+          <li>✅ Pronto em 20 minutos e seco em até 2 horas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <p class="price-old">De R$ 97,00</p>
+      <p class="price-new">R$ 37<small style="font-size:.45em; vertical-align:super;">,00</small></p>
+      <span class="price-tag">✓ Pagamento Único · Guia Completo + 2 Bônus</span>
+
+      <div>
+        <a href="#oferta" class="btn-cta js-checkout-link" id="cta-price">
+          SIM! QUERO LIMPAR MEU SOFÁ POR R$&nbsp;37
+          <span class="btn-cta-sub">Receba o guia imediatamente no WhatsApp e E-mail</span>
+        </a>
+        <small class="cta-note" style="margin-top: 14px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Entrega instantânea</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 7 – GARANTIA & FAQ
+     ========================================================= -->
+<section class="section" style="background: #FFFFFF;">
+  <div class="container">
+    <div class="guarantee">
+      <div class="guarantee-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>
+      </div>
+      <div>
+        <h3>7 Dias de Garantia Incondicional</h3>
+        <p>Receba o guia agora e teste o cronograma de 20 minutos em um assento ou braço do seu sofá hoje. Se você não vir a sujeira sair no pano ou achar que não funciona para o seu sofá, devolvemos 100% dos seus R$ 37 sem burocracia.</p>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-bottom: 24px;">
+      <span class="section-label">Dúvidas frequentes</span>
+      <h2 class="section-title">Perguntas Frequentes</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Preciso mesmo não ter máquina extratora nem aspirador de água?</button>
+        <div class="faq-a">
+          <p>Não precisa. Você usa apenas um borrifador comum, uma escova macia e panos de microfibra secos. Como não encharcamos a espuma, o próprio pano seco puxa a sujeira solta na superfície. Se tiver aspirador de pó comum em casa, usa só para tirar a poeira antes de começar.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Serve para sofá de linho, suede, veludo ou retrátil?</button>
+        <div class="faq-a">
+          <p>Sim. O guia mostra o jeito certo de limpar suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Tem risco de ficar manchado ou com cheiro de mofo depois que secar?</button>
+        <div class="faq-a">
+          <p>Não. O cronograma ensina a limpar o assento ou braço inteiro de uma ponta na outra com pouca umidade, evitando aquelas manchas marcadas em volta e deixando o sofá seco em até 2 horas.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Como recebo o protocolo após o pagamento?</button>
+        <div class="faq-a">
+          <p>Assim que o Pix ou cartão é aprovado, você recebe o link para abrir e baixar o guia completo diretamente no seu WhatsApp e no seu e-mail.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top: 38px;">
+      <a href="#oferta" class="btn-cta js-checkout-link" id="cta-footer">
+        QUERO RECEBER O PROTOCOLO AGORA POR R$&nbsp;37
+        <span class="btn-cta-sub">Entrega imediata · 7 dias de garantia</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <p>© 2026 Protocolo Sofá Novo™. Todos os direitos reservados.</p>
+  <p style="margin-top:8px;">
+    <a href="#">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#">Termos de Uso</a>
+  </p>
+</footer>
+
+<!-- =========================================================
+     STICKY MOBILE CTA BAR
+     ========================================================= -->
+<div class="mobile-sticky-bar" id="mobile-sticky-bar">
+  <div class="sticky-price-info">
+    <span class="sticky-price-label">Protocolo Completo</span>
+    <span class="sticky-price-val">R$ 37,00</span>
+  </div>
+  <a href="#oferta" class="sticky-btn js-checkout-link" id="cta-sticky">
+    LIBERAR GUIA →
+  </a>
+</div>
+
+<!-- =========================================================
+     WHATSAPP FLOATING BUTTON
+     ========================================================= -->
+<a href="https://wa.me/5511914152947?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Protocolo%20Sof%C3%A1%20Novo." 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   aria-label="Fale conosco no WhatsApp">
+  <svg viewBox="0 0 24 24">
+    <path d="M12.031 0C5.385 0 0 5.383 0 12.03c0 2.128.553 4.2 1.603 6.02L.21 23.46l5.572-1.462A11.96 11.96 0 0012.031 24c6.646 0 12.03-5.383 12.03-12.03S18.677 0 12.031 0zm5.952 17.106c-.244.685-1.417 1.282-1.946 1.343-.418.049-1.002.164-3.136-.722-2.585-1.074-4.225-3.69-4.354-3.864-.13-.173-1.04-1.385-1.04-2.643 0-1.258.654-1.878.887-2.124.232-.246.505-.308.673-.308.17 0 .338.003.486.01.161.008.377-.061.593.456.223.535.753 1.838.82 1.97.067.133.111.288.028.455-.083.167-.126.271-.253.421-.127.15-.265.33-.38.455-.126.136-.263.284-.112.545.152.261.674 1.114 1.442 1.8.991.884 1.83 1.155 2.097 1.285.267.13.423.111.583-.07.16-.183.69-1.32.906-1.748.215-.429.432-.34.674-.246.241.094 1.536.723 1.8.854.263.13.438.196.502.304.064.11.064.631-.18 1.316z"/>
+  </svg>
+</a>
+
+<!-- =========================================================
+     CONFIGURAÇÃO E SCRIPTS (ZERO BLOQUEIO DE CARREGAMENTO)
+     ========================================================= -->
+<script>
+  // 1. COLE AQUI O LINK DO SEU CHECKOUT DE R$ 37 NA CAKTO:
+  const CAKTO_CHECKOUT_URL = 'https://pay.cakto.com.br/COLE_AQUI_SEU_ID_SOFA';
+
+  // 2. LINK OU ID DO SEU YOUTUBE SHORTS (11 CARACTERES):
+  const YOUTUBE_SHORTS_LINK = 'DX6ueuWQiM0';
+
+  const VIDEO_ID = (YOUTUBE_SHORTS_LINK.trim().match(/(?:shorts\/|youtu\.be\/|v=|embed\/|^)([a-zA-Z0-9_-]{11})/) || [])[1] || 'DX6ueuWQiM0';
+
+  // Garante capa nítida mesmo se o Short não tiver maxresdefault.jpg
+  (function configurarCapaLeve() {
+    const thumb = document.getElementById('vsl-thumb');
+    if (!thumb || !VIDEO_ID) return;
+    thumb.src = `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
+    thumb.onload = function() {
+      if (this.naturalWidth <= 120) {
+        this.src = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`;
+      }
+    };
+    thumb.onerror = function() {
+      this.src = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`;
+    };
+  })();
+
+  // Carrega o iframe do YouTube SOMENTE quando o usuário toca para ouvir (já com som ativo)
+  function iniciarVideoVSL() {
+    const container = document.getElementById('vsl-container');
+    const overlay = document.getElementById('vsl-unmute-overlay');
+    const thumb = document.getElementById('vsl-thumb');
+    if (!container || !VIDEO_ID) return;
+
+    if (typeof fbq === 'function') {
+      fbq('trackCustom', 'PlayVSL', { content_name: 'Protocolo Sofa Novo' });
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=1&iv_load_policy=3`;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    iframe.title = 'Protocolo Sofá Novo – Vídeo Explicativo';
+
+    container.appendChild(iframe);
+
+    if (overlay) {
+      overlay.classList.add('fade-out');
+      setTimeout(() => { overlay.style.display = 'none'; }, 250);
+    }
+    if (thumb) {
+      setTimeout(() => { thumb.style.display = 'none'; }, 400);
+    }
+  }
+
+  // Aplica o link da Cakto + repasse silencioso de UTMs em todos os botões CTA
+  document.addEventListener("DOMContentLoaded", function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    document.querySelectorAll('.js-checkout-link').forEach(function(link) {
+      if (CAKTO_CHECKOUT_URL && !CAKTO_CHECKOUT_URL.includes('COLE_AQUI')) {
+        try {
+          let urlCheckout = new URL(CAKTO_CHECKOUT_URL);
+          for (const [key, value] of urlParams.entries()) {
+            if (!urlCheckout.searchParams.has(key)) {
+              urlCheckout.searchParams.append(key, value);
+            }
+          }
+          link.href = urlCheckout.toString();
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        } catch(e) {
+          link.href = CAKTO_CHECKOUT_URL;
+        }
+      }
+    });
+  });
+
+  // Tracking de clique no botão (sem duplicar o InitiateCheckout oficial da Cakto)
+  document.querySelectorAll('.js-checkout-link').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof fbq === 'function') {
+        fbq('trackCustom', 'CliqueCheckout', {
+          content_name: 'Protocolo Sofa Novo',
+          button_id: btn.id || 'cta-geral',
+          value: 37.00,
+          currency: 'BRL'
+        });
+      }
+    });
+  });
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      btn.setAttribute('aria-expanded', !isOpen);
+    });
+  });
+
+  // Barra Sticky no Mobile após passar do botão principal do Hero
+  const stickyBar = document.getElementById('mobile-sticky-bar');
+  const heroCta = document.getElementById('cta-hero-wrapper');
+  if (stickyBar && heroCta) {
+    window.addEventListener('scroll', () => {
+      const rect = heroCta.getBoundingClientRect();
+      if (rect.bottom < 0) {
+        stickyBar.classList.add('visible');
+      } else {
+        stickyBar.classList.remove('visible');
+      }
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
