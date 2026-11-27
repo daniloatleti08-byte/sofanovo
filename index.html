@@ -55,7 +55,7 @@
       background: #F5F8F8;
       line-height: 1.62;
       overflow-x: hidden;
-      padding-bottom: 76px;
+      padding-bottom: 72px;
     }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
@@ -94,8 +94,8 @@
 
     /* ===== ANIMATIONS ===== */
     @keyframes pulse-cta-green {
-      0%, 100% { box-shadow: 0 6px 24px rgba(22, 163, 74, .38), 0 0 0 0 rgba(22, 163, 74, .5); }
-      50%      { box-shadow: 0 8px 30px rgba(22, 163, 74, .52), 0 0 0 12px rgba(22, 163, 74, 0); }
+      0%, 100% { box-shadow: 0 5px 18px rgba(22, 163, 74, .34), 0 0 0 0 rgba(22, 163, 74, .45); }
+      50%      { box-shadow: 0 7px 24px rgba(22, 163, 74, .48), 0 0 0 10px rgba(22, 163, 74, 0); }
     }
     @keyframes unmute-pulse {
       0%, 100% { transform: scale(1); }
@@ -106,79 +106,94 @@
       50%      { transform: scale(1.04); }
     }
     @keyframes fade-up {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .fade-up { animation: fade-up .45s ease-out both; }
+    .fade-up { animation: fade-up .4s ease-out both; }
 
     /* ===== TOP ALERT BAR ===== */
     .top-bar {
       background: var(--slate-deep);
       color: #CCFBF1;
       text-align: center;
-      font-size: .76rem;
+      font-size: .7rem;
       font-weight: 600;
-      padding: 7px 12px;
-      letter-spacing: .02em;
+      padding: 6px 10px;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 768px) {
+      .top-bar { font-size: .78rem; padding: 8px 14px; }
     }
     .top-bar strong { color: #2DD4BF; }
 
-    /* ===== HERO (PRIMEIRA DOBRA COMPACTA NO CELULAR) ===== */
+    /* ===== HERO (ENCAIXE PERFEITO NO IPHONE 12) ===== */
     .hero {
       position: relative;
       text-align: center;
-      padding: 18px 16px 36px;
+      padding: 12px 14px 30px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .14) 0%, transparent 62%),
         linear-gradient(180deg, #FFFFFF 0%, #F5F8F8 100%);
     }
     @media (min-width: 768px) {
-      .hero { padding: 38px 20px 52px; }
+      .hero { padding: 36px 20px 52px; }
     }
     .hero-inner { max-width: 760px; margin: 0 auto; }
 
     .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
       background: var(--teal-soft);
-      border: 1px solid rgba(13, 148, 136, .32);
+      border: 1px solid rgba(13, 148, 136, .3);
       color: #0F766E;
-      font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
-      padding: 4px 12px; border-radius: 100px;
-      margin-bottom: 10px;
+      font-size: .65rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 768px) {
+      .hero-badge { font-size: .72rem; padding: 5px 14px; margin-bottom: 12px; }
     }
 
     .hero h1 {
-      font-size: clamp(1.32rem, 4.1vw, 2.25rem);
-      line-height: 1.2;
-      margin-bottom: 10px;
+      font-size: clamp(1.22rem, 4.2vw, 2.22rem);
+      line-height: 1.18;
+      margin-bottom: 6px;
       letter-spacing: -.02em;
+    }
+    @media (min-width: 768px) {
+      .hero h1 { margin-bottom: 12px; }
     }
     .hero h1 span {
       color: var(--teal);
     }
 
     .hero-sub {
-      font-size: clamp(.88rem, 2.2vw, 1.04rem);
+      font-size: clamp(.82rem, 2.2vw, 1.04rem);
       color: var(--texto-muted);
-      max-width: 620px;
-      margin: 0 auto 16px;
-      line-height: 1.48;
+      max-width: 600px;
+      margin: 0 auto 12px;
+      line-height: 1.38;
+    }
+    @media (min-width: 768px) {
+      .hero-sub { margin-bottom: 18px; line-height: 1.52; }
     }
 
-    /* ===== VIDEO POCKET VSL (LITE FACADE VERTICAL 9:16 COMPACTO) ===== */
+    /* ===== VIDEO POCKET VSL (190PX NO CELULAR PARA CABER O BOTÃO NA TELA) ===== */
     .vsl-wrapper {
       position: relative;
       width: 100%;
-      max-width: 255px;
-      margin: 0 auto 14px;
-      border-radius: var(--radius);
+      max-width: 190px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 12px 34px rgba(15, 41, 51, .2);
+      box-shadow: 0 10px 28px rgba(15, 41, 51, .2);
       border: 2px solid rgba(13, 148, 136, .48);
       background: #081A21;
     }
     @media (min-width: 768px) {
-      .vsl-wrapper { max-width: 315px; margin-bottom: 20px; }
+      .vsl-wrapper { max-width: 310px; margin-bottom: 20px; border-radius: var(--radius); }
     }
     .vsl-ratio {
       position: relative;
@@ -197,7 +212,7 @@
       animation: thumb-breathe 6s ease-in-out infinite;
     }
 
-    /* ===== SMART UNMUTE / PLAY OVERLAY ===== */
+    /* ===== SMART UNMUTE / PLAY OVERLAY (CALIBRADO PARA 190PX) ===== */
     .vsl-unmute-overlay {
       position: absolute;
       inset: 0;
@@ -205,8 +220,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      background: radial-gradient(circle at center, rgba(8, 26, 33, .22) 0%, rgba(8, 26, 33, .62) 100%);
+      padding: 8px;
+      background: radial-gradient(circle at center, rgba(8, 26, 33, .2) 0%, rgba(8, 26, 33, .62) 100%);
       cursor: pointer;
       transition: opacity .25s ease, visibility .25s ease;
     }
@@ -218,26 +233,26 @@
     .vsl-unmute-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: linear-gradient(135deg, #FFFFFF 0%, #CCFBF1 45%, #99F6E4 100%);
       color: var(--slate-deep);
       border: 2px solid #FFFFFF;
-      padding: 10px 14px;
+      padding: 8px 10px;
       border-radius: 100px;
-      box-shadow: 0 0 24px rgba(45, 212, 191, .75), 0 8px 20px rgba(0,0,0,.48);
+      box-shadow: 0 0 20px rgba(45, 212, 191, .75), 0 6px 16px rgba(0,0,0,.45);
       cursor: pointer;
       font-family: 'Inter', sans-serif;
       text-align: left;
       animation: unmute-pulse 1.8s infinite ease-in-out;
       width: 100%;
-      max-width: 235px;
+      max-width: 172px;
     }
     @media (min-width: 768px) {
-      .vsl-unmute-btn { max-width: 270px; padding: 12px 16px; }
+      .vsl-unmute-btn { max-width: 268px; padding: 12px 16px; gap: 12px; }
     }
     .vsl-unmute-icon {
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--teal) 0%, var(--slate) 100%);
       color: #FFFFFF;
@@ -246,92 +261,78 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    @media (min-width: 768px) {
+      .vsl-unmute-icon { width: 42px; height: 42px; }
+    }
     .vsl-unmute-content {
       display: flex;
       flex-direction: column;
-      line-height: 1.18;
+      line-height: 1.15;
+      min-width: 0;
     }
     .vsl-unmute-alert {
-      font-size: .58rem;
+      font-size: .5rem;
       font-weight: 800;
-      letter-spacing: .04em;
+      letter-spacing: .03em;
       color: #0F766E;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .vsl-unmute-title {
-      font-size: .84rem;
+      font-size: .72rem;
       font-weight: 900;
       color: var(--slate-deep);
       text-transform: uppercase;
     }
     .vsl-unmute-sub {
-      font-size: .64rem;
+      font-size: .56rem;
       font-weight: 600;
       color: var(--texto-muted);
-      margin-top: 2px;
+      margin-top: 1px;
+    }
+    @media (min-width: 768px) {
+      .vsl-unmute-alert { font-size: .64rem; margin-bottom: 2px; }
+      .vsl-unmute-title { font-size: .92rem; }
+      .vsl-unmute-sub { font-size: .68rem; margin-top: 2px; }
     }
 
-    /* ===== FAIXA DE PROVA RÁPIDA ===== */
-    .hero-proof-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 540px;
-      margin: 0 auto 14px;
-    }
-    .proof-pill {
-      background: #FFFFFF;
-      border: 1px solid rgba(13, 148, 136, .26);
-      border-radius: 10px;
-      padding: 8px 4px;
-      box-shadow: 0 3px 10px rgba(15, 41, 51, .05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.2;
-    }
-    .proof-pill-top {
-      font-size: .64rem;
-      font-weight: 700;
-      color: var(--texto-muted);
-      text-transform: uppercase;
-    }
-    .proof-pill-main {
-      font-size: .82rem;
-      font-weight: 800;
-      color: var(--slate);
-      margin-top: 2px;
-    }
-    @media (min-width: 640px) {
-      .proof-pill { padding: 11px 14px; }
-      .proof-pill-main { font-size: .94rem; }
-    }
-
-    /* ===== CTA BUTTON ===== */
+    /* ===== CTA BUTTON (SLEEK, PROPORCIONAL E SEM QUEBRA ESTRANHA) ===== */
     .btn-cta {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 470px;
+      max-width: 360px;
       background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      font-size: clamp(.94rem, 2.5vw, 1.1rem);
-      padding: 15px 22px;
+      font-size: .92rem;
+      padding: 13px 16px;
       border: none;
-      border-bottom: 4px solid var(--verde-borda);
-      border-radius: 14px;
+      border-bottom: 3px solid var(--verde-borda);
+      border-radius: 12px;
       cursor: pointer;
       text-decoration: none;
       letter-spacing: .01em;
       text-shadow: 0 1px 2px rgba(0,0,0,.2);
       transition: transform .18s ease, filter .2s ease;
       animation: pulse-cta-green 2.2s infinite;
+    }
+    @media (min-width: 768px) {
+      .btn-cta {
+        max-width: 460px;
+        font-size: 1.08rem;
+        padding: 16px 24px;
+        border-bottom-width: 4px;
+        border-radius: 14px;
+      }
+    }
+    .btn-cta-main {
+      display: block;
+      white-space: nowrap;
+      line-height: 1.2;
     }
     .btn-cta:hover {
       transform: translateY(-2px) scale(1.015);
@@ -343,17 +344,59 @@
     }
     .btn-cta-sub {
       display: block;
-      font-size: .72rem;
+      font-size: .68rem;
       font-weight: 600;
       opacity: .94;
-      margin-top: 3px;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    @media (min-width: 768px) {
+      .btn-cta-sub { font-size: .74rem; margin-top: 3px; }
     }
     .cta-note {
       display: block;
-      margin-top: 9px;
-      font-size: .78rem;
+      margin-top: 7px;
+      font-size: .74rem;
       font-weight: 500;
       color: var(--texto-muted);
+    }
+
+    /* ===== FAIXA DE PROVA RÁPIDA (ABAIXO DO BOTÃO NO HERO) ===== */
+    .hero-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 540px;
+      margin: 14px auto 0;
+    }
+    .proof-pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 148, 136, .24);
+      border-radius: 10px;
+      padding: 8px 4px;
+      box-shadow: 0 3px 10px rgba(15, 41, 51, .05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+    .proof-pill-top {
+      font-size: .62rem;
+      font-weight: 700;
+      color: var(--texto-muted);
+      text-transform: uppercase;
+    }
+    .proof-pill-main {
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+    @media (min-width: 640px) {
+      .hero-proof-strip { margin-top: 20px; gap: 10px; }
+      .proof-pill { padding: 11px 14px; }
+      .proof-pill-main { font-size: .94rem; }
     }
 
     /* ===== TRUST BAR ===== */
@@ -476,7 +519,7 @@
 
     /* Moldura do Celular para Prévia Visual / Vídeo do Guia */
     .guide-preview-box {
-      max-width: 310px;
+      max-width: 300px;
       margin: 0 auto 36px;
       background: #0B222B;
       border: 3px solid rgba(45, 212, 191, .45);
@@ -540,7 +583,7 @@
       border: 0;
     }
 
-    /* Cartões visuais das páginas do guia (exibidos enquanto não há vídeo ou abaixo) */
+    /* Cartões visuais das páginas do guia */
     .phone-pages-stack {
       display: grid;
       gap: 8px;
@@ -895,7 +938,7 @@
       bottom: 0; left: 0; right: 0;
       background: #FFFFFF;
       border-top: 2px solid rgba(13, 148, 136, .35);
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 -4px 20px rgba(15, 41, 51, .14);
       z-index: 9990;
@@ -907,13 +950,13 @@
       .mobile-sticky-bar { display: none !important; }
     }
     .sticky-price-info { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .sticky-price-label { font-size: .68rem; font-weight: 700; color: var(--texto-muted); text-transform: uppercase; }
-    .sticky-price-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--slate); }
+    .sticky-price-label { font-size: .66rem; font-weight: 700; color: var(--texto-muted); text-transform: uppercase; }
+    .sticky-price-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.22rem; font-weight: 800; color: var(--slate); }
     .sticky-btn {
       background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
       color: #FFFFFF;
-      font-weight: 800; font-size: .82rem;
-      padding: 12px 16px;
+      font-weight: 800; font-size: .8rem;
+      padding: 11px 15px;
       border-radius: 10px;
       text-decoration: none;
       border-bottom: 3px solid var(--verde-borda);
@@ -921,34 +964,50 @@
       flex-shrink: 0;
     }
 
-    /* ===== WHATSAPP FLOATING BUTTON ===== */
+    /* ===== WHATSAPP FLOATING BUTTON (OCULTO NA 1ª DOBRA PARA NÃO ATRAPALHAR) ===== */
     .whatsapp-float {
       position: fixed;
-      bottom: 78px; right: 16px;
+      bottom: 70px; right: 14px;
       background-color: #25D366;
       color: white;
-      width: 54px; height: 54px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
       z-index: 9999;
-      transition: transform .3s ease;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(.9);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    }
+    .whatsapp-float.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
     }
     @media (min-width: 768px) {
-      .whatsapp-float { bottom: 24px; right: 24px; width: 60px; height: 60px; }
+      .whatsapp-float {
+        bottom: 24px; right: 24px; width: 58px; height: 58px;
+        opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1);
+      }
     }
-    .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
+    @media (min-width: 768px) {
+      .whatsapp-float svg { width: 32px; height: 32px; }
+    }
     .whatsapp-float:hover { transform: scale(1.08); color: white; }
   </style>
 </head>
 <body>
 
 <div class="top-bar">
-  🛋️ <strong>Protocolo Sofá Novo™</strong> · Cronograma caseiro de 20 minutos para deixar seu sofá limpo e cheiroso
+  🛋️ <strong>Protocolo Sofá Novo™</strong> · Cronograma caseiro de 20 minutos
 </div>
 
 <!-- =========================================================
-     HERO SECTION (PRIMEIRA DOBRA COMPACTA + LITE POCKET VSL)
+     HERO SECTION (ENCAIXE COMPLETO NA TELA DO IPHONE 12)
      ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
@@ -957,11 +1016,11 @@
     </div>
 
     <h1>
-      Tire manchas, gordura dos braços e cheiro ruim do seu sofá em <span>20 minutos</span> — usando 4 itens baratos de mercado e sem encharcar a espuma
+      Tire manchas, gordura e cheiro ruim do seu sofá em <span>20 minutos</span> com 4 itens de mercado
     </h1>
 
     <p class="hero-sub">
-      Assista ao vídeo rápido abaixo e veja como puxar a sujeira para o pano seco — <strong>sem deixar mancha amarelada em volta nem cheiro de cachorro molhado</strong>.
+      Veja no vídeo rápido como puxar a sujeira no pano seco — <strong>sem mancha amarelada e sem encharcar a espuma</strong>.
     </p>
 
     <!-- POCKET VSL – Carregamento Instantâneo (Lite Facade 9:16) -->
@@ -979,21 +1038,30 @@
         <div class="vsl-unmute-overlay" id="vsl-unmute-overlay" onclick="iniciarVideoVSL()">
           <button class="vsl-unmute-btn" id="vsl-unmute-btn" type="button" aria-label="Assistir vídeo com som">
             <span class="vsl-unmute-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                 <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
               </svg>
             </span>
             <span class="vsl-unmute-content">
-              <span class="vsl-unmute-alert">🔊 VÍDEO RÁPIDO · 90 SEGUNDOS</span>
+              <span class="vsl-unmute-alert">🔊 VÍDEO RÁPIDO · 90S</span>
               <span class="vsl-unmute-title">TOQUE PARA OUVIR</span>
-              <span class="vsl-unmute-sub">Ver o cronograma de 20 minutos</span>
+              <span class="vsl-unmute-sub">Ver cronograma de 20 min</span>
             </span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- FAIXA DE PROVA RÁPIDA -->
+    <!-- CTA PRINCIPAL IMEDIATAMENTE ABAIXO DO VÍDEO -->
+    <div id="cta-hero-wrapper">
+      <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-hero">
+        <span class="btn-cta-main">QUERO O PROTOCOLO POR R$&nbsp;37</span>
+        <span class="btn-cta-sub">Acesso imediato no WhatsApp e E-mail</span>
+      </a>
+      <small class="cta-note">🔒 Compra 100% segura · Garantia de 7 dias</small>
+    </div>
+
+    <!-- FAIXA DE PROVA RÁPIDA (LOGO ABAIXO DO BOTÃO) -->
     <div class="hero-proof-strip">
       <div class="proof-pill">
         <span class="proof-pill-top">Cronograma</span>
@@ -1007,15 +1075,6 @@
         <span class="proof-pill-top">Secagem</span>
         <span class="proof-pill-main">Em até 2h</span>
       </div>
-    </div>
-
-    <!-- CTA ABAIXO DO VÍDEO -->
-    <div id="cta-hero-wrapper">
-      <a href="#oferta" class="btn-cta js-checkout-link" id="cta-hero">
-        QUERO O PROTOCOLO SOFÁ NOVO POR R$&nbsp;37
-        <span class="btn-cta-sub">Guia digital completo · Acesso imediato no WhatsApp e E-mail</span>
-      </a>
-      <small class="cta-note">🔒 Compra 100% segura · Garantia incondicional de 7 dias</small>
     </div>
   </div>
 </section>
@@ -1306,10 +1365,10 @@
 
       <div>
         <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-price">
-          SIM! QUERO LIMPAR MEU SOFÁ POR R$&nbsp;37
-          <span class="btn-cta-sub">Receba o guia imediatamente no WhatsApp e E-mail</span>
+          <span class="btn-cta-main">SIM! QUERO LIMPAR MEU SOFÁ POR R$&nbsp;37</span>
+          <span class="btn-cta-sub">Receba o guia no WhatsApp e E-mail</span>
         </a>
-        <small class="cta-note" style="margin-top: 14px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Entrega instantânea</small>
+        <small class="cta-note" style="margin-top: 12px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Entrega instantânea</small>
       </div>
     </div>
   </div>
@@ -1374,9 +1433,9 @@
       </div>
     </div>
 
-    <div class="text-center" style="margin-top: 38px;">
+    <div class="text-center" style="margin-top: 34px;">
       <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-footer">
-        QUERO RECEBER O PROTOCOLO AGORA POR R$&nbsp;37
+        <span class="btn-cta-main">QUERO O PROTOCOLO AGORA POR R$&nbsp;37</span>
         <span class="btn-cta-sub">Entrega imediata · 7 dias de garantia</span>
       </a>
     </div>
@@ -1432,10 +1491,11 @@
 </div>
 
 <!-- =========================================================
-     WHATSAPP FLOATING BUTTON
+     WHATSAPP FLOATING BUTTON (APARECE AO ROLAR ABAIXO DO HERO)
      ========================================================= -->
 <a href="https://wa.me/5511914152947?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Protocolo%20Sof%C3%A1%20Novo." 
    class="whatsapp-float" 
+   id="whatsapp-float"
    target="_blank" 
    rel="noopener noreferrer" 
    aria-label="Fale conosco no WhatsApp">
@@ -1583,17 +1643,16 @@
     if (e.target && e.target.id === id) fecharModalLegal(id);
   }
 
-  // Barra Sticky no Mobile após passar do botão principal do Hero
+  // Barra Sticky e WhatsApp Flutuante no Mobile após passar do botão principal do Hero
   const stickyBar = document.getElementById('mobile-sticky-bar');
+  const waFloat = document.getElementById('whatsapp-float');
   const heroCta = document.getElementById('cta-hero-wrapper');
-  if (stickyBar && heroCta) {
+  if (heroCta) {
     window.addEventListener('scroll', () => {
       const rect = heroCta.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        stickyBar.classList.add('visible');
-      } else {
-        stickyBar.classList.remove('visible');
-      }
+      const passouHero = rect.bottom < 0;
+      if (stickyBar) stickyBar.classList.toggle('visible', passouHero);
+      if (waFloat) waFloat.classList.toggle('visible', passouHero);
     }, { passive: true });
   }
 </script>
