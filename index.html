@@ -491,7 +491,7 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO 3 – O MECANISMO: FLOTAÇÃO E EVAPORAÇÃO RÁPIDA ===== */
+    /* ===== SEÇÃO 3 – O MECANISMO NOMEADO (FLOTAÇÃO E EVAPORAÇÃO RÁPIDA) ===== */
     .steps-section {
       background: #FFFFFF;
     }
@@ -555,7 +555,7 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS COM ANCORAGEM ===== */
+    /* ===== SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS E BÔNUS (COM BÔNUS 4) ===== */
     .deliverables-section {
       background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%);
       color: #FFFFFF;
@@ -704,7 +704,7 @@
     }
     .benefit-item p { color: rgba(255,255,255,.86); font-size: .88rem; }
 
-    /* ===== PROVA SOCIAL (AVALIAÇÕES + ESPAÇO PARA FOTOS REAIS) ===== */
+    /* ===== PROVA SOCIAL (AVALIAÇÕES + FOTOS REAIS) ===== */
     .reviews-section {
       background: #FFFFFF;
     }
@@ -745,14 +745,8 @@
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 14px;
-      background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
-      border: 1.5px dashed #94A3B8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px;
+      background: #E2E8F0;
+      border: 1px solid rgba(13, 148, 136, .24);
       position: relative;
     }
     .review-proof-frame img {
@@ -760,23 +754,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-    .review-proof-placeholder-badge {
-      background: var(--slate);
-      color: #FFFFFF;
-      font-size: .65rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 100px;
-      margin-bottom: 5px;
-      letter-spacing: .03em;
-    }
-    .review-proof-placeholder-text {
-      font-size: .74rem;
-      font-weight: 600;
-      color: var(--slate);
-      line-height: 1.3;
     }
     .review-stars {
       color: #F59E0B;
@@ -1403,7 +1380,7 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO 5 – PROVA SOCIAL (COM ESPAÇO PARA FOTOS REAIS)
+     SEÇÃO 5 – PROVA SOCIAL (COM FOTOS REAIS)
      ========================================================= -->
 <section class="section reviews-section">
   <div class="container text-center">
@@ -1417,10 +1394,8 @@
       <!-- Depoimento 1 -->
       <div class="review-card">
         <div>
-          <!-- SUBSTITUA ESTE BLOCO PELA TAG <img src="SUA_FOTO_ANTES_DEPOIS.jpg" alt="Antes e depois braço do sofá"> -->
           <div class="review-proof-frame">
-            <span class="review-proof-placeholder-badge">📸 Foto Real 1</span>
-            <span class="review-proof-placeholder-text">Insira aqui a foto Antes/Depois do braço do sofá engordurado</span>
+            <img src="prova-braco.jpg" alt="Antes e depois do braço de sofá suede limpo" loading="lazy">
           </div>
 
           <div class="review-stars">★★★★★</div>
@@ -1440,10 +1415,8 @@
       <!-- Depoimento 2 -->
       <div class="review-card">
         <div>
-          <!-- SUBSTITUA ESTE BLOCO PELA TAG <img src="SUA_FOTO_PANO_SUJO.jpg" alt="Pano de microfibra após limpar sofá"> -->
           <div class="review-proof-frame">
-            <span class="review-proof-placeholder-badge">📸 Foto Real 2</span>
-            <span class="review-proof-placeholder-text">Insira aqui a foto do pano de microfibra escuro pós-limpeza</span>
+            <img src="prova-pano.jpg" alt="Pano de microfibra com a sujeira retirada do sofá" loading="lazy">
           </div>
 
           <div class="review-stars">★★★★★</div>
@@ -1463,10 +1436,8 @@
       <!-- Depoimento 3 -->
       <div class="review-card">
         <div>
-          <!-- SUBSTITUA ESTE BLOCO PELA TAG <img src="SUA_FOTO_PRINT_WHATSAPP.jpg" alt="Print WhatsApp cliente sofá limpo"> -->
           <div class="review-proof-frame">
-            <span class="review-proof-placeholder-badge">📱 Print Real 3</span>
-            <span class="review-proof-placeholder-text">Insira aqui o print de WhatsApp com sofá limpo e seco no mesmo dia</span>
+            <img src="prova-whats.jpg" alt="Print do WhatsApp mostrando sofá limpo e seco" loading="lazy">
           </div>
 
           <div class="review-stars">★★★★★</div>
