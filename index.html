@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Protocolo Sofá Novo™ – Limpe seu Sofá em Casa em 20 Minutos sem Máquina Cara</title>
-  <meta name="description" content="Guia digital passo a passo para limpar e tirar manchas do seu sofá em casa em 20 minutos, sem encharcar a espuma e com secagem em até 2 horas.">
+  <title>Protocolo Sofá Novo™ – Fórmula de Flotação Capilar™ em 20 Minutos</title>
+  <meta name="description" content="Descubra como a Fórmula de Flotação Capilar™ puxa manchas, gordura e mau cheiro do seu sofá em 20 minutos sem encharcar a espuma e com secagem em até 2 horas.">
 
   <!-- Preconnect leve para fontes e capa do vídeo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,15 +78,13 @@
       --texto:         #0F172A;
       --texto-muted:   #475569;
       --sombra:        0 6px 24px rgba(15, 41, 51, .07);
-      --sombra-hover:  0 12px 36px rgba(15, 41, 51, .13);
       --radius:        16px;
       --radius-sm:     10px;
     }
 
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--slate); }
-    h1 { font-weight: 800; }
-    h2 { font-weight: 800; }
-    h3 { font-weight: 700; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--slate); }
+    h1, h2 { font-weight: 800; }
+    h3, h4 { font-weight: 700; }
 
     .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 18px; }
     .section   { padding: 52px 0; }
@@ -129,7 +127,7 @@
     }
     .top-bar strong { color: #2DD4BF; }
 
-    /* ===== HERO (ENCAIXE PERFEITO NO IPHONE 12) ===== */
+    /* ===== HERO (ENCAIXE COMPLETO NO IPHONE 12) ===== */
     .hero {
       position: relative;
       text-align: center;
@@ -141,14 +139,14 @@
     @media (min-width: 768px) {
       .hero { padding: 36px 20px 52px; }
     }
-    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--teal-soft);
       border: 1px solid rgba(13, 148, 136, .3);
       color: #0F766E;
-      font-size: .65rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
       padding: 3px 10px; border-radius: 100px;
       margin-bottom: 8px;
     }
@@ -157,7 +155,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.22rem, 4.2vw, 2.22rem);
+      font-size: clamp(1.18rem, 4vw, 2.15rem);
       line-height: 1.18;
       margin-bottom: 6px;
       letter-spacing: -.02em;
@@ -170,9 +168,9 @@
     }
 
     .hero-sub {
-      font-size: clamp(.82rem, 2.2vw, 1.04rem);
+      font-size: clamp(.81rem, 2.2vw, 1.03rem);
       color: var(--texto-muted);
-      max-width: 600px;
+      max-width: 630px;
       margin: 0 auto 12px;
       line-height: 1.38;
     }
@@ -212,7 +210,7 @@
       animation: thumb-breathe 6s ease-in-out infinite;
     }
 
-    /* ===== SMART UNMUTE / PLAY OVERLAY (CALIBRADO PARA 190PX) ===== */
+    /* ===== SMART UNMUTE / PLAY OVERLAY ===== */
     .vsl-unmute-overlay {
       position: absolute;
       inset: 0;
@@ -296,7 +294,7 @@
       .vsl-unmute-sub { font-size: .68rem; margin-top: 2px; }
     }
 
-    /* ===== CTA BUTTON (SLEEK, PROPORCIONAL E SEM QUEBRA ESTRANHA) ===== */
+    /* ===== CTA BUTTON (SLEEK, PROPORCIONAL E SEM QUEBRA) ===== */
     .btn-cta {
       display: inline-flex;
       flex-direction: column;
@@ -361,12 +359,12 @@
       color: var(--texto-muted);
     }
 
-    /* ===== FAIXA DE PROVA RÁPIDA (ABAIXO DO BOTÃO NO HERO) ===== */
+    /* ===== FAIXA DE PROVA RÁPIDA ===== */
     .hero-proof-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      max-width: 540px;
+      max-width: 560px;
       margin: 14px auto 0;
     }
     .proof-pill {
@@ -382,13 +380,13 @@
       line-height: 1.2;
     }
     .proof-pill-top {
-      font-size: .62rem;
+      font-size: .6rem;
       font-weight: 700;
       color: var(--texto-muted);
       text-transform: uppercase;
     }
     .proof-pill-main {
-      font-size: .8rem;
+      font-size: .79rem;
       font-weight: 800;
       color: var(--slate);
       margin-top: 2px;
@@ -396,7 +394,7 @@
     @media (min-width: 640px) {
       .hero-proof-strip { margin-top: 20px; gap: 10px; }
       .proof-pill { padding: 11px 14px; }
-      .proof-pill-main { font-size: .94rem; }
+      .proof-pill-main { font-size: .92rem; }
     }
 
     /* ===== TRUST BAR ===== */
@@ -420,18 +418,32 @@
       margin-bottom: 8px;
     }
     .section-title {
-      font-size: clamp(1.42rem, 3.8vw, 2.08rem);
+      font-size: clamp(1.38rem, 3.8vw, 2.05rem);
       line-height: 1.24;
       margin-bottom: 14px;
     }
     .section-desc {
       color: var(--texto-muted);
-      max-width: 650px;
-      margin: 0 auto 32px;
+      max-width: 670px;
+      margin: 0 auto 30px;
       font-size: clamp(.92rem, 2.2vw, 1.02rem);
     }
 
-    /* ===== SEÇÃO PROBLEMA OCULTO ===== */
+    /* ===== SEÇÃO 2 – O INIMIGO COMUM (EXTERNO + OCULTO) ===== */
+    .enemy-intro-box {
+      max-width: 720px;
+      margin: 0 auto 26px;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      border: 1px solid rgba(15, 41, 51, .1);
+      box-shadow: var(--sombra);
+      text-align: left;
+      font-size: .93rem;
+      color: var(--texto);
+    }
+    .enemy-intro-box p + p { margin-top: 10px; }
+
     .alert-grid {
       display: grid;
       gap: 18px;
@@ -451,7 +463,7 @@
       display: inline-block;
       background: var(--alerta-soft);
       color: var(--alerta);
-      font-size: .72rem;
+      font-size: .71rem;
       font-weight: 800;
       text-transform: uppercase;
       padding: 4px 10px;
@@ -459,7 +471,7 @@
       margin-bottom: 10px;
     }
     .alert-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       margin-bottom: 8px;
       color: var(--slate);
     }
@@ -468,10 +480,34 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO CRONOGRAMA DE 20 MINUTOS ===== */
+    /* ===== SEÇÃO 3 – O MECANISMO ÚNICO (FLOTAÇÃO CAPILAR™) ===== */
     .steps-section {
       background: #FFFFFF;
     }
+    .mechanism-banner {
+      max-width: 740px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
+      border: 1.5px solid rgba(13, 148, 136, .42);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-align: left;
+    }
+    .mechanism-banner-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .mechanism-banner p {
+      font-size: .92rem;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
     .steps-grid {
       display: grid;
       gap: 20px;
@@ -496,11 +532,11 @@
       background: var(--teal);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: .85rem;
+      font-size: .82rem;
       margin-bottom: 14px;
     }
     .step-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       margin-bottom: 8px;
     }
     .step-card p {
@@ -508,7 +544,7 @@
       color: var(--texto-muted);
     }
 
-    /* ===== DELIVERABLES & BONUS + PRÉVIA VISUAL NO CELULAR ===== */
+    /* ===== SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS COM ANCORAGEM ===== */
     .deliverables-section {
       background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%);
       color: #FFFFFF;
@@ -565,7 +601,6 @@
       white-space: nowrap;
     }
 
-    /* Slot para o vídeo da prévia visual quando você adicionar o link */
     .preview-video-slot {
       position: relative;
       width: 100%;
@@ -583,7 +618,6 @@
       border: 0;
     }
 
-    /* Cartões visuais das páginas do guia */
     .phone-pages-stack {
       display: grid;
       gap: 8px;
@@ -641,6 +675,16 @@
       font-weight: 700; font-size: .96rem;
       color: var(--teal-light);
       margin-bottom: 4px;
+    }
+    .benefit-value-tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #99F6E4;
+      background: rgba(45, 212, 191, .14);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
     }
     .benefit-item p { color: rgba(255,255,255,.86); font-size: .88rem; }
 
@@ -721,24 +765,24 @@
       white-space: nowrap;
     }
 
-    /* ===== COMPARATIVO + OFERTA ===== */
+    /* ===== COMPARATIVO + OFERTA COM PRICE STACK ===== */
     .price-section {
       background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .1) 0%, transparent 60%), var(--bg-soft);
     }
     .compare-box {
-      max-width: 680px;
-      margin: 0 auto 28px;
+      max-width: 780px;
+      margin: 0 auto 30px;
       display: grid;
       gap: 14px;
       text-align: left;
     }
-    @media (min-width: 640px) {
-      .compare-box { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 768px) {
+      .compare-box { grid-template-columns: repeat(3, 1fr); }
     }
     .compare-col {
       background: #FFFFFF;
       border-radius: var(--radius-sm);
-      padding: 20px;
+      padding: 20px 18px;
       border: 1px solid #CBD5E1;
     }
     .compare-col--win {
@@ -746,7 +790,7 @@
       background: #F0FDF4;
     }
     .compare-col h4 {
-      font-size: .82rem;
+      font-size: .8rem;
       text-transform: uppercase;
       letter-spacing: .04em;
       margin-bottom: 6px;
@@ -754,7 +798,7 @@
     }
     .compare-col--win h4 { color: var(--verde); }
     .compare-price {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--alerta);
       margin-bottom: 8px;
@@ -762,24 +806,64 @@
     .compare-col--win .compare-price { color: var(--verde); }
     .compare-col ul {
       list-style: none;
-      font-size: .86rem;
+      font-size: .85rem;
       color: var(--texto-muted);
     }
-    .compare-col li { margin-bottom: 5px; }
+    .compare-col li { margin-bottom: 6px; }
 
     .price-card {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       background: #FFFFFF;
       border-radius: var(--radius);
-      padding: 36px 24px;
+      padding: 32px 22px;
       box-shadow: 0 12px 44px rgba(15, 41, 51, .12);
-      border: 2px solid rgba(13, 148, 136, .38);
+      border: 2px solid rgba(13, 148, 136, .42);
       text-align: center;
     }
+    .price-stack-title {
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .price-stack-list {
+      list-style: none;
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid rgba(13, 148, 136, .2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: .84rem;
+    }
+    .price-stack-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(15, 41, 51, .12);
+      color: var(--slate);
+    }
+    .price-stack-list li:last-child {
+      border-bottom: none;
+    }
+    .price-stack-list s {
+      color: var(--texto-muted);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+    .price-stack-free {
+      color: var(--verde);
+      font-weight: 800;
+      font-size: .75rem;
+      white-space: nowrap;
+    }
     .price-old {
-      font-size: 1rem; color: var(--texto-muted);
-      text-decoration: line-through;
+      font-size: .98rem; color: var(--texto-muted);
       margin-bottom: 4px;
     }
     .price-new {
@@ -796,7 +880,7 @@
       color: var(--verde);
       font-weight: 800; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase;
       padding: 5px 14px; border-radius: 100px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     /* ===== GUARANTEE & FAQ ===== */
@@ -868,7 +952,8 @@
       padding: 28px 20px;
       font-size: .78rem;
     }
-    .footer-link-btn {
+    .footer-link-btn,
+    footer a {
       background: none;
       border: none;
       color: rgba(255,255,255,.88);
@@ -963,64 +1048,29 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
-    /* ===== WHATSAPP FLOATING BUTTON (OCULTO NA 1ª DOBRA PARA NÃO ATRAPALHAR) ===== */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 70px; right: 14px;
-      background-color: #25D366;
-      color: white;
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
-      z-index: 9999;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: scale(.9);
-      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
-    }
-    .whatsapp-float.visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: scale(1);
-    }
-    @media (min-width: 768px) {
-      .whatsapp-float {
-        bottom: 24px; right: 24px; width: 58px; height: 58px;
-        opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1);
-      }
-    }
-    .whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
-    @media (min-width: 768px) {
-      .whatsapp-float svg { width: 32px; height: 32px; }
-    }
-    .whatsapp-float:hover { transform: scale(1.08); color: white; }
   </style>
 </head>
 <body>
 
 <div class="top-bar">
-  🛋️ <strong>Protocolo Sofá Novo™</strong> · Cronograma caseiro de 20 minutos
+  🛋️ <strong>Protocolo Sofá Novo™</strong> · Fórmula de Flotação Capilar™ em 20 minutos
 </div>
 
 <!-- =========================================================
-     HERO SECTION (ENCAIXE COMPLETO NA TELA DO IPHONE 12)
+     HERO SECTION (INIMIGO COMUM + MECANISMO ÚNICO NA 1ª DOBRA)
      ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
     <div class="hero-badge">
-      ✨ Sem máquina cara · Sem encharcar o sofá
+      ✨ Sem máquina extratora · Sem encharcar a espuma
     </div>
 
     <h1>
-      Tire manchas, gordura e cheiro ruim do seu sofá em <span>20 minutos</span> com 4 itens de mercado
+      Não é falta de força para esfregar — é o <span>Efeito Esponja Invertida</span>: veja como a <span>Fórmula de Flotação Capilar™</span> puxa manchas e gordura do seu sofá em 20 minutos
     </h1>
 
     <p class="hero-sub">
-      Veja no vídeo rápido como puxar a sujeira no pano seco — <strong>sem mancha amarelada e sem encharcar a espuma</strong>.
+      Assista ao vídeo rápido e veja como 4 ativos na proporção exata limpam a seco — <strong>sem mancha amarelada e secando em até 2 horas</strong>.
     </p>
 
     <!-- POCKET VSL – Carregamento Instantâneo (Lite Facade 9:16) -->
@@ -1043,9 +1093,9 @@
               </svg>
             </span>
             <span class="vsl-unmute-content">
-              <span class="vsl-unmute-alert">🔊 VÍDEO RÁPIDO · 90S</span>
+              <span class="vsl-unmute-alert">🔊 VÍDEO RÁPIDO</span>
               <span class="vsl-unmute-title">TOQUE PARA OUVIR</span>
-              <span class="vsl-unmute-sub">Ver cronograma de 20 min</span>
+              <span class="vsl-unmute-sub">Ver flotação a seco em 20 min</span>
             </span>
           </button>
         </div>
@@ -1056,19 +1106,19 @@
     <div id="cta-hero-wrapper">
       <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-hero">
         <span class="btn-cta-main">QUERO O PROTOCOLO POR R$&nbsp;37</span>
-        <span class="btn-cta-sub">Acesso imediato no WhatsApp e E-mail</span>
+        <span class="btn-cta-sub">Fórmula completa + Tabela por Tecido · Acesso imediato</span>
       </a>
-      <small class="cta-note">🔒 Compra 100% segura · Garantia de 7 dias</small>
+      <small class="cta-note">🔒 Compra 100% segura · Garantia incondicional de 7 dias</small>
     </div>
 
-    <!-- FAIXA DE PROVA RÁPIDA (LOGO ABAIXO DO BOTÃO) -->
+    <!-- FAIXA DE PROVA RÁPIDA -->
     <div class="hero-proof-strip">
       <div class="proof-pill">
-        <span class="proof-pill-top">Cronograma</span>
+        <span class="proof-pill-top">Aplicação</span>
         <span class="proof-pill-main">20 Minutos</span>
       </div>
       <div class="proof-pill">
-        <span class="proof-pill-top">Itens de Mercado</span>
+        <span class="proof-pill-top">4 Ativos</span>
         <span class="proof-pill-main">Menos de R$ 25</span>
       </div>
       <div class="proof-pill">
@@ -1096,76 +1146,88 @@
 </div>
 
 <!-- =========================================================
-     SEÇÃO 2 – POR QUE RECEITAS CASEIRAS MANCHAM O SOFÁ
+     SEÇÃO 2 – O INIMIGO COMUM (EXTERNO + OCULTO)
      ========================================================= -->
 <section class="section">
   <div class="container text-center">
-    <span class="section-label">O que ninguém te explica</span>
-    <h2 class="section-title">Por que passar pano úmido ou vinagre com bicarbonato piora a mancha?</h2>
-    <p class="section-desc">
-      Quando você tenta limpar um sofá do jeito errado, acontecem três coisas que estragam a aparência do tecido:
-    </p>
+    <span class="section-label">A verdade que ninguém te conta</span>
+    <h2 class="section-title">Por que vinagre com bicarbonato ou spray caro de mercado fazem seu sofá ficar com mancha amarela e sujar o dobro?</h2>
+
+    <div class="enemy-intro-box">
+      <p>
+        Durante anos, as empresas que cobram <strong>R$ 250 a R$ 350 por visita</strong> espalharam a ideia de que <em>"só máquina extratora industrial limpa sofá"</em>. E quando você tenta resolver sozinha em casa, cai em uma das três armadilhas abaixo:
+      </p>
+    </div>
 
     <div class="alert-grid">
       <div class="alert-card">
-        <span class="alert-tag">Erro 1 · Mancha em Volta</span>
-        <h3>Esfregar Só o Lugar da Mancha</h3>
-        <p>Molhar só um pedacinho empurra a sujeira para dentro e, quando seca, a marca escura sobe para as bordas formando aquele contorno amarelado feio.</p>
+        <span class="alert-tag">Armadilha 1 · Efeito Esponja Invertida</span>
+        <h3>Receitas com Água, Vinagre e Bicarbonato</h3>
+        <p>Quando a umidade atravessa os 2 primeiros milímetros do tecido e molha a espuma interna, a espuma age como uma esponja invertida durante a secagem lenta: ela puxa a poeira antiga de dentro para fora e cria aquela <strong>aureola amarelada feia</strong> e cheiro de cachorro molhado.</p>
       </div>
       <div class="alert-card">
-        <span class="alert-tag">Erro 2 · Cheiro Ruim</span>
-        <h3>Encharcar a Espuma de Dentro</h3>
-        <p>Jogar água demais deixa o interior do sofá molhado por vários dias, criando mofo e aquele cheiro forte de cachorro molhado na sala inteira.</p>
+        <span class="alert-tag">Armadilha 2 · Filme Pegajoso</span>
+        <h3>Sprays Limpa-Estofados Prontos</h3>
+        <p>Os sprays caros vendidos em supermercado vêm carregados de tensoativos pesados que ficam presos na fibra. O sofá até parece melhor na hora, mas o resíduo pegajoso funciona como um <strong>ímã de poeira</strong> que deixa os braços encardidos duas semanas depois.</p>
       </div>
       <div class="alert-card">
-        <span class="alert-tag">Erro 3 · Tecido Áspero</span>
-        <h3>Usar Sabão Comum ou Receita Forte</h3>
-        <p>Detergente de cozinha, sabão em pó ou excesso de bicarbonato deixam o tecido duro e fazem grudar ainda mais poeira nos dias seguintes.</p>
+        <span class="alert-tag">Armadilha 3 · Erro de Proporção</span>
+        <h3>Esfregar Só em Cima da Mancha</h3>
+        <p>Aplicar produto fora da medida e esfregar apenas no ponto sujo espalha a gordura para as bordas e deixa o tecido duro, áspero e com marca de contorno visível de longe.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     SEÇÃO 3 – O CRONOGRAMA DE 20 MINUTOS
+     SEÇÃO 3 – O MECANISMO ÚNICO (FÓRMULA DE FLOTAÇÃO CAPILAR™)
      ========================================================= -->
 <section class="section steps-section">
   <div class="container text-center">
-    <span class="section-label">Passo a passo simples</span>
-    <h2 class="section-title">Como funciona o Cronograma de 20 Minutos</h2>
+    <span class="section-label">O Mecanismo Único</span>
+    <h2 class="section-title">Como a Fórmula de Flotação Capilar™ limpa apenas a superfície da fibra em 20 minutos</h2>
     <p class="section-desc">
-      Você abre o guia ilustrado no celular e segue três etapas rápidas, sem fazer bagunça e sem molhar a espuma:
+      Em vez de encharcar o sofá para dissolver a sujeira, você usa a proporção exata de 4 ativos de mercado para fazer a sujeira <strong>flutuar para fora do tecido</strong>:
     </p>
+
+    <div class="mechanism-banner">
+      <div class="mechanism-banner-title">
+        🔬 O Princípio da Transferência a Seco (Camada de 2mm)
+      </div>
+      <p>
+        Quando combinados na ordem e medida certas para o seu tipo de tecido, os 4 ativos criam uma <strong>micro-névoa de baixa penetração</strong> que age somente nos 2 milímetros superficiais da fibra. Ela quebra a gordura e o suor a frio e suspende as partículas para cima — onde um simples pano de microfibra seco puxa tudo por contato, sem deixar uma gota descer para a espuma.
+      </p>
+    </div>
 
     <div class="steps-grid">
       <div class="step-card">
-        <div class="step-num">Minutos 0 a 5</div>
-        <h3>Misturinha Segura e Borrifada Leve</h3>
-        <p>Você mistura 4 itens simples de mercado (menos de R$ 25 no total) e borrifa só uma névoa leve de uma costura na outra, sem encharcar.</p>
+        <div class="step-num">Minutos 0 a 5 · Fase 1</div>
+        <h3>Proporção Exata + Névoa Superficial</h3>
+        <p>Você consulta a tabela do seu tecido (suede, linho, veludo ou courino), mistura os 4 ativos na medida certa e borrifa apenas uma névoa leve de costura a costura.</p>
       </div>
       <div class="step-card">
-        <div class="step-num">Minutos 5 a 15</div>
-        <h3>Escovinha Macia + Pano Seco</h3>
-        <p>Passa uma escova de cerdas macias para soltar a gordura e o suor, e em seguida passa o pano de microfibra seco — a sujeira sai toda no pano.</p>
+        <div class="step-num">Minutos 5 a 15 · Fase 2</div>
+        <h3>Flotação da Gordura + Pano Seco</h3>
+        <p>Com uma escova de cerdas macias, você ativa a micro-espuma seca que traz a gordura encrostada para cima e passa o pano de microfibra seco — a sujeira sai toda no pano.</p>
       </div>
       <div class="step-card">
-        <div class="step-num">Minutos 15 a 20</div>
-        <h3>Acabamento e Secagem em 2 Horas</h3>
-        <p>Alinha o tecido com o pano limpo e deixa ventilar. Como a espuma de dentro ficou seca, o sofá fica pronto para usar em até 2 horas.</p>
+        <div class="step-num">Minutos 15 a 20 · Fase 3</div>
+        <h3>Evaporação Rápida em até 2 Horas</h3>
+        <p>Você faz o alinhamento final da fibra com pano limpo. Como o agente volátil evapora rápido e a espuma interna ficou intacta, o sofá fica seco e cheiroso em até 2 horas.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     SEÇÃO 4 – PRÉVIA VISUAL + O QUE VOCÊ RECEBE HOJE
+     SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS E BÔNUS
      ========================================================= -->
 <section class="section deliverables-section">
   <div class="container text-center">
     <span class="section-label">Veja por dentro do material</span>
-    <h2 class="section-title">Tudo o que vem dentro do Protocolo Sofá Novo™</h2>
+    <h2 class="section-title">Tudo o que você recebe dentro do Protocolo Sofá Novo™</h2>
     <p class="section-desc">
-      Um guia digital ilustrado, direto ao ponto e fácil de ler no celular enquanto você limpa o sofá em casa.
+      Um guia digital ilustrado, com medidas exatas e passo a passo visual para abrir no celular enquanto aplica no sofá.
     </p>
 
     <!-- MOLDURA DE CELULAR (EXIBE O VÍDEO DA PRÉVIA VISUAL ASSIM QUE VOCÊ COLAR O LINK) -->
@@ -1176,7 +1238,7 @@
           <strong>Protocolo Sofá Novo™</strong>
           <span>Acesso direto no celular</span>
         </div>
-        <span class="phone-live-pill">Prévia</span>
+        <span class="phone-live-pill">Por dentro</span>
       </div>
 
       <!-- Slot de vídeo da prévia (ativado automaticamente quando PREVIEW_VIDEO_LINK for preenchido) -->
@@ -1187,19 +1249,19 @@
       <!-- Prévia visual em cartões das páginas do guia -->
       <div class="phone-pages-stack" id="preview-cards-fallback">
         <div class="phone-page-card">
-          <span class="phone-page-tag">Página 1 · Lista de Mercado</span>
-          <h4>Os 4 Itens Baratos (Menos de R$ 25)</h4>
-          <p>Medidas exatas na colher/copo para fazer sua misturinha segura sem manchar suede, linho ou veludo.</p>
+          <span class="phone-page-tag">Módulo 1 · A Fórmula</span>
+          <h4>Fórmula de Flotação Capilar™ (4 Ativos)</h4>
+          <p>Ordem exata de mistura e proporção calibrada para suede, linho, veludo, chenille e courino sem desbotar.</p>
         </div>
         <div class="phone-page-card" style="border-left-color: #16A34A;">
-          <span class="phone-page-tag" style="color: #15803D;">Página 2 · Passo a Passo</span>
+          <span class="phone-page-tag" style="color: #15803D;">Módulo 2 · Execução</span>
           <h4>Cronograma Visual de 20 Minutos</h4>
-          <p>Ordem certa para limpar braços, assentos e encosto de costura a costura e puxar a sujeira no pano seco.</p>
+          <p>Sequência exata para braços, assentos e encosto de costura a costura sem deixar marca de contorno.</p>
         </div>
         <div class="phone-page-card" style="border-left-color: #F59E0B;">
-          <span class="phone-page-tag" style="color: #B45309;">Página 3 · Emergências</span>
-          <h4>Tabela Tira-Manchas &amp; Xixi de Pet</h4>
-          <p>O que passar na hora em café, comida, suco e como tirar o odor de cachorro ou gato da fibra.</p>
+          <span class="phone-page-tag" style="color: #B45309;">Bônus · SOS 60 Segundos</span>
+          <h4>Guia Mancha Fresca &amp; Odor de Pet</h4>
+          <p>O que fazer nos primeiros 60 segundos quando cai café, suco, vinho ou xixi de cachorro antes de penetrar.</p>
         </div>
       </div>
     </div>
@@ -1210,8 +1272,19 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
+          <h3>Fórmula de Flotação Capilar™ (Medidas Exatas)</h3>
+          <span class="benefit-value-tag">Valor avulso: R$ 67,00</span>
+          <p>Os 4 ativos de mercado (menos de R$ 25 no total), a ordem correta de preparo e as proporções exatas para não deixar resíduo pegajoso.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
           <h3>Cronograma Ilustrado de 20 Minutos</h3>
-          <p>O passo a passo completo mostrando exatamente como limpar braços, assentos e encosto sem deixar mancha marcada.</p>
+          <span class="benefit-value-tag">Valor avulso: R$ 47,00</span>
+          <p>O passo a passo visual mostrando exatamente como limpar braços engordurados, assentos e encosto evitando o Efeito Esponja Invertida.</p>
         </div>
       </div>
       <div class="benefit-item">
@@ -1219,26 +1292,9 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
-          <h3>Lista de Compras por Menos de R$ 25</h3>
-          <p>Os 4 itens baratos de mercado e as medidas exatas para fazer sua misturinha caseira sem desbotar suede, linho ou veludo.</p>
-        </div>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>Guia Rápido Tira-Manchas e Pet</h3>
-          <p>O que passar na hora em manchas de café, comida, suco, caneta e como tirar o cheiro de xixi de cachorro ou gato de verdade.</p>
-        </div>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>Checklist Para Abrir no Celular</h3>
-          <p>Resumo prático de 1 página para você consultar no mercado e acompanhar cada etapa enquanto limpa.</p>
+          <h3>Tabela de Diluição Segura por Tecido + Checklist</h3>
+          <span class="benefit-value-tag">Valor avulso: R$ 27,00</span>
+          <p>Ajuste fino de concentração para suede, linho, veludo, chenille e courino + checklist de 1 página para abrir no celular durante a limpeza.</p>
         </div>
       </div>
       <div class="benefit-item benefit-item--bonus">
@@ -1247,7 +1303,8 @@
         </div>
         <div>
           <h3>BÔNUS 1 · Guia Colchão Limpo Sem Encharcar</h3>
-          <p>Como tirar manchas amareladas de suor e deixar colchões de casal e solteiro limpos e cheirosos no mesmo dia.</p>
+          <span class="benefit-value-tag">Valor avulso: R$ 37,00 · GRÁTIS HOJE</span>
+          <p>Como remover manchas amareladas de suor e deixar colchões de casal e solteiro higienizados e secos no mesmo dia.</p>
         </div>
       </div>
       <div class="benefit-item benefit-item--bonus">
@@ -1256,7 +1313,18 @@
         </div>
         <div>
           <h3>BÔNUS 2 · Cadeiras da Sala e Bancos de Carro</h3>
-          <p>Como renovar cadeiras estofadas da mesa de jantar e bancos de tecido do carro em 15 minutos.</p>
+          <span class="benefit-value-tag">Valor avulso: R$ 27,00 · GRÁTIS HOJE</span>
+          <p>Como renovar cadeiras estofadas da mesa de jantar e bancos de tecido do carro em 15 minutos sem desmontar nada.</p>
+        </div>
+      </div>
+      <div class="benefit-item benefit-item--bonus">
+        <div class="benefit-check">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div>
+          <h3>BÔNUS 3 · Guia SOS Mancha Fresca (60 Segundos)</h3>
+          <span class="benefit-value-tag">Valor avulso: R$ 19,00 · GRÁTIS HOJE</span>
+          <p>Protocolo de emergência para agir nos primeiros 60 segundos em derramamento de café, vinho, molho e xixi de pet.</p>
         </div>
       </div>
     </div>
@@ -1269,7 +1337,7 @@
 <section class="section reviews-section">
   <div class="container text-center">
     <span class="section-label">Resultados reais em casa</span>
-    <h2 class="section-title">Quem aplicou o cronograma em 20 minutos aprovou</h2>
+    <h2 class="section-title">Quem aplicou a Fórmula de Flotação Capilar™ aprovou</h2>
     <div class="reviews-summary">
       ★★★★★ 4,9/5 de avaliação · Clientes verificados
     </div>
@@ -1280,7 +1348,7 @@
         <div>
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
-            "Eu achava que só alugando uma máquina cara daria para tirar aquela gordura escura dos braços do meu sofá retrátil. Segui o cronograma de 20 minutos com borrifador e pano seco e o pano saiu preto de sujeira. Ficou novo!"
+            "Eu achava que só alugando uma máquina cara daria para tirar aquela gordura escura dos braços do meu sofá retrátil. Segui a proporção para suede e o cronograma de 20 minutos — o pano de microfibra saiu preto de sujeira e secou rapidinho!"
           </p>
         </div>
         <div class="review-author">
@@ -1297,7 +1365,7 @@
         <div>
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
-            "Uma vez tentei limpar uma mancha de café com sabão e água e ficou uma marca amarela gigante e cheiro de cachorro molhado. Fazendo o assento inteiro com pouca umidade como ensina no guia, a mancha sumiu e secou em menos de 2 horas."
+            "Uma vez passei vinagre com bicarbonato numa mancha de café e ficou aquela borda amarela gigante e cheiro de cachorro molhado. Fazendo a névoa leve de costura a costura como ensina no guia, a mancha sumiu e secou em menos de 2 horas."
           </p>
         </div>
         <div class="review-author">
@@ -1314,7 +1382,7 @@
         <div>
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
-            "Me cobraram R$ 290 só para limpar o sofá da sala, fora as 6 cadeiras da mesa. Gastei R$ 37 no protocolo e R$ 22 nos itens do mercado, limpei o sofá, as cadeiras e ainda tirei o cheiro de xixi do meu cachorro no colchão."
+            "Me cobraram R$ 290 só para limpar o sofá da sala, fora as 6 cadeiras da mesa. Gastei R$ 37 no protocolo e R$ 22 nos ativos do mercado, limpei o sofá, as cadeiras e ainda tirei o odor de xixi do meu cachorro no colchão."
           </p>
         </div>
         <div class="review-author">
@@ -1330,21 +1398,30 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO 6 – COMPARATIVO E OFERTA
+     SEÇÃO 6 – COMPARATIVO CONTRA O INIMIGO + OFERTA STACKED
      ========================================================= -->
 <section class="section price-section" id="oferta">
   <div class="container text-center">
-    <span class="section-label">Faça as contas</span>
-    <h2 class="section-title">Na primeira limpeza o protocolo já se paga 6 vezes</h2>
+    <span class="section-label">Compare antes de gastar</span>
+    <h2 class="section-title">Na primeira aplicação o protocolo já se paga até 7 vezes</h2>
 
     <div class="compare-box">
       <div class="compare-col">
         <h4>Empresa de Limpeza</h4>
-        <div class="compare-price">R$ 200 a R$ 350</div>
+        <div class="compare-price">R$ 250 a R$ 350</div>
         <ul>
           <li>❌ Cobrado <strong>por visita e por peça</strong></li>
           <li>❌ Caiu café ou sujou de novo? Paga tudo outra vez</li>
           <li>❌ Precisa agendar e esperar dias em casa</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h4>Sprays de Mercado</h4>
+        <div class="compare-price">R$ 55 a R$ 90</div>
+        <ul>
+          <li>❌ Rende pouco e não tira gordura encrostada</li>
+          <li>❌ Deixa filme pegajoso que gruda mais poeira</li>
+          <li>❌ Não tem diluição calibrada por tecido</li>
         </ul>
       </div>
       <div class="compare-col compare-col--win">
@@ -1352,21 +1429,53 @@
         <div class="compare-price">R$ 37,00 (Único)</div>
         <ul>
           <li>✅ Limpe <strong>sofás, cadeiras e colchões</strong> quantas vezes quiser</li>
-          <li>✅ Guia digital seu para sempre no celular</li>
+          <li>✅ Fórmula de Flotação Capilar™ a seco</li>
           <li>✅ Pronto em 20 minutos e seco em até 2 horas</li>
         </ul>
       </div>
     </div>
 
     <div class="price-card">
-      <p class="price-old">De R$ 97,00</p>
+      <div class="price-stack-title">Resumo de tudo o que você libera agora:</div>
+      <ul class="price-stack-list">
+        <li>
+          <span>✅ Fórmula de Flotação Capilar™ (Medidas Exatas)</span>
+          <s>R$ 67,00</s>
+        </li>
+        <li>
+          <span>✅ Cronograma Ilustrado de 20 Minutos</span>
+          <s>R$ 47,00</s>
+        </li>
+        <li>
+          <span>✅ Tabela de Diluição por Tecido + Checklist</span>
+          <s>R$ 27,00</s>
+        </li>
+        <li>
+          <span>🎁 Bônus 1: Guia Colchão Limpo Sem Encharcar</span>
+          <s>R$ 37,00</s>
+        </li>
+        <li>
+          <span>🎁 Bônus 2: Cadeiras da Sala e Bancos de Carro</span>
+          <s>R$ 27,00</s>
+        </li>
+        <li>
+          <span>🎁 Bônus 3: Guia SOS Mancha Fresca (60 Segundos)</span>
+          <s>R$ 19,00</s>
+        </li>
+        <li>
+          <span>🎁 Bônus 4: 7 Dias de Suporte Tira-Dúvidas</span>
+          <span class="price-stack-free">INCLUSO</span>
+        </li>
+      </ul>
+
+      <p class="price-old">De <s>R$ 224,00</s> por apenas:</p>
       <p class="price-new">R$ 37<small style="font-size:.45em; vertical-align:super;">,00</small></p>
-      <span class="price-tag">✓ Pagamento Único · Guia Completo + 2 Bônus</span>
+      <span class="price-tag">✓ Pagamento Único · Acesso Vitalício Imediato</span>
 
       <div>
         <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-price">
           <span class="btn-cta-main">SIM! QUERO LIMPAR MEU SOFÁ POR R$&nbsp;37</span>
-          <span class="btn-cta-sub">Receba o guia no WhatsApp e E-mail</span>
+          <span class="btn-cta-sub">Receba o protocolo no WhatsApp e E-mail</span>
         </a>
         <small class="cta-note" style="margin-top: 12px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Entrega instantânea</small>
       </div>
@@ -1385,7 +1494,7 @@
       </div>
       <div>
         <h3>7 Dias de Garantia Incondicional</h3>
-        <p>Receba o guia agora e teste o cronograma de 20 minutos em um assento ou braço do seu sofá hoje. Se você não vir a sujeira sair no pano ou achar que não funciona para o seu sofá, devolvemos 100% dos seus R$ 37 sem burocracia.</p>
+        <p>Receba o protocolo agora e teste a Fórmula de Flotação Capilar™ em um assento ou braço do seu sofá hoje. Se você não vir a sujeira sair no pano seco ou achar que não funciona para o seu sofá, devolvemos 100% dos seus R$ 37 sem burocracia.</p>
       </div>
     </div>
 
@@ -1398,19 +1507,19 @@
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Preciso mesmo não ter máquina extratora nem aspirador de água?</button>
         <div class="faq-a">
-          <p>Não precisa. Você usa apenas um borrifador comum, uma escova macia e panos de microfibra secos. Como não encharcamos a espuma, o próprio pano seco puxa a sujeira solta na superfície. Se tiver aspirador de pó comum em casa, usa só para tirar a poeira antes de começar.</p>
+          <p>Não precisa. Como a Fórmula de Flotação Capilar™ age apenas nos 2 primeiros milímetros da fibra sem molhar a espuma, o próprio pano de microfibra seco absorve toda a sujeira solta na superfície. Se tiver aspirador de pó comum em casa, usa só para tirar a poeira solta antes de começar.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Os 4 itens são fáceis de achar ou preciso ir em loja especializada?</button>
+        <button class="faq-q" aria-expanded="false">Os 4 ativos da fórmula são fáceis de achar?</button>
         <div class="faq-a">
-          <p>São itens comuns de limpeza doméstica que você encontra em qualquer supermercado ou mercadinho de bairro (e muitas vezes já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e rende para várias limpezas.</p>
+          <p>Sim. São itens de fácil acesso encontrados em qualquer supermercado ou mercadinho de bairro (muitas vezes você já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e o segredo está na ordem de mistura e na proporção calibrada para cada tecido.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Serve para sofá de linho, suede, veludo ou retrátil?</button>
         <div class="faq-a">
-          <p>Sim. O guia mostra o jeito certo de limpar suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero.</p>
+          <p>Sim. O protocolo traz a Tabela de Diluição Segura mostrando a proporção exata para suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero.</p>
         </div>
       </div>
       <div class="faq-item">
@@ -1422,13 +1531,13 @@
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Tem risco de ficar manchado ou com cheiro de mofo depois que secar?</button>
         <div class="faq-a">
-          <p>Não. O cronograma ensina a limpar o assento ou braço inteiro de uma ponta na outra com pouca umidade, evitando aquelas manchas marcadas em volta e deixando o sofá seco em até 2 horas.</p>
+          <p>Não. O cronograma evita o Efeito Esponja Invertida ensinando você a aplicar a névoa leve de costura a costura sem atingir a espuma interna, deixando o sofá seco e pronto para uso em até 2 horas.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Como recebo o protocolo após o pagamento?</button>
         <div class="faq-a">
-          <p>Assim que o Pix ou cartão é aprovado, você recebe o link para abrir e baixar o guia completo diretamente no seu WhatsApp e no seu e-mail.</p>
+          <p>Assim que o Pix ou cartão é aprovado, você recebe o link para abrir e baixar o guia completo e todos os bônus diretamente no seu WhatsApp e no seu e-mail.</p>
         </div>
       </div>
     </div>
@@ -1443,14 +1552,16 @@
 </section>
 
 <!-- =========================================================
-     FOOTER (SEM LINKS MORTOS)
+     FOOTER (SEM LINKS MORTOS E SEM BOTÃO FLUTUANTE ROUBANDO CLIQUE)
      ========================================================= -->
 <footer>
-  <p>© 2026 Protocolo Sofá Novo™. Todos os direitos reservados.</p>
+  <p>© 2026 Protocolo Sofá Novo™ · Casa em Dia. Todos os direitos reservados.</p>
   <p style="margin-top:8px;">
     <button type="button" class="footer-link-btn" onclick="abrirModalLegal('modal-privacidade')">Política de Privacidade</button>
     &nbsp;·&nbsp;
     <button type="button" class="footer-link-btn" onclick="abrirModalLegal('modal-termos')">Termos de Uso</button>
+    &nbsp;·&nbsp;
+    <a href="https://wa.me/5511914152947?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Protocolo%20Sof%C3%A1%20Novo." target="_blank" rel="noopener noreferrer">Suporte WhatsApp</a>
   </p>
 </footer>
 
@@ -1489,20 +1600,6 @@
     LIBERAR GUIA →
   </a>
 </div>
-
-<!-- =========================================================
-     WHATSAPP FLOATING BUTTON (APARECE AO ROLAR ABAIXO DO HERO)
-     ========================================================= -->
-<a href="https://wa.me/5511914152947?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Protocolo%20Sof%C3%A1%20Novo." 
-   class="whatsapp-float" 
-   id="whatsapp-float"
-   target="_blank" 
-   rel="noopener noreferrer" 
-   aria-label="Fale conosco no WhatsApp">
-  <svg viewBox="0 0 24 24">
-    <path d="M12.031 0C5.385 0 0 5.383 0 12.03c0 2.128.553 4.2 1.603 6.02L.21 23.46l5.572-1.462A11.96 11.96 0 0012.031 24c6.646 0 12.03-5.383 12.03-12.03S18.677 0 12.031 0zm5.952 17.106c-.244.685-1.417 1.282-1.946 1.343-.418.049-1.002.164-3.136-.722-2.585-1.074-4.225-3.69-4.354-3.864-.13-.173-1.04-1.385-1.04-2.643 0-1.258.654-1.878.887-2.124.232-.246.505-.308.673-.308.17 0 .338.003.486.01.161.008.377-.061.593.456.223.535.753 1.838.82 1.97.067.133.111.288.028.455-.083.167-.126.271-.253.421-.127.15-.265.33-.38.455-.126.136-.263.284-.112.545.152.261.674 1.114 1.442 1.8.991.884 1.83 1.155 2.097 1.285.267.13.423.111.583-.07.16-.183.69-1.32.906-1.748.215-.429.432-.34.674-.246.241.094 1.536.723 1.8.854.263.13.438.196.502.304.064.11.064.631-.18 1.316z"/>
-  </svg>
-</a>
 
 <!-- =========================================================
      CONFIGURAÇÃO E SCRIPTS (ZERO BLOQUEIO DE CARREGAMENTO)
@@ -1643,16 +1740,14 @@
     if (e.target && e.target.id === id) fecharModalLegal(id);
   }
 
-  // Barra Sticky e WhatsApp Flutuante no Mobile após passar do botão principal do Hero
+  // Barra Sticky no Mobile após passar do botão principal do Hero
   const stickyBar = document.getElementById('mobile-sticky-bar');
-  const waFloat = document.getElementById('whatsapp-float');
   const heroCta = document.getElementById('cta-hero-wrapper');
-  if (heroCta) {
+  if (stickyBar && heroCta) {
     window.addEventListener('scroll', () => {
       const rect = heroCta.getBoundingClientRect();
       const passouHero = rect.bottom < 0;
       if (stickyBar) stickyBar.classList.toggle('visible', passouHero);
-      if (waFloat) waFloat.classList.toggle('visible', passouHero);
     }, { passive: true });
   }
 </script>
