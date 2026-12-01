@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Protocolo Sofá Novo™ – Receita Caseira de 20 Minutos sem Máquina Cara</title>
-  <meta name="description" content="Conheça a Técnica de Flotação e Evaporação Rápida com 4 ingredientes de mercado que tira manchas, gordura e mau cheiro do seu sofá em 20 minutos sem encharcar e secando em até 2 horas.">
+  <title>Protocolo Sofá Novo™ – Limpeza a Seco em 20 Minutos Sem Estragar o Tecido</title>
+  <meta name="description" content="O método caseiro com medidas exatas por tipo de tecido para tirar gordura, manchas e cheiro de pet do seu sofá em 20 minutos sem encharcar a espuma e secando em até 2 horas.">
 
-  <!-- Preconnect leve apenas para fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -50,10 +49,10 @@
     body {
       font-family: 'Inter', system-ui, sans-serif;
       color: #0F172A;
-      background: #F5F8F8;
+      background: #F8FAFC;
       line-height: 1.62;
       overflow-x: hidden;
-      padding-bottom: 72px;
+      padding-bottom: 74px;
     }
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
@@ -61,11 +60,12 @@
 
     /* ===== PALETTE TOKENS ===== */
     :root {
-      --bg-soft:       #F5F8F8;
+      --bg-soft:       #F8FAFC;
       --bg-card:       #FFFFFF;
       --slate:         #0F2933;
       --slate-deep:    #081A21;
       --teal:          #0D9488;
+      --teal-dark:     #0F766E;
       --teal-light:    #2DD4BF;
       --teal-soft:     #CCFBF1;
       --verde:         #15803D;
@@ -73,6 +73,8 @@
       --verde-borda:   #14532D;
       --alerta:        #B91C1C;
       --alerta-soft:   #FEF2F2;
+      --amber-soft:    #FFFBEB;
+      --amber-border:  #F59E0B;
       --texto:         #0F172A;
       --texto-muted:   #475569;
       --sombra:        0 6px 24px rgba(15, 41, 51, .07);
@@ -94,10 +96,10 @@
       50%      { box-shadow: 0 7px 24px rgba(22, 163, 74, .48), 0 0 0 10px rgba(22, 163, 74, 0); }
     }
     @keyframes fade-up {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .fade-up { animation: fade-up .4s ease-out both; }
+    .fade-up { animation: fade-up .35s ease-out both; }
 
     /* ===== TOP ALERT BAR ===== */
     .top-bar {
@@ -117,14 +119,14 @@
     }
     .top-bar strong { color: #2DD4BF; }
 
-    /* ===== HERO (ENCAIXE COMPLETO NA 1ª DOBRA DO IPHONE 12 COM FOTO COMPARATIVA) ===== */
+    /* ===== HERO (1ª DOBRA CALIBRADA PARA IPHONE 12: HEADLINE + COMPARATIVO + CTA VISÍVEIS) ===== */
     .hero {
       position: relative;
       text-align: center;
       padding: 12px 14px 30px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .14) 0%, transparent 62%),
-        linear-gradient(180deg, #FFFFFF 0%, #F5F8F8 100%);
+        radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .13) 0%, transparent 62%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
     }
     @media (min-width: 768px) {
       .hero { padding: 36px 20px 52px; }
@@ -134,8 +136,8 @@
     .hero-badge {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--teal-soft);
-      border: 1px solid rgba(13, 148, 136, .3);
-      color: #0F766E;
+      border: 1px solid rgba(13, 148, 136, .32);
+      color: var(--teal-dark);
       font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
       padding: 3px 10px; border-radius: 100px;
       margin-bottom: 8px;
@@ -145,8 +147,8 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.24rem, 4.2vw, 2.2rem);
-      line-height: 1.16;
+      font-size: clamp(1.22rem, 4.1vw, 2.15rem);
+      line-height: 1.17;
       margin-bottom: 8px;
       letter-spacing: -.02em;
     }
@@ -158,17 +160,17 @@
     }
 
     .hero-sub {
-      font-size: clamp(.82rem, 2.2vw, 1.04rem);
+      font-size: clamp(.82rem, 2.2vw, 1.03rem);
       color: var(--texto-muted);
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto 14px;
-      line-height: 1.38;
+      line-height: 1.4;
     }
     @media (min-width: 768px) {
       .hero-sub { margin-bottom: 20px; line-height: 1.52; }
     }
 
-    /* ===== HERO COMPARATIVE PROOF CARD (SUBSTITUI O VÍDEO COM CARREGAMENTO INSTANTÂNEO) ===== */
+    /* ===== HERO COMPARATIVE CARD ===== */
     .hero-compare-card {
       position: relative;
       width: 100%;
@@ -178,7 +180,7 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 10px 28px rgba(15, 41, 51, .14);
-      border: 2px solid rgba(13, 148, 136, .38);
+      border: 2px solid rgba(13, 148, 136, .4);
     }
     @media (min-width: 768px) {
       .hero-compare-card { margin-bottom: 22px; border-radius: var(--radius); }
@@ -215,7 +217,7 @@
     }
     .compare-pill-right {
       right: 10px;
-      background: rgba(21, 128, 61, .94);
+      background: rgba(21, 128, 61, .95);
       color: #FFFFFF;
     }
     .hero-compare-caption {
@@ -234,14 +236,14 @@
       .hero-compare-caption { font-size: .8rem; padding: 9px 14px; }
     }
 
-    /* ===== CTA BUTTON (SLEEK, PROPORCIONAL E SEM QUEBRA) ===== */
+    /* ===== CTA BUTTON ===== */
     .btn-cta {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
@@ -300,7 +302,7 @@
     }
     .bump-hint {
       display: block;
-      max-width: 430px;
+      max-width: 440px;
       margin: 10px auto 0;
       padding: 8px 12px;
       background: #F0FDFA;
@@ -370,7 +372,7 @@
       margin-bottom: 8px;
     }
     .section-title {
-      font-size: clamp(1.38rem, 3.8vw, 2.05rem);
+      font-size: clamp(1.36rem, 3.8vw, 2.02rem);
       line-height: 1.24;
       margin-bottom: 14px;
     }
@@ -381,20 +383,52 @@
       font-size: clamp(.92rem, 2.2vw, 1.02rem);
     }
 
-    /* ===== SEÇÃO 2 – O INIMIGO COMUM ===== */
-    .enemy-intro-box {
-      max-width: 720px;
-      margin: 0 auto 26px;
+    /* ===== SEÇÃO 2 – IDENTIFICAÇÃO EMOCIONAL COM O DIA A DIA ===== */
+    .empathy-section {
       background: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 20px 18px;
-      border: 1px solid rgba(15, 41, 51, .1);
-      box-shadow: var(--sombra);
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .empathy-grid {
+      display: grid;
+      gap: 14px;
+      max-width: 780px;
+      margin: 0 auto 26px;
       text-align: left;
-      font-size: .94rem;
+    }
+    @media (min-width: 640px) {
+      .empathy-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .empathy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-soft);
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .empathy-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .empathy-item p {
+      font-size: .9rem;
       color: var(--texto);
+      line-height: 1.5;
+    }
+    .empathy-callout {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #F0FDFA;
+      border: 1px solid rgba(13, 148, 136, .35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: .92rem;
+      color: var(--slate);
     }
 
+    /* ===== SEÇÃO 3 – O INIMIGO COMUM ===== */
     .alert-grid {
       display: grid;
       gap: 18px;
@@ -422,7 +456,7 @@
       margin-bottom: 10px;
     }
     .alert-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       margin-bottom: 8px;
       color: var(--slate);
     }
@@ -431,12 +465,12 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO 3 – O MECANISMO NOMEADO ===== */
+    /* ===== SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA (LINGUAGEM 100% COTIDIANA) ===== */
     .steps-section {
       background: #FFFFFF;
     }
     .secret-banner {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 30px;
       background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
       border: 1.5px solid rgba(13, 148, 136, .42);
@@ -471,23 +505,23 @@
       background: var(--bg-soft);
       border: 1px solid rgba(13, 148, 136, .22);
       border-radius: var(--radius);
-      padding: 26px 20px;
+      padding: 24px 20px;
     }
     .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 0 12px;
-      height: 36px;
+      height: 34px;
       border-radius: 10px;
       background: var(--teal);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: .82rem;
+      font-size: .8rem;
       margin-bottom: 14px;
     }
     .step-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       margin-bottom: 8px;
     }
     .step-card p {
@@ -495,23 +529,24 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS E BÔNUS ===== */
+    /* ===== SEÇÃO 5 – AMOSTRA PALPÁVEL DO GUIA NO CELULAR + ENTREGÁVEIS ===== */
     .deliverables-section {
       background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%);
       color: #FFFFFF;
     }
     .deliverables-section .section-label { color: var(--teal-light); }
     .deliverables-section .section-title { color: #FFFFFF; }
-    .deliverables-section .section-desc  { color: rgba(255,255,255,.82); }
+    .deliverables-section .section-desc  { color: rgba(255,255,255,.84); }
 
+    /* Mockup Realista da Tabela de Medidas por Tecido dentro do Celular */
     .guide-preview-box {
-      max-width: 300px;
-      margin: 0 auto 36px;
+      max-width: 360px;
+      margin: 0 auto 38px;
       background: #0B222B;
-      border: 3px solid rgba(45, 212, 191, .45);
+      border: 3px solid rgba(45, 212, 191, .55);
       border-radius: 26px;
       padding: 14px 12px 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .38);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .42);
       text-align: left;
     }
     .phone-notch {
@@ -525,20 +560,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(13, 148, 136, .22);
-      border: 1px solid rgba(45, 212, 191, .3);
+      background: rgba(13, 148, 136, .25);
+      border: 1px solid rgba(45, 212, 191, .35);
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 10px;
     }
     .phone-header-bar strong {
-      font-size: .78rem;
+      font-size: .8rem;
       color: var(--teal-light);
       display: block;
     }
     .phone-header-bar span {
       font-size: .66rem;
-      color: rgba(255,255,255,.78);
+      color: rgba(255,255,255,.8);
     }
     .phone-live-pill {
       background: var(--verde-top);
@@ -551,34 +586,57 @@
       white-space: nowrap;
     }
 
-    .phone-pages-stack {
-      display: grid;
-      gap: 8px;
-    }
-    .phone-page-card {
+    .fabric-sample-sheet {
       background: #FFFFFF;
       color: var(--slate);
-      border-radius: 10px;
-      padding: 10px 12px;
-      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
-    .phone-page-tag {
-      font-size: .62rem;
+    .fabric-sheet-title {
+      font-size: .72rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-dark);
       letter-spacing: .04em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .phone-page-card h4 {
-      font-size: .82rem;
+    .fabric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 5px;
+      font-size: .74rem;
+    }
+    .fabric-row:last-child { margin-bottom: 0; }
+    .fabric-name {
       font-weight: 800;
       color: var(--slate);
-      margin: 2px 0;
     }
-    .phone-page-card p {
-      font-size: .72rem;
-      color: var(--texto-muted);
-      line-height: 1.38;
+    .fabric-spec {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--verde);
+      background: #DCFCE7;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .fabric-lock-note {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px dashed #F59E0B;
     }
 
     .benefit-grid { display: grid; gap: 16px; text-align: left; }
@@ -597,8 +655,8 @@
     }
     .benefit-item--highlight {
       grid-column: 1 / -1;
-      border-color: rgba(45, 212, 191, .7);
-      background: linear-gradient(135deg, rgba(13, 148, 136, .26) 0%, rgba(15, 41, 51, .6) 100%);
+      border-color: rgba(45, 212, 191, .75);
+      background: linear-gradient(135deg, rgba(13, 148, 136, .28) 0%, rgba(15, 41, 51, .65) 100%);
     }
     .benefit-check {
       flex-shrink: 0;
@@ -624,9 +682,9 @@
       border-radius: 6px;
       margin-bottom: 6px;
     }
-    .benefit-item p { color: rgba(255,255,255,.86); font-size: .88rem; }
+    .benefit-item p { color: rgba(255,255,255,.88); font-size: .88rem; }
 
-    /* ===== PROVA SOCIAL (AVALIAÇÕES + FOTOS REAIS) ===== */
+    /* ===== SEÇÃO 6 – PROVA SOCIAL ===== */
     .reviews-section {
       background: #FFFFFF;
     }
@@ -719,7 +777,7 @@
       white-space: nowrap;
     }
 
-    /* ===== COMPARATIVO + OFERTA COM ANCORAGEM REALISTA ===== */
+    /* ===== SEÇÃO 7 – COMPARATIVO + OFERTA ===== */
     .price-section {
       background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .1) 0%, transparent 60%), var(--bg-soft);
     }
@@ -1013,27 +1071,27 @@
 <body>
 
 <div class="top-bar">
-  🛋️ <strong>Protocolo Sofá Novo™</strong> · Limpeza a seco em 20 minutos sem encharcar
+  🛋️ <strong>Casa em Dia · Protocolo Sofá Novo™</strong> · Limpeza a seco em 20 min sem encharcar
 </div>
 
 <!-- =========================================================
-     HERO SECTION (SEM VÍDEO · FOTO COMPARATIVA ANTES E DEPOIS + CTA NA 1ª DOBRA)
+     HERO SECTION (1ª DOBRA: PROMESSA + COMPARATIVO + BOTÃO DIRETO)
      ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
     <div class="hero-badge">
-      ✨ Sem máquina cara · Sem encharcar o sofá
+      ✨ Medidas exatas por tecido · Sem máquina cara
     </div>
 
     <h1>
-      A receita caseira com <span>4 ingredientes de mercado</span> que tira manchas, gordura e mau cheiro do seu sofá em <span>20 minutos</span>
+      Como tirar <span>gordura escura, manchas e cheiro de pet</span> do seu sofá em <span>20 minutos</span> sem molhar a espuma
     </h1>
 
     <p class="hero-sub">
-      Sem pagar R$ 300 para empresa de limpeza, <strong>sem esfregar até cansar o braço</strong> e sem deixar mancha amarela depois que seca — pronto para usar em até 2 horas.
+      O passo a passo ilustrado com as <strong>medidas certas para suede, linho, veludo e retrátil</strong> (usando 4 itens simples de mercado) — sem esfregar com força, sem borda amarela e <strong>seco em até 2 horas</strong>.
     </p>
 
-    <!-- FOTO COMPARATIVA ANTES E DEPOIS (CARREGAMENTO INSTANTÂNEO) -->
+    <!-- FOTO COMPARATIVA ANTES E DEPOIS -->
     <div class="hero-compare-card">
       <div class="hero-compare-media">
         <span class="compare-pill-left">Antes</span>
@@ -1046,27 +1104,27 @@
         >
       </div>
       <div class="hero-compare-caption">
-        Resultado real com <strong>borrifada leve de costura a costura</strong> + pano de microfibra seco
+        Borrifada leve de <strong>costura a costura</strong> + pano de microfibra seco puxando a sujeira por cima
       </div>
     </div>
 
-    <!-- CTA PRINCIPAL IMEDIATAMENTE ABAIXO DA FOTO COMPARATIVA -->
+    <!-- CTA PRINCIPAL NA 1ª DOBRA -->
     <div id="cta-hero-wrapper">
       <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-hero">
         <span class="btn-cta-main">QUERO O PROTOCOLO POR R$&nbsp;37</span>
-        <span class="btn-cta-sub">Receita completa + Medidas por tecido · Acesso imediato</span>
+        <span class="btn-cta-sub">Medidas por tecido + Passo a passo ilustrado · Acesso imediato</span>
       </a>
-      <small class="cta-note">🔒 Compra 100% segura · Garantia incondicional de 7 dias</small>
+      <small class="cta-note">🔒 Pagamento único · Liberação na hora no WhatsApp e E-mail · 7 dias de garantia</small>
     </div>
 
     <!-- FAIXA DE PROVA RÁPIDA -->
     <div class="hero-proof-strip">
       <div class="proof-pill">
-        <span class="proof-pill-top">Tempo</span>
+        <span class="proof-pill-top">Aplicação</span>
         <span class="proof-pill-main">20 Minutos</span>
       </div>
       <div class="proof-pill">
-        <span class="proof-pill-top">4 Ingredientes</span>
+        <span class="proof-pill-top">4 Itens de Mercado</span>
         <span class="proof-pill-main">Menos de R$ 25</span>
       </div>
       <div class="proof-pill">
@@ -1081,129 +1139,169 @@
 <div class="trust-bar">
   <span>
     <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-    Sem Manchar o Tecido
+    Sem Manchar Linho, Suede ou Veludo
   </span>
   <span>
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-    Sem Máquina Extratora Cara
+    Sem Alugar Extratora Cara
   </span>
   <span>
     <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10z"/></svg>
-    Acesso Imediato no WhatsApp
+    Suporte de 7 Dias no WhatsApp
   </span>
 </div>
 
 <!-- =========================================================
-     SEÇÃO 2 – O INIMIGO COMUM
+     SEÇÃO 2 – IDENTIFICAÇÃO COM A ROTINA REAL DE QUEM TEM SOFÁ EM CASA
+     ========================================================= -->
+<section class="section empathy-section">
+  <div class="container text-center">
+    <span class="section-label">Isso acontece aí na sua sala?</span>
+    <h2 class="section-title">Você passa aspirador, limpa a casa inteira, mas o sofá continua com cara de encardido?</h2>
+    <p class="section-desc">
+      Não é falta de limpeza da sua parte. No dia a dia, o tecido do sofá vai absorvendo coisas que aspirador comum não puxa:
+    </p>
+
+    <div class="empathy-grid">
+      <div class="empathy-item">
+        <span class="empathy-icon">🛋️</span>
+        <p><strong>Aquela faixa escura nos braços e no encosto</strong> onde todo mundo apoia a mão e a cabeça — e você acaba jogando uma manta por cima quando chega visita.</p>
+      </div>
+      <div class="empathy-item">
+        <span class="empathy-icon">🐾</span>
+        <p><strong>Cheiro de cachorro molhado ou marca de patinha</strong> que volta toda vez que o tempo fecha ou a sala fica fechada.</p>
+      </div>
+      <div class="empathy-item">
+        <span class="empathy-icon">☕</span>
+        <p><strong>Manchas de café, suco ou comida</strong> que você tentou tirar na hora e acabaram virando uma auréola amarelada maior ainda depois que secou.</p>
+      </div>
+      <div class="empathy-item">
+        <span class="empathy-icon">💸</span>
+        <p><strong>Orçamentos de R$ 250 a R$ 350</strong> toda vez que você chama uma empresa — e na semana seguinte alguém derruba algo de novo.</p>
+      </div>
+    </div>
+
+    <div class="empathy-callout">
+      A boa notícia: você não precisa pagar R$ 300 por visita e nem arriscar estragar seu sofá testando dicas soltas da internet. O segredo está na <strong>proporção certa para cada tecido</strong> e na forma como você puxa a sujeira sem molhar a espuma.
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SEÇÃO 3 – POR QUE AS TENTATIVAS COMUNS MANCHAM O SOFÁ
      ========================================================= -->
 <section class="section">
   <div class="container text-center">
-    <span class="section-label">Por que nada funcionou até hoje</span>
-    <h2 class="section-title">Por que pagar empresa cara, comprar spray de mercado ou jogar vinagre com bicarbonato estraga o seu sofá?</h2>
-
-    <div class="enemy-intro-box">
-      <p>
-        Durante anos fizeram você acreditar que sofá engordurado só fica limpo pagando <strong>R$ 250 a R$ 350</strong> para uma empresa levar máquina pesada na sua casa. E quando você tenta resolver sozinha em casa, cai em uma dessas três armadilhas:
-      </p>
-    </div>
+    <span class="section-label">Evite esse erro</span>
+    <h2 class="section-title">Por que jogar vinagre com bicarbonato ou comprar spray de mercado piora a mancha?</h2>
 
     <div class="alert-grid">
       <div class="alert-card">
-        <span class="alert-tag">Armadilha 1 · Receitas da Internet</span>
-        <h3>Jogar Água, Vinagre e Bicarbonato</h3>
-        <p>Quando você molha demais o sofá, a água desce para a espuma de dentro. Enquanto demora dias para secar, a sujeira antiga sobe de volta para o tecido — criando aquela <strong>mancha amarela gigante em volta</strong> e cheiro de cachorro molhado na sala.</p>
+        <span class="alert-tag">Erro 1 · Dicas da Internet</span>
+        <h3>Encharcar com Água, Vinagre e Bicarbonato</h3>
+        <p>Quando você joga mistura líquida no meio do assento, a água afunda na espuma. Enquanto demora dias para secar, ela <strong>puxa a sujeira velha de dentro para cima</strong> — formando aquela borda amarela feia e cheiro úmido.</p>
       </div>
       <div class="alert-card">
-        <span class="alert-tag">Armadilha 2 · Sprays de Mercado</span>
-        <h3>Produtos Prontos Que Deixam o Tecido Grudento</h3>
-        <p>Aqueles limpa-estofados caros do supermercado até dão uma disfarçada na hora, mas deixam um resíduo grudento no tecido que faz <strong>grudar o dobro de poeira</strong> duas semanas depois.</p>
+        <span class="alert-tag">Erro 2 · Sprays de Supermercado</span>
+        <h3>Produtos Prontos Que Deixam Resíduo Grudento</h3>
+        <p>Sprays limpa-estofados caros disfarçam na hora, mas deixam uma película grudenta nas fibras que faz <strong>grudar o dobro de poeira e gordura</strong> duas semanas depois.</p>
       </div>
       <div class="alert-card">
-        <span class="alert-tag">Armadilha 3 · Erro na Medida</span>
+        <span class="alert-tag">Erro 3 · Medida Errada no Tecido</span>
         <h3>Esfregar Só em Cima da Mancha</h3>
-        <p>Passar produto forte fora da medida e esfregar só no pedaço manchado espalha a gordura para as bordas, deixa o tecido áspero e marca ainda mais o sofá.</p>
+        <p>Esfregar com força só no pedaço manchado espalha a gordura para as bordas, deixa o tecido áspero e desbota tecidos mais delicados como linho e suede.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     SEÇÃO 3 – O MECANISMO NOMEADO
+     SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA (SIMPLES E DIRETO)
      ========================================================= -->
 <section class="section steps-section">
   <div class="container text-center">
-    <span class="section-label">O segredo do Protocolo Sofá Novo™</span>
-    <h2 class="section-title">A Técnica de Flotação e Evaporação Rápida™: 4 ingredientes que puxam a sujeira sem molhar a espuma</h2>
+    <span class="section-label">O Método Casa em Dia</span>
+    <h2 class="section-title">Como o Protocolo Sofá Novo™ puxa a sujeira para o pano seco em 20 minutos</h2>
     <p class="section-desc">
-      Em vez de encharcar o sofá por dentro, você usa uma proporção exata feita com 4 itens de mercado que solta a sujeira só na superfície em 20 minutos:
+      Em vez de molhar o sofá por dentro, você trabalha apenas na superfície do tecido em 3 passos simples:
     </p>
 
     <div class="secret-banner">
       <div class="secret-banner-title">
-        💡 Por que isso NÃO é como as "misturinhas" da internet?
+        💡 Por que esse método funciona onde as misturinhas falham?
       </div>
       <p>
-        O problema do vinagre com bicarbonato é que a água afunda na espuma e puxa a sujeira velha de volta para cima. Já na <strong>Técnica de Flotação e Evaporação Rápida™</strong>, a ordem e a medida exata dos 4 ingredientes criam uma névoa leve que <strong>quebra a tensão da gordura só na superfície</strong> enquanto evapora rápido — antes que a umidade consiga descer para o enchimento. Você não precisa esfregar com força: a mistura solta a sujeira em 3 minutos e você só recolhe tudo no pano seco.
+        Cada tecido reage de um jeito à umidade e aos produtos. No <strong>Protocolo Sofá Novo™</strong>, você combina <strong>4 ingredientes simples de mercado</strong> (menos de R$ 25 no total) na <strong>medida exata do seu tecido</strong>, aplica uma névoa leve de costura a costura e deixa agir por 3 minutos. A sujeira solta por cima do fio e você só recolhe tudo no pano de microfibra seco — antes que qualquer umidade chegue na espuma.
       </p>
     </div>
 
     <div class="steps-grid">
       <div class="step-card">
         <div class="step-num">Minutos 0 a 5 · Passo 1</div>
-        <h3>Prepare na Medida do Seu Tecido</h3>
-        <p>Você olha a medida do seu sofá (suede, linho, veludo ou courino), mistura os 4 ingredientes simples de mercado e borrifa só uma névoa leve de costura a costura.</p>
+        <h3>Consulte a Medida do Seu Tecido</h3>
+        <p>Abra a tabela no celular, veja a medida exata na colher/copo para o seu sofá (suede, linho, veludo, chenille ou courino) e borrife uma névoa leve de costura a costura.</p>
       </div>
       <div class="step-card">
         <div class="step-num">Minutos 5 a 15 · Passo 2</div>
-        <h3>3 Minutos de Ação + Pano Seco (Sem Esforço)</h3>
-        <p>Deixe a mistura agir por 3 minutos para soltar a gordura sozinha, passe uma escovinha de cerdas macias sem fazer força e recolha tudo no pano de microfibra seco — a sujeira sai inteira no pano.</p>
+        <h3>3 Minutos de Ação + Pano Seco</h3>
+        <p>Espere 3 minutos para a mistura soltar a gordura sozinha, passe uma escovinha macia bem leve e recolha tudo com pano de microfibra seco — você vê a sujeira saindo no pano.</p>
       </div>
       <div class="step-card">
         <div class="step-num">Minutos 15 a 20 · Passo 3</div>
-        <h3>Seco e Cheiroso em até 2 Horas</h3>
-        <p>Você finaliza alinhando o tecido com pano limpo. Como a espuma de dentro não molhou, o sofá fica seco, macio e pronto para sentar em até 2 horas.</p>
+        <h3>Seco e Pronto em até 2 Horas</h3>
+        <p>Finalize alinhando o tecido com pano limpo. Como a espuma interna não ficou encharcada, o sofá seca rápido, fica macio e sem cheiro de umidade.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     SEÇÃO 4 – PRÉVIA VISUAL + ENTREGÁVEIS E BÔNUS
+     SEÇÃO 5 – AMOSTRA PALPÁVEL DO GUIA + ENTREGÁVEIS E BÔNUS
      ========================================================= -->
 <section class="section deliverables-section">
   <div class="container text-center">
-    <span class="section-label">Veja por dentro do material</span>
-    <h2 class="section-title">Tudo o que você recebe dentro do Protocolo Sofá Novo™</h2>
+    <span class="section-label">Veja o que você abre no celular</span>
+    <h2 class="section-title">Um guia visual pronto para usar enquanto limpa o sofá</h2>
     <p class="section-desc">
-      Um guia digital ilustrado, com as medidas exatas e o passo a passo visual para abrir no celular enquanto limpa o sofá em casa.
+      Nada de texto enrolado: você abre no WhatsApp ou celular, confere a linha do seu tecido e segue o passo a passo ilustrado.
     </p>
 
+    <!-- MOCKUP PALPÁVEL DA TABELA DE MEDIDAS POR TECIDO -->
     <div class="guide-preview-box">
       <div class="phone-notch"></div>
       <div class="phone-header-bar">
         <div>
-          <strong>Protocolo Sofá Novo™</strong>
-          <span>Acesso direto no celular</span>
+          <strong>Tabela de Medidas por Tecido</strong>
+          <span>Protocolo Sofá Novo™ · Guia Ilustrado</span>
         </div>
-        <span class="phone-live-pill">Por dentro</span>
+        <span class="phone-live-pill">Amostra</span>
       </div>
 
-      <div class="phone-pages-stack">
-        <div class="phone-page-card">
-          <span class="phone-page-tag">Página 1 · A Receita</span>
-          <h4>Os 4 Ingredientes + Medidas Exatas</h4>
-          <p>Ordem certa de preparo e medida na colher/copo para suede, linho, veludo, chenille e courino sem manchar.</p>
+      <div class="fabric-sample-sheet">
+        <div class="fabric-sheet-title">
+          <span>Proporção Segura + Secagem</span>
+          <span>5 Tecidos</span>
         </div>
-        <div class="phone-page-card" style="border-left-color: #16A34A;">
-          <span class="phone-page-tag" style="color: #15803D;">Página 2 · Passo a Passo</span>
-          <h4>Cronograma Visual de 20 Minutos</h4>
-          <p>Ordem certa para limpar braços, assentos e encosto de costura a costura e puxar tudo no pano seco.</p>
+        <div class="fabric-row">
+          <span class="fabric-name">Suede / Camurça</span>
+          <span class="fabric-spec">Medida A · Seca 1h30</span>
         </div>
-        <div class="phone-page-card" style="border-left-color: #F59E0B;">
-          <span class="phone-page-tag" style="color: #B45309;">Bônus · SOS Na Hora</span>
-          <h4>Guia Mancha Fresca &amp; Xixi de Pet</h4>
-          <p>O que passar na hora quando cai café, suco, comida ou xixi de cachorro antes de penetrar na espuma.</p>
+        <div class="fabric-row">
+          <span class="fabric-name">Linho / Algodão</span>
+          <span class="fabric-spec">Medida B · Seca 2h00</span>
         </div>
+        <div class="fabric-row">
+          <span class="fabric-name">Veludo / Chenille</span>
+          <span class="fabric-spec">Medida C · Seca 1h45</span>
+        </div>
+        <div class="fabric-row">
+          <span class="fabric-name">Courino / Sintético</span>
+          <span class="fabric-spec">Medida D · Seca 30min</span>
+        </div>
+      </div>
+
+      <div class="fabric-lock-note">
+        🔒 As medidas exatas na colher/copo e a ordem dos 4 itens são liberadas logo após a confirmação.
       </div>
     </div>
 
@@ -1213,9 +1311,9 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
-          <h3>A Receita Caseira e as Medidas Exatas (4 Ingredientes)</h3>
+          <h3>A Receita Caseira e a Ordem Certa (4 Itens de Mercado)</h3>
           <span class="benefit-value-tag">Valor avulso: R$ 37,00</span>
-          <p>Os 4 itens baratos de mercado (menos de R$ 25 no total), a ordem certa de mistura e as medidas na colher/copo para não deixar resíduo grudento.</p>
+          <p>Os 4 ingredientes baratos (menos de R$ 25 no total) e a ordem exata de preparo para limpar sem deixar resíduo grudento no tecido.</p>
         </div>
       </div>
       <div class="benefit-item">
@@ -1223,9 +1321,9 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
-          <h3>Cronograma Ilustrado de 20 Minutos</h3>
+          <h3>Tabela de Medidas por Tipo de Tecido + Checklist</h3>
           <span class="benefit-value-tag">Valor avulso: R$ 27,00</span>
-          <p>O passo a passo visual mostrando exatamente como limpar braços engordurados, assentos e encosto sem deixar mancha amarela.</p>
+          <p>A proporção segura para suede, linho, veludo, chenille e courino sem desbotar + checklist de 1 página para seguir no celular.</p>
         </div>
       </div>
       <div class="benefit-item">
@@ -1233,9 +1331,9 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
-          <h3>Tabela de Medidas por Tecido + Checklist</h3>
+          <h3>Cronograma Visual de 20 Minutos (Costura a Costura)</h3>
           <span class="benefit-value-tag">Valor avulso: R$ 17,00</span>
-          <p>Medida certa para suede, linho, veludo, chenille e courino sem desbotar + checklist de 1 página para consultar no mercado e no celular.</p>
+          <p>Como aplicar nos braços engordurados, assentos e encosto de costura a costura para não formar auréola amarela quando secar.</p>
         </div>
       </div>
       <div class="benefit-item benefit-item--bonus">
@@ -1245,7 +1343,7 @@
         <div>
           <h3>BÔNUS 1 · Guia Colchão Limpo Sem Encharcar</h3>
           <span class="benefit-value-tag">Valor avulso: R$ 16,00 · GRÁTIS HOJE</span>
-          <p>Como tirar manchas amareladas de suor e deixar colchões de casal e solteiro limpos e cheirosos no mesmo dia.</p>
+          <p>Como tirar marcas amareladas de suor e odores de colchões de casal e solteiro pela manhã e dormir nele à noite.</p>
         </div>
       </div>
       <div class="benefit-item benefit-item--bonus">
@@ -1265,7 +1363,7 @@
         <div>
           <h3>BÔNUS 3 · Guia SOS Mancha Fresca (O Que Fazer na Hora)</h3>
           <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE</span>
-          <p>O que fazer nos primeiros segundos quando cai café, vinho, molho ou xixi de pet antes de manchar o tecido.</p>
+          <p>O que fazer nos primeiros segundos quando cai café, vinho, molho ou xixi de pet antes de penetrar na espuma.</p>
         </div>
       </div>
       <div class="benefit-item benefit-item--bonus benefit-item--highlight">
@@ -1273,9 +1371,9 @@
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
         <div>
-          <h3>BÔNUS 4 · 7 Dias de Suporte Tira-Dúvidas Direto no WhatsApp</h3>
-          <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE · APLIQUE SEM MEDO</span>
-          <p>Ficou na dúvida sobre qual é o tecido do seu sofá ou como agir em uma mancha específica? Mande uma foto no nosso WhatsApp durante 7 dias e confirmamos a medida exata para você aplicar com total segurança.</p>
+          <h3>BÔNUS 4 · 7 Dias de Suporte Tira-Dúvidas no WhatsApp</h3>
+          <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE · APLIQUE SEM MEDO DE ERRAR</span>
+          <p>Não sabe qual é o tecido do seu sofá ou tem uma mancha difícil? Mande uma foto no nosso WhatsApp por 7 dias e confirmamos a medida exata para você limpar com total segurança.</p>
         </div>
       </div>
     </div>
@@ -1283,27 +1381,25 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO 5 – PROVA SOCIAL (COM FOTOS REAIS)
+     SEÇÃO 6 – PROVA SOCIAL (FOTOS E RELATOS REAIS)
      ========================================================= -->
 <section class="section reviews-section">
   <div class="container text-center">
-    <span class="section-label">Resultados reais em casa</span>
-    <h2 class="section-title">Quem aplicou o Protocolo Sofá Novo™ em 20 minutos aprovou</h2>
+    <span class="section-label">Quem já testou em casa</span>
+    <h2 class="section-title">Veja o resultado no pano seco e no sofá de quem aplicou</h2>
     <div class="reviews-summary">
-      ★★★★★ 4,9/5 de avaliação · Clientes verificados
+      ★★★★★ 4,9/5 de satisfação · Clientes verificados
     </div>
 
     <div class="reviews-grid">
-      <!-- Depoimento 1 -->
       <div class="review-card">
         <div>
           <div class="review-proof-frame">
             <img src="prova-braco.jpg" alt="Antes e depois do braço de sofá suede limpo" loading="lazy">
           </div>
-
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
-            "Eu achava que só alugando uma máquina cara daria para tirar aquela gordura escura dos braços do meu sofá retrátil. Fiz a receita na medida para suede e segui os 20 minutos — o pano de microfibra saiu preto de sujeira e secou rapidinho!"
+            "Eu achava que só pagando R$ 300 pra empresa vir com máquina daria pra tirar aquela gordura escura dos braços do meu sofá retrátil. Segui a medida pro suede e em 20 minutos o pano saiu preto de sujeira e secou super rápido!"
           </p>
         </div>
         <div class="review-author">
@@ -1315,13 +1411,11 @@
         </div>
       </div>
 
-      <!-- Depoimento 2 -->
       <div class="review-card">
         <div>
           <div class="review-proof-frame">
             <img src="prova-pano.jpg" alt="Pano de microfibra com a sujeira retirada do sofá" loading="lazy">
           </div>
-
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
             "Uma vez passei vinagre com bicarbonato numa mancha de café e ficou aquela borda amarela gigante e cheiro de cachorro molhado. Borrifando leve de costura a costura como ensina no guia, a mancha sumiu e secou em menos de 2 horas."
@@ -1336,13 +1430,11 @@
         </div>
       </div>
 
-      <!-- Depoimento 3 -->
       <div class="review-card">
         <div>
           <div class="review-proof-frame">
             <img src="prova-whats.jpg" alt="Print do WhatsApp mostrando sofá limpo e seco" loading="lazy">
           </div>
-
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
             "Me cobraram R$ 290 só para limpar o sofá da sala, fora as 6 cadeiras da mesa. Gastei R$ 37 no protocolo e R$ 22 nos itens do mercado, limpei o sofá, as cadeiras e ainda tirei o cheiro de xixi do meu cachorro no colchão."
@@ -1361,30 +1453,30 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO 6 – COMPARATIVO CONTRA O INIMIGO + OFERTA REALISTA
+     SEÇÃO 7 – COMPARATIVO + OFERTA DIRETA
      ========================================================= -->
 <section class="section price-section" id="oferta">
   <div class="container text-center">
-    <span class="section-label">Compare antes de gastar</span>
-    <h2 class="section-title">Mais barato que 1 único spray de supermercado — e resolve de verdade</h2>
+    <span class="section-label">Faça a conta antes de gastar</span>
+    <h2 class="section-title">Mais barato que 1 único spray limpa-sofá do supermercado</h2>
 
     <div class="compare-box">
       <div class="compare-col">
-        <h4>Empresa de Limpeza</h4>
+        <h4>Empresa de Higienização</h4>
         <div class="compare-price">R$ 250 a R$ 350</div>
         <ul>
           <li>❌ Cobrado <strong>por visita e por peça</strong></li>
-          <li>❌ Caiu café ou sujou de novo? Paga tudo outra vez</li>
-          <li>❌ Precisa agendar e esperar dias em casa</li>
+          <li>❌ Sujou de novo? Paga tudo outra vez</li>
+          <li>❌ Precisa agendar e esperar dias</li>
         </ul>
       </div>
       <div class="compare-col">
         <h4>1 Spray de Mercado</h4>
         <div class="compare-price">R$ 35 a R$ 55</div>
         <ul>
-          <li>❌ Acaba rápido e não tira gordura encrostada</li>
-          <li>❌ Deixa o tecido grudento e suja mais rápido</li>
-          <li>❌ Não tem medida certa para cada tecido</li>
+          <li>❌ Acaba rápido e não tira gordura velha</li>
+          <li>❌ Deixa resíduo grudento no tecido</li>
+          <li>❌ Sem medida segura para linho/suede</li>
         </ul>
       </div>
       <div class="compare-col compare-col--win">
@@ -1392,25 +1484,25 @@
         <div class="compare-price">R$ 37,00 (Único)</div>
         <ul>
           <li>✅ Limpe <strong>sofás, cadeiras e colchões</strong> quantas vezes quiser</li>
-          <li>✅ Técnica de Flotação com 4 itens de mercado</li>
-          <li>✅ Pronto em 20 minutos e seco em até 2 horas</li>
+          <li>✅ Medidas exatas para não manchar o tecido</li>
+          <li>✅ Pronto em 20 minutos e seco em até 2h</li>
         </ul>
       </div>
     </div>
 
     <div class="price-card">
-      <div class="price-stack-title">Resumo de tudo o que você libera agora:</div>
+      <div class="price-stack-title">Tudo o que você recebe hoje no seu celular:</div>
       <ul class="price-stack-list">
         <li>
-          <span>✅ Receita Caseira e Medidas Exatas (4 Ingredientes)</span>
+          <span>✅ Receita Caseira + Ordem Certa (4 Itens de Mercado)</span>
           <s>R$ 37,00</s>
         </li>
         <li>
-          <span>✅ Cronograma Ilustrado de 20 Minutos</span>
+          <span>✅ Tabela de Medidas por Tecido + Checklist</span>
           <s>R$ 27,00</s>
         </li>
         <li>
-          <span>✅ Tabela de Medidas por Tecido + Checklist</span>
+          <span>✅ Cronograma Ilustrado de 20 Minutos</span>
           <s>R$ 17,00</s>
         </li>
         <li>
@@ -1426,22 +1518,22 @@
           <span class="price-stack-free">GRÁTIS</span>
         </li>
         <li>
-          <span>🎁 Bônus 4: 7 Dias de Suporte Tira-Dúvidas no WhatsApp</span>
+          <span>🎁 Bônus 4: 7 Dias de Suporte no WhatsApp</span>
           <span class="price-stack-free">INCLUSO</span>
         </li>
       </ul>
 
       <p class="price-old">De <s>R$ 97,00</s> por apenas:</p>
       <p class="price-new">R$ 37<small style="font-size:.45em; vertical-align:super;">,00</small></p>
-      <p class="price-real-compare">Menos do que 1 único frasco de limpa-estofados no supermercado</p>
-      <span class="price-tag">✓ Pagamento Único · Acesso Vitalício Imediato</span>
+      <p class="price-real-compare">Pagamento único · Sem mensalidade · Acesso vitalício</p>
+      <span class="price-tag">✓ Liberação Imediata no WhatsApp e E-mail</span>
 
       <div>
         <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-price">
           <span class="btn-cta-main">SIM! QUERO LIMPAR MEU SOFÁ POR R$&nbsp;37</span>
-          <span class="btn-cta-sub">Receba o protocolo no WhatsApp e E-mail</span>
+          <span class="btn-cta-sub">Receber guia completo + 4 bônus agora</span>
         </a>
-        <small class="cta-note" style="margin-top: 12px;">🔒 Ambiente 100% seguro · Pix ou Cartão · Entrega instantânea</small>
+        <small class="cta-note" style="margin-top: 12px;">🔒 Compra 100% segura · Pix ou Cartão · Garantia de 7 dias</small>
         <span class="bump-hint">
           💡 <strong>Dica:</strong> na próxima tela você também poderá adicionar o <strong>Guia Sofá Blindado</strong> (impermeabilização caseira contra líquidos) com desconto especial.
         </span>
@@ -1451,7 +1543,7 @@
 </section>
 
 <!-- =========================================================
-     SEÇÃO 7 – GARANTIA & FAQ
+     SEÇÃO 8 – GARANTIA & FAQ
      ========================================================= -->
 <section class="section" style="background: #FFFFFF;">
   <div class="container">
@@ -1461,12 +1553,12 @@
       </div>
       <div>
         <h3>7 Dias de Garantia Incondicional</h3>
-        <p>Receba o protocolo agora e teste a receita em um assento ou braço do seu sofá hoje. Se você não vir a sujeira sair no pano seco ou achar que não funciona para o seu sofá, devolvemos 100% dos seus R$ 37 sem burocracia.</p>
+        <p>Libere o protocolo agora e teste em um braço ou assento do seu sofá hoje mesmo. Se você não vir a sujeira sair no pano seco ou achar que não serve para o seu sofá, devolvemos 100% dos seus R$ 37 sem perguntas.</p>
       </div>
     </div>
 
     <div class="text-center" style="margin-bottom: 24px;">
-      <span class="section-label">Dúvidas frequentes</span>
+      <span class="section-label">Tire suas dúvidas</span>
       <h2 class="section-title">Perguntas Frequentes</h2>
     </div>
 
@@ -1474,43 +1566,37 @@
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Preciso mesmo não ter máquina extratora nem aspirador de água?</button>
         <div class="faq-a">
-          <p>Não precisa. Como a Técnica de Flotação e Evaporação Rápida™ age só por cima do tecido sem molhar a espuma de dentro, o próprio pano de microfibra seco puxa toda a sujeira solta na superfície. Se tiver aspirador de pó comum em casa, usa só para tirar a poeira solta antes de começar.</p>
+          <p>Não precisa. Como o método age apenas na superfície do tecido sem encharcar a espuma de dentro, o próprio pano de microfibra seco puxa toda a sujeira solta por cima. Se você tiver aspirador de pó comum em casa, usa só para tirar a poeira solta antes de começar.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Os 4 ingredientes da receita são fáceis de achar?</button>
+        <button class="faq-q" aria-expanded="false">Os 4 ingredientes são fáceis de achar no mercado?</button>
         <div class="faq-a">
-          <p>Sim. São itens comuns de limpeza doméstica encontrados em qualquer supermercado ou mercadinho de bairro (e muitas vezes você já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e o segredo está na ordem de mistura e na medida certa para cada tecido.</p>
+          <p>Sim. São itens comuns encontrados em qualquer supermercado ou mercadinho de bairro (e muitas vezes você já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e o segredo está na ordem de preparo e na medida certa para cada tecido.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Serve para sofá de linho, suede, veludo ou retrátil?</button>
         <div class="faq-a">
-          <p>Sim. O protocolo traz a Tabela de Medidas por Tecido mostrando a proporção exata para suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero — além do suporte de 7 dias no WhatsApp caso queira confirmar o seu tecido.</p>
+          <p>Sim. O protocolo traz a Tabela de Medidas por Tecido mostrando a proporção exata para suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero — além do suporte de 7 dias no WhatsApp caso queira mandar foto para confirmar o seu tecido.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Funciona em sofá muito encardido ou com mancha antiga?</button>
         <div class="faq-a">
-          <p>Sim para gordura acumulada nos braços e encosto, suor, poeira encrostada e manchas do dia a dia (café, suco, comida e pet). Em manchas muito antigas que já tingiram ou queimaram o fio com alvejante, o protocolo clareia bastante e devolve o cheiro de limpo sem danificar o tecido.</p>
+          <p>Sim para gordura acumulada nos braços e encosto, suor, poeira encrostada e manchas do dia a dia (café, suco, comida e pet). Em manchas muito antigas que já queimaram o fio com alvejante, o protocolo clareia bastante e devolve o cheiro de limpo sem danificar o tecido.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Tem risco de ficar manchado ou com cheiro de mofo depois que secar?</button>
         <div class="faq-a">
-          <p>Não. O cronograma ensina você a borrifar leve de costura a costura sem deixar água descer para a espuma de dentro, deixando o sofá seco e pronto para uso em até 2 horas.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Consigo proteger o sofá depois de limpar para não manchar de novo?</button>
-        <div class="faq-a">
-          <p>Sim! Logo após clicar no botão de compra, na tela do checkout você terá a opção de adicionar o guia complementar <strong>Sofá Blindado</strong>, que ensina como criar uma barreira protetora caseira contra líquidos e respingos.</p>
+          <p>Não. O passo a passo ensina você a borrifar leve de costura a costura sem deixar água descer para a espuma de dentro, deixando o sofá seco e pronto para sentar em até 2 horas.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Como recebo o protocolo após o pagamento?</button>
         <div class="faq-a">
-          <p>Assim que o Pix ou cartão é aprovado, você recebe o link para abrir e baixar o guia completo e todos os bônus diretamente no seu WhatsApp e no seu e-mail.</p>
+          <p>Assim que o Pix ou cartão é aprovado, você recebe imediatamente o link para abrir e baixar o guia ilustrado e todos os bônus diretamente no seu WhatsApp e no seu e-mail.</p>
         </div>
       </div>
     </div>
@@ -1525,7 +1611,7 @@
 </section>
 
 <!-- =========================================================
-     FOOTER (SEM LINKS MORTOS E SEM BOTÃO FLUTUANTE ROUBANDO CLIQUE)
+     FOOTER & MODAIS LEGAIS
      ========================================================= -->
 <footer>
   <p>© 2026 Protocolo Sofá Novo™ · Casa em Dia. Todos os direitos reservados.</p>
@@ -1538,7 +1624,6 @@
   </p>
 </footer>
 
-<!-- MODAIS LEGAIS INTERNOS -->
 <div class="legal-modal" id="modal-privacidade" onclick="fecharModalFora(event, 'modal-privacidade')">
   <div class="legal-modal-card">
     <div class="legal-modal-head">
@@ -1574,14 +1659,9 @@
   </a>
 </div>
 
-<!-- =========================================================
-     CONFIGURAÇÃO E SCRIPTS (ZERO BLOQUEIO DE CARREGAMENTO)
-     ========================================================= -->
 <script>
-  // LINK DO CHECKOUT DE R$ 37 NA CAKTO:
   const CAKTO_CHECKOUT_URL = 'https://pay.cakto.com.br/rgtqzar_1377318';
 
-  // Aplica o link da Cakto + repasse silencioso de UTMs em todos os botões CTA
   document.addEventListener("DOMContentLoaded", function() {
     const urlParams = new URLSearchParams(window.location.search);
     document.querySelectorAll('.js-checkout-link').forEach(function(link) {
@@ -1603,7 +1683,6 @@
     });
   });
 
-  // Tracking de clique no botão (sem duplicar o InitiateCheckout oficial da Cakto)
   document.querySelectorAll('.js-checkout-link').forEach(btn => {
     btn.addEventListener('click', () => {
       if (typeof fbq === 'function') {
@@ -1617,7 +1696,6 @@
     });
   });
 
-  // FAQ Accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.parentElement;
@@ -1628,7 +1706,6 @@
     });
   });
 
-  // Modais Legais
   function abrirModalLegal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add('open');
@@ -1641,14 +1718,13 @@
     if (e.target && e.target.id === id) fecharModalLegal(id);
   }
 
-  // Barra Sticky no Mobile após passar do botão principal do Hero
   const stickyBar = document.getElementById('mobile-sticky-bar');
   const heroCta = document.getElementById('cta-hero-wrapper');
   if (stickyBar && heroCta) {
     window.addEventListener('scroll', () => {
       const rect = heroCta.getBoundingClientRect();
       const passouHero = rect.bottom < 0;
-      if (stickyBar) stickyBar.classList.toggle('visible', passouHero);
+      stickyBar.classList.toggle('visible', passouHero);
     }, { passive: true });
   }
 </script>
