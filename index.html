@@ -106,9 +106,9 @@
       background: var(--slate-deep);
       color: #CCFBF1;
       text-align: center;
-      font-size: .7rem;
+      font-size: .72rem;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 7px 10px;
       letter-spacing: .01em;
       white-space: nowrap;
       overflow: hidden;
@@ -119,11 +119,11 @@
     }
     .top-bar strong { color: #2DD4BF; }
 
-    /* ===== HERO (1ª DOBRA CALIBRADA PARA IPHONE 12: HEADLINE + COMPARATIVO + CTA VISÍVEIS) ===== */
+    /* ===== HERO (HEADLINE GRANDE NO CELULAR + FOTO COMPARATIVA 100% INTEIRA) ===== */
     .hero {
       position: relative;
       text-align: center;
-      padding: 12px 14px 30px;
+      padding: 16px 14px 32px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .13) 0%, transparent 62%),
         linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
@@ -138,44 +138,44 @@
       background: var(--teal-soft);
       border: 1px solid rgba(13, 148, 136, .32);
       color: var(--teal-dark);
-      font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-      padding: 3px 10px; border-radius: 100px;
-      margin-bottom: 8px;
+      font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 10px;
     }
     @media (min-width: 768px) {
-      .hero-badge { font-size: .72rem; padding: 5px 14px; margin-bottom: 12px; }
+      .hero-badge { font-size: .74rem; padding: 5px 14px; margin-bottom: 14px; }
     }
 
     .hero h1 {
-      font-size: clamp(1.22rem, 4.1vw, 2.15rem);
-      line-height: 1.17;
-      margin-bottom: 8px;
-      letter-spacing: -.02em;
+      font-size: clamp(1.62rem, 6.4vw, 2.35rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      letter-spacing: -.025em;
     }
     @media (min-width: 768px) {
-      .hero h1 { margin-bottom: 12px; }
+      .hero h1 { margin-bottom: 14px; }
     }
     .hero h1 span {
       color: var(--teal);
     }
 
     .hero-sub {
-      font-size: clamp(.82rem, 2.2vw, 1.03rem);
+      font-size: clamp(.92rem, 3.6vw, 1.06rem);
       color: var(--texto-muted);
       max-width: 650px;
-      margin: 0 auto 14px;
-      line-height: 1.4;
+      margin: 0 auto 16px;
+      line-height: 1.46;
     }
     @media (min-width: 768px) {
-      .hero-sub { margin-bottom: 20px; line-height: 1.52; }
+      .hero-sub { margin-bottom: 22px; line-height: 1.54; }
     }
 
-    /* ===== HERO COMPARATIVE CARD ===== */
+    /* ===== HERO COMPARATIVE CARD (EXIBE A FOTO 100% INTEIRA SEM CORTES) ===== */
     .hero-compare-card {
       position: relative;
       width: 100%;
       max-width: 560px;
-      margin: 0 auto 14px;
+      margin: 0 auto 16px;
       background: #FFFFFF;
       border-radius: 14px;
       overflow: hidden;
@@ -188,31 +188,32 @@
     .hero-compare-media {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #E2E8F0;
+      background: #F1F5F9;
       overflow: hidden;
     }
     .hero-compare-media img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
       display: block;
     }
     .compare-pill-left,
     .compare-pill-right {
       position: absolute;
       top: 10px;
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 800;
       letter-spacing: .04em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 6px;
       box-shadow: 0 2px 8px rgba(0,0,0,.28);
+      z-index: 2;
     }
     .compare-pill-left {
       left: 10px;
-      background: rgba(185, 28, 28, .92);
+      background: rgba(185, 28, 28, .94);
       color: #FFFFFF;
     }
     .compare-pill-right {
@@ -223,17 +224,17 @@
     .hero-compare-caption {
       background: var(--slate-deep);
       color: #CCFBF1;
-      font-size: .72rem;
+      font-size: .76rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 8px 12px;
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .hero-compare-caption strong {
       color: #2DD4BF;
     }
     @media (min-width: 768px) {
-      .hero-compare-caption { font-size: .8rem; padding: 9px 14px; }
+      .hero-compare-caption { font-size: .82rem; padding: 9px 14px; }
     }
 
     /* ===== CTA BUTTON ===== */
@@ -243,13 +244,13 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 370px;
+      max-width: 390px;
       background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      font-size: .92rem;
-      padding: 13px 16px;
+      font-size: .96rem;
+      padding: 14px 16px;
       border: none;
       border-bottom: 3px solid var(--verde-borda);
       border-radius: 12px;
@@ -284,10 +285,10 @@
     }
     .btn-cta-sub {
       display: block;
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 600;
       opacity: .94;
-      margin-top: 2px;
+      margin-top: 3px;
       line-height: 1.25;
     }
     @media (min-width: 768px) {
@@ -295,8 +296,8 @@
     }
     .cta-note {
       display: block;
-      margin-top: 7px;
-      font-size: .74rem;
+      margin-top: 8px;
+      font-size: .75rem;
       font-weight: 500;
       color: var(--texto-muted);
     }
@@ -319,7 +320,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       max-width: 560px;
-      margin: 12px auto 0;
+      margin: 14px auto 0;
     }
     .proof-pill {
       background: #FFFFFF;
@@ -334,13 +335,13 @@
       line-height: 1.2;
     }
     .proof-pill-top {
-      font-size: .6rem;
+      font-size: .62rem;
       font-weight: 700;
       color: var(--texto-muted);
       text-transform: uppercase;
     }
     .proof-pill-main {
-      font-size: .79rem;
+      font-size: .82rem;
       font-weight: 800;
       color: var(--slate);
       margin-top: 2px;
@@ -372,7 +373,7 @@
       margin-bottom: 8px;
     }
     .section-title {
-      font-size: clamp(1.36rem, 3.8vw, 2.02rem);
+      font-size: clamp(1.38rem, 4vw, 2.02rem);
       line-height: 1.24;
       margin-bottom: 14px;
     }
@@ -465,7 +466,7 @@
       color: var(--texto-muted);
     }
 
-    /* ===== SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA (LINGUAGEM 100% COTIDIANA) ===== */
+    /* ===== SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA ===== */
     .steps-section {
       background: #FFFFFF;
     }
@@ -538,7 +539,6 @@
     .deliverables-section .section-title { color: #FFFFFF; }
     .deliverables-section .section-desc  { color: rgba(255,255,255,.84); }
 
-    /* Mockup Realista da Tabela de Medidas por Tecido dentro do Celular */
     .guide-preview-box {
       max-width: 360px;
       margin: 0 auto 38px;
@@ -1075,7 +1075,7 @@
 </div>
 
 <!-- =========================================================
-     HERO SECTION (1ª DOBRA: PROMESSA + COMPARATIVO + BOTÃO DIRETO)
+     HERO SECTION (HEADLINE GRANDE + FOTO COMPARATIVA 100% INTEIRA + CTA)
      ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
@@ -1091,7 +1091,7 @@
       O passo a passo ilustrado com as <strong>medidas certas para suede, linho, veludo e retrátil</strong> (usando 4 itens simples de mercado) — sem esfregar com força, sem borda amarela e <strong>seco em até 2 horas</strong>.
     </p>
 
-    <!-- FOTO COMPARATIVA ANTES E DEPOIS -->
+    <!-- FOTO COMPARATIVA ANTES E DEPOIS (EXIBIDA 100% INTEIRA SEM CORTES) -->
     <div class="hero-compare-card">
       <div class="hero-compare-media">
         <span class="compare-pill-left">Antes</span>
@@ -1108,7 +1108,7 @@
       </div>
     </div>
 
-    <!-- CTA PRINCIPAL NA 1ª DOBRA -->
+    <!-- CTA PRINCIPAL -->
     <div id="cta-hero-wrapper">
       <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-hero">
         <span class="btn-cta-main">QUERO O PROTOCOLO POR R$&nbsp;37</span>
@@ -1266,7 +1266,6 @@
       Nada de texto enrolado: você abre no WhatsApp ou celular, confere a linha do seu tecido e segue o passo a passo ilustrado.
     </p>
 
-    <!-- MOCKUP PALPÁVEL DA TABELA DE MEDIDAS POR TECIDO -->
     <div class="guide-preview-box">
       <div class="phone-notch"></div>
       <div class="phone-header-bar">
@@ -1724,9 +1723,10 @@
     window.addEventListener('scroll', () => {
       const rect = heroCta.getBoundingClientRect();
       const passouHero = rect.bottom < 0;
-      stickyBar.classList.toggle('visible', passouHero);
+      if (stickyBar) stickyBar.classList.toggle('visible', passouHero);
     }, { passive: true });
   }
 </script>
 </body>
 </html>
+
