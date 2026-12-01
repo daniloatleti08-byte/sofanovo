@@ -12,8 +12,8 @@
   <!-- =========================================================
        META PIXEL CODE (Facebook Ads)
        Pixel ID Oficial Ativo: 1428548336100912
-       Rastreamento limpo: PageView + ViewContent na página.
-       InitiateCheckout oficial dispara apenas dentro da Cakto.
+       PageView + ViewContent disparam aqui.
+       InitiateCheckout dispara no clique do CTA (ver script no fim).
        ========================================================= -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -25,7 +25,6 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
 
-    const META_PIXEL_ID = '1428548336100912';
     fbq('init', '1428548336100912');
     fbq('track', 'PageView');
     fbq('track', 'ViewContent', {
@@ -43,7 +42,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
@@ -54,11 +52,8 @@
       overflow-x: hidden;
       padding-bottom: 74px;
     }
-    @media (min-width: 768px) {
-      body { padding-bottom: 0; }
-    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
 
-    /* ===== PALETTE TOKENS ===== */
     :root {
       --bg-soft:       #F8FAFC;
       --bg-card:       #FFFFFF;
@@ -73,8 +68,6 @@
       --verde-borda:   #14532D;
       --alerta:        #B91C1C;
       --alerta-soft:   #FEF2F2;
-      --amber-soft:    #FFFBEB;
-      --amber-border:  #F59E0B;
       --texto:         #0F172A;
       --texto-muted:   #475569;
       --sombra:        0 6px 24px rgba(15, 41, 51, .07);
@@ -90,839 +83,211 @@
     .section   { padding: 52px 0; }
     .text-center { text-align: center; }
 
-    /* ===== ANIMATIONS ===== */
     @keyframes pulse-cta-green {
       0%, 100% { box-shadow: 0 5px 18px rgba(22, 163, 74, .34), 0 0 0 0 rgba(22, 163, 74, .45); }
       50%      { box-shadow: 0 7px 24px rgba(22, 163, 74, .48), 0 0 0 10px rgba(22, 163, 74, 0); }
     }
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .fade-up { animation: fade-up .35s ease-out both; }
 
-    /* ===== TOP ALERT BAR ===== */
     .top-bar {
-      background: var(--slate-deep);
-      color: #CCFBF1;
-      text-align: center;
-      font-size: .72rem;
-      font-weight: 600;
-      padding: 7px 10px;
-      letter-spacing: .01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      background: var(--slate-deep); color: #CCFBF1; text-align: center;
+      font-size: .72rem; font-weight: 600; padding: 7px 10px; letter-spacing: .01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    @media (min-width: 768px) {
-      .top-bar { font-size: .78rem; padding: 8px 14px; }
-    }
+    @media (min-width: 768px) { .top-bar { font-size: .78rem; padding: 8px 14px; } }
     .top-bar strong { color: #2DD4BF; }
 
-    /* ===== HERO (HEADLINE GRANDE NO CELULAR + FOTO COMPARATIVA 100% INTEIRA) ===== */
     .hero {
-      position: relative;
-      text-align: center;
-      padding: 16px 14px 32px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .13) 0%, transparent 62%),
-        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      position: relative; text-align: center; padding: 16px 14px 32px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .13) 0%, transparent 62%),
+                  linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
     }
-    @media (min-width: 768px) {
-      .hero { padding: 36px 20px 52px; }
-    }
+    @media (min-width: 768px) { .hero { padding: 36px 20px 52px; } }
     .hero-inner { max-width: 760px; margin: 0 auto; }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 5px;
-      background: var(--teal-soft);
-      border: 1px solid rgba(13, 148, 136, .32);
-      color: var(--teal-dark);
+      background: var(--teal-soft); border: 1px solid rgba(13, 148, 136, .32); color: var(--teal-dark);
       font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-      padding: 4px 12px; border-radius: 100px;
-      margin-bottom: 10px;
+      padding: 4px 12px; border-radius: 100px; margin-bottom: 10px;
     }
-    @media (min-width: 768px) {
-      .hero-badge { font-size: .74rem; padding: 5px 14px; margin-bottom: 14px; }
-    }
+    @media (min-width: 768px) { .hero-badge { font-size: .74rem; padding: 5px 14px; margin-bottom: 14px; } }
 
-    .hero h1 {
-      font-size: clamp(1.62rem, 6.4vw, 2.35rem);
-      line-height: 1.18;
-      margin-bottom: 12px;
-      letter-spacing: -.025em;
-    }
-    @media (min-width: 768px) {
-      .hero h1 { margin-bottom: 14px; }
-    }
-    .hero h1 span {
-      color: var(--teal);
-    }
+    .hero h1 { font-size: clamp(1.62rem, 6.4vw, 2.35rem); line-height: 1.18; margin-bottom: 12px; letter-spacing: -.025em; }
+    @media (min-width: 768px) { .hero h1 { margin-bottom: 14px; } }
+    .hero h1 span { color: var(--teal); }
 
-    .hero-sub {
-      font-size: clamp(.92rem, 3.6vw, 1.06rem);
-      color: var(--texto-muted);
-      max-width: 650px;
-      margin: 0 auto 16px;
-      line-height: 1.46;
-    }
-    @media (min-width: 768px) {
-      .hero-sub { margin-bottom: 22px; line-height: 1.54; }
-    }
+    .hero-sub { font-size: clamp(.92rem, 3.6vw, 1.06rem); color: var(--texto-muted); max-width: 650px; margin: 0 auto 16px; line-height: 1.46; }
+    @media (min-width: 768px) { .hero-sub { margin-bottom: 22px; line-height: 1.54; } }
 
-    /* ===== HERO COMPARATIVE CARD (EXIBE A FOTO 100% INTEIRA SEM CORTES) ===== */
     .hero-compare-card {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto 16px;
-      background: #FFFFFF;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 41, 51, .14);
-      border: 2px solid rgba(13, 148, 136, .4);
+      position: relative; width: 100%; max-width: 560px; margin: 0 auto 16px;
+      background: #FFFFFF; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 41, 51, .14); border: 2px solid rgba(13, 148, 136, .4);
     }
-    @media (min-width: 768px) {
-      .hero-compare-card { margin-bottom: 22px; border-radius: var(--radius); }
+    @media (min-width: 768px) { .hero-compare-card { margin-bottom: 22px; border-radius: var(--radius); } }
+    .hero-compare-media { position: relative; width: 100%; background: #F1F5F9; overflow: hidden; }
+    .hero-compare-media img { width: 100%; height: auto; object-fit: contain; display: block; }
+    .compare-pill-left, .compare-pill-right {
+      position: absolute; top: 10px; font-size: .7rem; font-weight: 800; letter-spacing: .04em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.28); z-index: 2;
     }
-    .hero-compare-media {
-      position: relative;
-      width: 100%;
-      background: #F1F5F9;
-      overflow: hidden;
-    }
-    .hero-compare-media img {
-      width: 100%;
-      height: auto;
-      max-height: none;
-      object-fit: contain;
-      display: block;
-    }
-    .compare-pill-left,
-    .compare-pill-right {
-      position: absolute;
-      top: 10px;
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.28);
-      z-index: 2;
-    }
-    .compare-pill-left {
-      left: 10px;
-      background: rgba(185, 28, 28, .94);
-      color: #FFFFFF;
-    }
-    .compare-pill-right {
-      right: 10px;
-      background: rgba(21, 128, 61, .95);
-      color: #FFFFFF;
-    }
-    .hero-compare-caption {
-      background: var(--slate-deep);
-      color: #CCFBF1;
-      font-size: .76rem;
-      font-weight: 600;
-      padding: 8px 12px;
-      text-align: center;
-      line-height: 1.35;
-    }
-    .hero-compare-caption strong {
-      color: #2DD4BF;
-    }
-    @media (min-width: 768px) {
-      .hero-compare-caption { font-size: .82rem; padding: 9px 14px; }
-    }
+    .compare-pill-left { left: 10px; background: rgba(185, 28, 28, .94); color: #FFFFFF; }
+    .compare-pill-right { right: 10px; background: rgba(21, 128, 61, .95); color: #FFFFFF; }
+    .hero-compare-caption { background: var(--slate-deep); color: #CCFBF1; font-size: .76rem; font-weight: 600; padding: 8px 12px; text-align: center; line-height: 1.35; }
+    .hero-compare-caption strong { color: #2DD4BF; }
+    @media (min-width: 768px) { .hero-compare-caption { font-size: .82rem; padding: 9px 14px; } }
 
-    /* ===== CTA BUTTON ===== */
     .btn-cta {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 390px;
-      background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
-      color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
-      font-weight: 800;
-      font-size: .96rem;
-      padding: 14px 16px;
-      border: none;
-      border-bottom: 3px solid var(--verde-borda);
-      border-radius: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      letter-spacing: .01em;
-      text-shadow: 0 1px 2px rgba(0,0,0,.2);
-      transition: transform .18s ease, filter .2s ease;
-      animation: pulse-cta-green 2.2s infinite;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; max-width: 390px; background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
+      color: #FFFFFF; font-family: 'Inter', sans-serif; font-weight: 800; font-size: .96rem;
+      padding: 14px 16px; border: none; border-bottom: 3px solid var(--verde-borda); border-radius: 12px;
+      cursor: pointer; text-decoration: none; letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0,0,0,.2);
+      transition: transform .18s ease, filter .2s ease; animation: pulse-cta-green 2.2s infinite;
     }
-    @media (min-width: 768px) {
-      .btn-cta {
-        max-width: 460px;
-        font-size: 1.08rem;
-        padding: 16px 24px;
-        border-bottom-width: 4px;
-        border-radius: 14px;
-      }
-    }
-    .btn-cta-main {
-      display: block;
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-    .btn-cta:hover {
-      transform: translateY(-2px) scale(1.015);
-      filter: brightness(1.05);
-    }
-    .btn-cta:active {
-      transform: translateY(1px);
-      border-bottom-width: 2px;
-    }
-    .btn-cta-sub {
-      display: block;
-      font-size: .7rem;
-      font-weight: 600;
-      opacity: .94;
-      margin-top: 3px;
-      line-height: 1.25;
-    }
-    @media (min-width: 768px) {
-      .btn-cta-sub { font-size: .74rem; margin-top: 3px; }
-    }
-    .cta-note {
-      display: block;
-      margin-top: 8px;
-      font-size: .75rem;
-      font-weight: 500;
-      color: var(--texto-muted);
-    }
+    @media (min-width: 768px) { .btn-cta { max-width: 460px; font-size: 1.08rem; padding: 16px 24px; border-bottom-width: 4px; border-radius: 14px; } }
+    .btn-cta-main { display: block; white-space: nowrap; line-height: 1.2; }
+    .btn-cta:hover { transform: translateY(-2px) scale(1.015); filter: brightness(1.05); }
+    .btn-cta:active { transform: translateY(1px); border-bottom-width: 2px; }
+    .btn-cta-sub { display: block; font-size: .7rem; font-weight: 600; opacity: .94; margin-top: 3px; line-height: 1.25; }
+    @media (min-width: 768px) { .btn-cta-sub { font-size: .74rem; } }
+    .cta-note { display: block; margin-top: 8px; font-size: .75rem; font-weight: 500; color: var(--texto-muted); }
     .bump-hint {
-      display: block;
-      max-width: 440px;
-      margin: 10px auto 0;
-      padding: 8px 12px;
-      background: #F0FDFA;
-      border: 1px dashed rgba(13, 148, 136, .45);
-      border-radius: 8px;
-      font-size: .75rem;
-      color: var(--slate);
-      line-height: 1.4;
+      display: block; max-width: 440px; margin: 10px auto 0; padding: 8px 12px; background: #F0FDFA;
+      border: 1px dashed rgba(13, 148, 136, .45); border-radius: 8px; font-size: .75rem; color: var(--slate); line-height: 1.4;
     }
 
-    /* ===== FAIXA DE PROVA RÁPIDA ===== */
-    .hero-proof-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 560px;
-      margin: 14px auto 0;
+    /* ===== TIMER DE BÔNUS (NOVO) ===== */
+    .bonus-timer {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--slate-deep); color: #fff;
+      border-radius: 10px; padding: 8px 14px; font-size: .78rem; font-weight: 700; margin: 14px auto 0;
+      border: 1px solid rgba(45, 212, 191, .35);
     }
-    .proof-pill {
-      background: #FFFFFF;
-      border: 1px solid rgba(13, 148, 136, .24);
-      border-radius: 10px;
-      padding: 8px 4px;
-      box-shadow: 0 3px 10px rgba(15, 41, 51, .05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.2;
-    }
-    .proof-pill-top {
-      font-size: .62rem;
-      font-weight: 700;
-      color: var(--texto-muted);
-      text-transform: uppercase;
-    }
-    .proof-pill-main {
-      font-size: .82rem;
-      font-weight: 800;
-      color: var(--slate);
-      margin-top: 2px;
-    }
-    @media (min-width: 640px) {
-      .hero-proof-strip { margin-top: 20px; gap: 10px; }
-      .proof-pill { padding: 11px 14px; }
-      .proof-pill-main { font-size: .92rem; }
-    }
+    .bonus-timer-val { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--teal-light); font-variant-numeric: tabular-nums; letter-spacing: .03em; font-size: .9rem; }
 
-    /* ===== TRUST BAR ===== */
-    .trust-bar {
-      background: var(--slate);
-      padding: 14px 16px;
-      text-align: center;
-      color: rgba(255,255,255,.94);
-      font-size: .82rem;
-      font-weight: 500;
-      display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; align-items: center;
-    }
+    .hero-proof-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 560px; margin: 14px auto 0; }
+    .proof-pill { background: #FFFFFF; border: 1px solid rgba(13, 148, 136, .24); border-radius: 10px; padding: 8px 4px; box-shadow: 0 3px 10px rgba(15, 41, 51, .05); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+    .proof-pill-top { font-size: .62rem; font-weight: 700; color: var(--texto-muted); text-transform: uppercase; }
+    .proof-pill-main { font-size: .82rem; font-weight: 800; color: var(--slate); margin-top: 2px; }
+    @media (min-width: 640px) { .hero-proof-strip { margin-top: 20px; gap: 10px; } .proof-pill { padding: 11px 14px; } .proof-pill-main { font-size: .92rem; } }
+
+    .trust-bar { background: var(--slate); padding: 14px 16px; text-align: center; color: rgba(255,255,255,.94); font-size: .82rem; font-weight: 500; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; align-items: center; }
     .trust-bar span { display: inline-flex; align-items: center; gap: 6px; }
     .trust-bar svg { width: 16px; height: 16px; fill: var(--teal-light); flex-shrink: 0; }
 
-    /* ===== SECTION HEADERS ===== */
-    .section-label {
-      display: inline-block;
-      font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: clamp(1.38rem, 4vw, 2.02rem);
-      line-height: 1.24;
-      margin-bottom: 14px;
-    }
-    .section-desc {
-      color: var(--texto-muted);
-      max-width: 670px;
-      margin: 0 auto 30px;
-      font-size: clamp(.92rem, 2.2vw, 1.02rem);
-    }
+    .section-label { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .section-title { font-size: clamp(1.38rem, 4vw, 2.02rem); line-height: 1.24; margin-bottom: 14px; }
+    .section-desc { color: var(--texto-muted); max-width: 670px; margin: 0 auto 30px; font-size: clamp(.92rem, 2.2vw, 1.02rem); }
 
-    /* ===== SEÇÃO 2 – IDENTIFICAÇÃO EMOCIONAL COM O DIA A DIA ===== */
-    .empathy-section {
-      background: #FFFFFF;
-      border-bottom: 1px solid #E2E8F0;
-    }
-    .empathy-grid {
-      display: grid;
-      gap: 14px;
-      max-width: 780px;
-      margin: 0 auto 26px;
-      text-align: left;
-    }
-    @media (min-width: 640px) {
-      .empathy-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .empathy-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--bg-soft);
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .empathy-icon {
-      font-size: 1.25rem;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-    .empathy-item p {
-      font-size: .9rem;
-      color: var(--texto);
-      line-height: 1.5;
-    }
-    .empathy-callout {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #F0FDFA;
-      border: 1px solid rgba(13, 148, 136, .35);
-      border-radius: 12px;
-      padding: 16px 18px;
-      font-size: .92rem;
-      color: var(--slate);
-    }
+    .empathy-section { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
+    .empathy-grid { display: grid; gap: 14px; max-width: 780px; margin: 0 auto 26px; text-align: left; }
+    @media (min-width: 640px) { .empathy-grid { grid-template-columns: 1fr 1fr; } }
+    .empathy-item { display: flex; align-items: flex-start; gap: 12px; background: var(--bg-soft); border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; }
+    .empathy-icon { font-size: 1.25rem; line-height: 1.2; flex-shrink: 0; }
+    .empathy-item p { font-size: .9rem; color: var(--texto); line-height: 1.5; }
+    .empathy-callout { max-width: 720px; margin: 0 auto; background: #F0FDFA; border: 1px solid rgba(13, 148, 136, .35); border-radius: 12px; padding: 16px 18px; font-size: .92rem; color: var(--slate); }
 
-    /* ===== SEÇÃO 3 – O INIMIGO COMUM ===== */
-    .alert-grid {
-      display: grid;
-      gap: 18px;
-      text-align: left;
-    }
-    @media (min-width: 768px) {
-      .alert-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .alert-card {
-      background: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: var(--sombra);
-      border-top: 4px solid var(--alerta);
-    }
-    .alert-tag {
-      display: inline-block;
-      background: var(--alerta-soft);
-      color: var(--alerta);
-      font-size: .71rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 100px;
-      margin-bottom: 10px;
-    }
-    .alert-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 8px;
-      color: var(--slate);
-    }
-    .alert-card p {
-      font-size: .9rem;
-      color: var(--texto-muted);
-    }
+    .alert-grid { display: grid; gap: 18px; text-align: left; }
+    @media (min-width: 768px) { .alert-grid { grid-template-columns: repeat(3, 1fr); } }
+    .alert-card { background: #FFFFFF; border-radius: var(--radius); padding: 24px 20px; box-shadow: var(--sombra); border-top: 4px solid var(--alerta); }
+    .alert-tag { display: inline-block; background: var(--alerta-soft); color: var(--alerta); font-size: .71rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
+    .alert-card h3 { font-size: 1.06rem; margin-bottom: 8px; color: var(--slate); }
+    .alert-card p { font-size: .9rem; color: var(--texto-muted); }
 
-    /* ===== SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA ===== */
-    .steps-section {
-      background: #FFFFFF;
-    }
-    .secret-banner {
-      max-width: 760px;
-      margin: 0 auto 30px;
-      background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
-      border: 1.5px solid rgba(13, 148, 136, .42);
-      border-radius: var(--radius);
-      padding: 22px 20px;
-      text-align: left;
-    }
-    .secret-banner-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--slate);
-      margin-bottom: 8px;
-    }
-    .secret-banner p {
-      font-size: .92rem;
-      color: var(--slate);
-      line-height: 1.58;
-    }
+    .steps-section { background: #FFFFFF; }
+    .secret-banner { max-width: 760px; margin: 0 auto 30px; background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%); border: 1.5px solid rgba(13, 148, 136, .42); border-radius: var(--radius); padding: 22px 20px; text-align: left; }
+    .secret-banner-title { display: flex; align-items: center; gap: 8px; font-size: 1.04rem; font-weight: 800; color: var(--slate); margin-bottom: 8px; }
+    .secret-banner p { font-size: .92rem; color: var(--slate); line-height: 1.58; }
 
-    .steps-grid {
-      display: grid;
-      gap: 20px;
-      text-align: left;
-    }
-    @media (min-width: 768px) {
-      .steps-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .step-card {
-      background: var(--bg-soft);
-      border: 1px solid rgba(13, 148, 136, .22);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 12px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--teal);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: .8rem;
-      margin-bottom: 14px;
-    }
-    .step-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-    }
-    .step-card p {
-      font-size: .9rem;
-      color: var(--texto-muted);
-    }
+    .steps-grid { display: grid; gap: 20px; text-align: left; }
+    @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card { background: var(--bg-soft); border: 1px solid rgba(13, 148, 136, .22); border-radius: var(--radius); padding: 24px 20px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; height: 34px; border-radius: 10px; background: var(--teal); color: #FFFFFF; font-weight: 800; font-size: .8rem; margin-bottom: 14px; }
+    .step-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .step-card p { font-size: .9rem; color: var(--texto-muted); }
 
-    /* ===== SEÇÃO 5 – AMOSTRA PALPÁVEL DO GUIA NO CELULAR + ENTREGÁVEIS ===== */
-    .deliverables-section {
-      background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%);
-      color: #FFFFFF;
-    }
+    .deliverables-section { background: linear-gradient(170deg, var(--slate) 0%, var(--slate-deep) 100%); color: #FFFFFF; }
     .deliverables-section .section-label { color: var(--teal-light); }
     .deliverables-section .section-title { color: #FFFFFF; }
-    .deliverables-section .section-desc  { color: rgba(255,255,255,.84); }
+    .deliverables-section .section-desc { color: rgba(255,255,255,.84); }
 
-    .guide-preview-box {
-      max-width: 360px;
-      margin: 0 auto 38px;
-      background: #0B222B;
-      border: 3px solid rgba(45, 212, 191, .55);
-      border-radius: 26px;
-      padding: 14px 12px 16px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, .42);
-      text-align: left;
-    }
-    .phone-notch {
-      width: 68px;
-      height: 5px;
-      background: rgba(255,255,255,.22);
-      border-radius: 100px;
-      margin: 0 auto 12px;
-    }
-    .phone-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(13, 148, 136, .25);
-      border: 1px solid rgba(45, 212, 191, .35);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-    }
-    .phone-header-bar strong {
-      font-size: .8rem;
-      color: var(--teal-light);
-      display: block;
-    }
-    .phone-header-bar span {
-      font-size: .66rem;
-      color: rgba(255,255,255,.8);
-    }
-    .phone-live-pill {
-      background: var(--verde-top);
-      color: #FFFFFF;
-      font-size: .62rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 100px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+    .guide-preview-box { max-width: 360px; margin: 0 auto 38px; background: #0B222B; border: 3px solid rgba(45, 212, 191, .55); border-radius: 26px; padding: 14px 12px 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, .42); text-align: left; }
+    .phone-notch { width: 68px; height: 5px; background: rgba(255,255,255,.22); border-radius: 100px; margin: 0 auto 12px; }
+    .phone-header-bar { display: flex; align-items: center; justify-content: space-between; background: rgba(13, 148, 136, .25); border: 1px solid rgba(45, 212, 191, .35); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+    .phone-header-bar strong { font-size: .8rem; color: var(--teal-light); display: block; }
+    .phone-header-bar span { font-size: .66rem; color: rgba(255,255,255,.8); }
+    .phone-live-pill { background: var(--verde-top); color: #FFFFFF; font-size: .62rem; font-weight: 800; padding: 3px 8px; border-radius: 100px; text-transform: uppercase; white-space: nowrap; }
 
-    .fabric-sample-sheet {
-      background: #FFFFFF;
-      color: var(--slate);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .fabric-sheet-title {
-      font-size: .72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--teal-dark);
-      letter-spacing: .04em;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .fabric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 8px;
-      border-radius: 7px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      margin-bottom: 5px;
-      font-size: .74rem;
-    }
+    .fabric-sample-sheet { background: #FFFFFF; color: var(--slate); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .fabric-sheet-title { font-size: .72rem; font-weight: 800; text-transform: uppercase; color: var(--teal-dark); letter-spacing: .04em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .fabric-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 7px; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 5px; font-size: .74rem; }
     .fabric-row:last-child { margin-bottom: 0; }
-    .fabric-name {
-      font-weight: 800;
-      color: var(--slate);
-    }
-    .fabric-spec {
-      font-size: .68rem;
-      font-weight: 700;
-      color: var(--verde);
-      background: #DCFCE7;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .fabric-lock-note {
-      background: #FEF3C7;
-      color: #92400E;
-      font-size: .68rem;
-      font-weight: 700;
-      padding: 7px 9px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px dashed #F59E0B;
-    }
+    .fabric-name { font-weight: 800; color: var(--slate); }
+    .fabric-spec { font-size: .68rem; font-weight: 700; color: var(--verde); background: #DCFCE7; padding: 2px 7px; border-radius: 5px; }
+    .fabric-lock-note { background: #FEF3C7; color: #92400E; font-size: .68rem; font-weight: 700; padding: 7px 9px; border-radius: 8px; text-align: center; border: 1px dashed #F59E0B; }
 
     .benefit-grid { display: grid; gap: 16px; text-align: left; }
     @media (min-width: 640px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
-
-    .benefit-item {
-      display: flex; gap: 14px; align-items: flex-start;
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: var(--radius-sm);
-      padding: 20px 18px;
-    }
-    .benefit-item--bonus {
-      border-color: rgba(45, 212, 191, .45);
-      background: rgba(13, 148, 136, .16);
-    }
-    .benefit-item--highlight {
-      grid-column: 1 / -1;
-      border-color: rgba(45, 212, 191, .75);
-      background: linear-gradient(135deg, rgba(13, 148, 136, .28) 0%, rgba(15, 41, 51, .65) 100%);
-    }
-    .benefit-check {
-      flex-shrink: 0;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: var(--verde-top);
-      display: flex; align-items: center; justify-content: center;
-    }
+    .benefit-item { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-sm); padding: 20px 18px; }
+    .benefit-item--bonus { border-color: rgba(45, 212, 191, .45); background: rgba(13, 148, 136, .16); }
+    .benefit-item--highlight { grid-column: 1 / -1; border-color: rgba(45, 212, 191, .75); background: linear-gradient(135deg, rgba(13, 148, 136, .28) 0%, rgba(15, 41, 51, .65) 100%); }
+    .benefit-check { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--verde-top); display: flex; align-items: center; justify-content: center; }
     .benefit-check svg { width: 16px; height: 16px; fill: #fff; }
-    .benefit-item h3 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700; font-size: .96rem;
-      color: var(--teal-light);
-      margin-bottom: 4px;
-    }
-    .benefit-value-tag {
-      display: inline-block;
-      font-size: .72rem;
-      font-weight: 700;
-      color: #99F6E4;
-      background: rgba(45, 212, 191, .14);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
+    .benefit-item h3 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: .96rem; color: var(--teal-light); margin-bottom: 4px; }
+    .benefit-value-tag { display: inline-block; font-size: .72rem; font-weight: 700; color: #99F6E4; background: rgba(45, 212, 191, .14); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
     .benefit-item p { color: rgba(255,255,255,.88); font-size: .88rem; }
 
-    /* ===== SEÇÃO 6 – PROVA SOCIAL ===== */
-    .reviews-section {
-      background: #FFFFFF;
-    }
-    .reviews-summary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #F0FDF4;
-      border: 1px solid rgba(22, 163, 74, .28);
-      color: var(--verde);
-      font-size: .82rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 24px;
-    }
-    .reviews-grid {
-      display: grid;
-      gap: 18px;
-      text-align: left;
-    }
-    @media (min-width: 768px) {
-      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .review-card {
-      background: var(--bg-soft);
-      border: 1px solid rgba(13, 148, 136, .2);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--sombra);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .review-proof-frame {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background: #E2E8F0;
-      border: 1px solid rgba(13, 148, 136, .24);
-      position: relative;
-    }
-    .review-proof-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .review-stars {
-      color: #F59E0B;
-      font-size: 1rem;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-    .review-text {
-      font-size: .9rem;
-      color: var(--texto);
-      line-height: 1.58;
-      margin-bottom: 16px;
-    }
-    .review-author {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(15, 41, 51, .08);
-      font-size: .8rem;
-    }
-    .review-author strong {
-      display: block;
-      color: var(--slate);
-    }
-    .review-author span {
-      color: var(--texto-muted);
-      font-size: .74rem;
-    }
-    .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(22, 163, 74, .12);
-      color: var(--verde);
-      font-size: .7rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 100px;
-      white-space: nowrap;
-    }
+    /* ===== PRA QUEM É / NÃO É (NOVO) ===== */
+    .fit-check-grid { display: grid; gap: 16px; max-width: 780px; margin: 0 auto; text-align: left; }
+    @media (min-width: 640px) { .fit-check-grid { grid-template-columns: 1fr 1fr; } }
+    .fit-check-col { border-radius: var(--radius); padding: 22px 20px; border: 1.5px solid; background: #fff; }
+    .fit-check-col.yes { background: #F0FDF4; border-color: rgba(21,128,61,.3); }
+    .fit-check-col.no { background: #FEF2F2; border-color: rgba(185,28,28,.26); }
+    .fit-check-col h3 { font-size: 1rem; margin-bottom: 12px; }
+    .fit-check-col.yes h3 { color: var(--verde); }
+    .fit-check-col.no h3 { color: var(--alerta); }
+    .fit-check-col ul { list-style: none; font-size: .88rem; color: var(--texto); }
+    .fit-check-col li { margin-bottom: 9px; padding-left: 22px; position: relative; }
+    .fit-check-col.yes li::before { content: '✓'; position: absolute; left: 0; color: var(--verde); font-weight: 800; }
+    .fit-check-col.no li::before { content: '✕'; position: absolute; left: 0; color: var(--alerta); font-weight: 800; }
 
-    /* ===== SEÇÃO 7 – COMPARATIVO + OFERTA ===== */
-    .price-section {
-      background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .1) 0%, transparent 60%), var(--bg-soft);
-    }
-    .compare-box {
-      max-width: 780px;
-      margin: 0 auto 30px;
-      display: grid;
-      gap: 14px;
-      text-align: left;
-    }
-    @media (min-width: 768px) {
-      .compare-box { grid-template-columns: repeat(3, 1fr); }
-    }
-    .compare-col {
-      background: #FFFFFF;
-      border-radius: var(--radius-sm);
-      padding: 20px 18px;
-      border: 1px solid #CBD5E1;
-    }
-    .compare-col--win {
-      border: 2px solid var(--verde-top);
-      background: #F0FDF4;
-    }
-    .compare-col h4 {
-      font-size: .8rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-bottom: 6px;
-      color: var(--texto-muted);
-    }
+    .reviews-section { background: #FFFFFF; }
+    .reviews-grid { display: grid; gap: 18px; text-align: left; }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card { background: var(--bg-soft); border: 1px solid rgba(13, 148, 136, .2); border-radius: var(--radius); padding: 18px; box-shadow: var(--sombra); }
+    .review-proof-frame { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; margin-bottom: 14px; background: #E2E8F0; border: 1px solid rgba(13, 148, 136, .24); position: relative; }
+    .review-proof-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .review-text { font-size: .88rem; color: var(--texto); line-height: 1.55; }
+
+    .price-section { background: radial-gradient(ellipse at 50% 0%, rgba(13, 148, 136, .1) 0%, transparent 60%), var(--bg-soft); }
+    .compare-box { max-width: 780px; margin: 0 auto 30px; display: grid; gap: 14px; text-align: left; }
+    @media (min-width: 768px) { .compare-box { grid-template-columns: repeat(3, 1fr); } }
+    .compare-col { background: #FFFFFF; border-radius: var(--radius-sm); padding: 20px 18px; border: 1px solid #CBD5E1; }
+    .compare-col--win { border: 2px solid var(--verde-top); background: #F0FDF4; }
+    .compare-col h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; color: var(--texto-muted); }
     .compare-col--win h4 { color: var(--verde); }
-    .compare-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--alerta);
-      margin-bottom: 8px;
-    }
+    .compare-price { font-size: 1.35rem; font-weight: 800; color: var(--alerta); margin-bottom: 8px; }
     .compare-col--win .compare-price { color: var(--verde); }
-    .compare-col ul {
-      list-style: none;
-      font-size: .85rem;
-      color: var(--texto-muted);
-    }
+    .compare-col ul { list-style: none; font-size: .85rem; color: var(--texto-muted); }
     .compare-col li { margin-bottom: 6px; }
 
-    .price-card {
-      max-width: 540px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 32px 22px;
-      box-shadow: 0 12px 44px rgba(15, 41, 51, .12);
-      border: 2px solid rgba(13, 148, 136, .42);
-      text-align: center;
-    }
-    .price-stack-title {
-      font-size: .82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--teal);
-      margin-bottom: 12px;
-    }
-    .price-stack-list {
-      list-style: none;
-      text-align: left;
-      background: var(--bg-soft);
-      border: 1px solid rgba(13, 148, 136, .2);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      font-size: .84rem;
-    }
-    .price-stack-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(15, 41, 51, .12);
-      color: var(--slate);
-    }
-    .price-stack-list li:last-child {
-      border-bottom: none;
-    }
-    .price-stack-list s {
-      color: var(--texto-muted);
-      font-size: .78rem;
-      white-space: nowrap;
-    }
-    .price-stack-free {
-      color: var(--verde);
-      font-weight: 800;
-      font-size: .75rem;
-      white-space: nowrap;
-    }
-    .price-old {
-      font-size: .98rem; color: var(--texto-muted);
-      margin-bottom: 4px;
-    }
-    .price-new {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(3rem, 8vw, 4.1rem);
-      font-weight: 800;
-      color: var(--slate);
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .price-real-compare {
-      font-size: .82rem;
-      font-weight: 600;
-      color: var(--texto-muted);
-      margin-bottom: 10px;
-    }
-    .price-tag {
-      display: inline-block;
-      background: rgba(21, 128, 61, .12);
-      color: var(--verde);
-      font-weight: 800; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase;
-      padding: 5px 14px; border-radius: 100px;
-      margin-bottom: 20px;
-    }
+    .price-card { max-width: 540px; margin: 0 auto; background: #FFFFFF; border-radius: var(--radius); padding: 32px 22px; box-shadow: 0 12px 44px rgba(15, 41, 51, .12); border: 2px solid rgba(13, 148, 136, .42); text-align: center; }
+    .price-stack-title { font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--teal); margin-bottom: 12px; }
+    .price-stack-list { list-style: none; text-align: left; background: var(--bg-soft); border: 1px solid rgba(13, 148, 136, .2); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: .84rem; }
+    .price-stack-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgba(15, 41, 51, .12); color: var(--slate); }
+    .price-stack-list li:last-child { border-bottom: none; }
+    .price-stack-list s { color: var(--texto-muted); font-size: .78rem; white-space: nowrap; }
+    .price-stack-free { color: var(--verde); font-weight: 800; font-size: .75rem; white-space: nowrap; }
+    .price-old { font-size: .98rem; color: var(--texto-muted); margin-bottom: 4px; }
+    .price-new { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(3rem, 8vw, 4.1rem); font-weight: 800; color: var(--slate); line-height: 1.1; margin-bottom: 4px; }
+    .price-real-compare { font-size: .82rem; font-weight: 600; color: var(--texto-muted); margin-bottom: 10px; }
+    .price-tag { display: inline-block; background: rgba(21, 128, 61, .12); color: var(--verde); font-weight: 800; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px; }
 
-    /* ===== GUARANTEE & FAQ ===== */
-    .guarantee {
-      display: flex; gap: 18px; align-items: center;
-      background: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: var(--sombra);
-      border-left: 5px solid var(--verde-top);
-      max-width: 680px;
-      margin: 0 auto 42px;
-      text-align: left;
-    }
-    @media (max-width: 640px) {
-      .guarantee { flex-direction: column; text-align: center; }
-    }
-    .guarantee-badge {
-      flex-shrink: 0;
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--verde) 0%, var(--verde-top) 100%);
-      display: flex; align-items: center; justify-content: center;
-    }
+    .guarantee { display: flex; gap: 18px; align-items: center; background: #FFFFFF; border-radius: var(--radius); padding: 24px 20px; box-shadow: var(--sombra); border-left: 5px solid var(--verde-top); max-width: 680px; margin: 0 auto 42px; text-align: left; }
+    @media (max-width: 640px) { .guarantee { flex-direction: column; text-align: center; } }
+    .guarantee-badge { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--verde) 0%, var(--verde-top) 100%); display: flex; align-items: center; justify-content: center; }
     .guarantee-badge svg { width: 30px; height: 30px; fill: #fff; }
     .guarantee h3 { font-size: 1.05rem; color: var(--verde); margin-bottom: 6px; }
     .guarantee p { font-size: .9rem; color: var(--texto-muted); }
@@ -930,142 +295,30 @@
     .faq-list { max-width: 680px; margin: 0 auto; }
     .faq-item { border-bottom: 1px solid #CBD5E1; }
     .faq-item:last-child { border-bottom: none; }
-    .faq-q {
-      width: 100%;
-      background: none; border: none;
-      padding: 18px 0;
-      font-family: 'Inter', sans-serif;
-      font-size: .98rem; font-weight: 700;
-      color: var(--slate);
-      cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      text-align: left;
-    }
-    .faq-q::after {
-      content: '+';
-      font-size: 1.4rem; font-weight: 400;
-      color: var(--teal);
-      transition: transform .3s;
-      flex-shrink: 0;
-    }
+    .faq-q { width: 100%; background: none; border: none; padding: 18px 0; font-family: 'Inter', sans-serif; font-size: .98rem; font-weight: 700; color: var(--slate); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+    .faq-q::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--teal); transition: transform .3s; flex-shrink: 0; }
     .faq-item.open .faq-q::after { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .35s ease, padding .3s;
-      color: var(--texto-muted);
-      font-size: .92rem;
-      text-align: left;
-    }
-    .faq-item.open .faq-a {
-      max-height: 360px;
-      padding-bottom: 18px;
-    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s; color: var(--texto-muted); font-size: .92rem; text-align: left; }
+    .faq-item.open .faq-a { max-height: 360px; padding-bottom: 18px; }
 
-    /* ===== FOOTER & MODAIS LEGAIS ===== */
-    footer {
-      background: var(--slate-deep);
-      color: rgba(255,255,255,.72);
-      text-align: center;
-      padding: 28px 20px;
-      font-size: .78rem;
-    }
-    .footer-link-btn,
-    footer a {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,.88);
-      text-decoration: underline;
-      font-family: inherit;
-      font-size: .78rem;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
+    footer { background: var(--slate-deep); color: rgba(255,255,255,.72); text-align: center; padding: 28px 20px; font-size: .78rem; }
+    .footer-link-btn, footer a { background: none; border: none; color: rgba(255,255,255,.88); text-decoration: underline; font-family: inherit; font-size: .78rem; cursor: pointer; padding: 2px 4px; }
 
-    .legal-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(8, 26, 33, .75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .legal-modal.open {
-      display: flex;
-    }
-    .legal-modal-card {
-      background: #FFFFFF;
-      color: var(--texto);
-      max-width: 560px;
-      width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      text-align: left;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
-    }
-    .legal-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #E2E8F0;
-    }
-    .legal-modal-head h3 {
-      font-size: 1.08rem;
-    }
-    .legal-modal-close {
-      background: #F1F5F9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--slate);
-    }
-    .legal-modal-card p {
-      font-size: .86rem;
-      color: var(--texto-muted);
-      margin-bottom: 10px;
-    }
+    .legal-modal { position: fixed; inset: 0; z-index: 10000; background: rgba(8, 26, 33, .75); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .legal-modal.open { display: flex; }
+    .legal-modal-card { background: #FFFFFF; color: var(--texto); max-width: 560px; width: 100%; max-height: 82vh; overflow-y: auto; border-radius: var(--radius); padding: 24px 20px; text-align: left; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+    .legal-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; }
+    .legal-modal-head h3 { font-size: 1.08rem; }
+    .legal-modal-close { background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; font-weight: 700; cursor: pointer; color: var(--slate); }
+    .legal-modal-card p { font-size: .86rem; color: var(--texto-muted); margin-bottom: 10px; }
 
-    /* ===== STICKY MOBILE CTA BAR ===== */
-    .mobile-sticky-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #FFFFFF;
-      border-top: 2px solid rgba(13, 148, 136, .35);
-      padding: 9px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 -4px 20px rgba(15, 41, 51, .14);
-      z-index: 9990;
-      transform: translateY(100%);
-      transition: transform .3s ease;
-    }
+    .mobile-sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 2px solid rgba(13, 148, 136, .35); padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 -4px 20px rgba(15, 41, 51, .14); z-index: 9990; transform: translateY(100%); transition: transform .3s ease; }
     .mobile-sticky-bar.visible { transform: translateY(0); }
-    @media (min-width: 768px) {
-      .mobile-sticky-bar { display: none !important; }
-    }
+    @media (min-width: 768px) { .mobile-sticky-bar { display: none !important; } }
     .sticky-price-info { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
     .sticky-price-label { font-size: .66rem; font-weight: 700; color: var(--texto-muted); text-transform: uppercase; }
     .sticky-price-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.22rem; font-weight: 800; color: var(--slate); }
-    .sticky-btn {
-      background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%);
-      color: #FFFFFF;
-      font-weight: 800; font-size: .8rem;
-      padding: 11px 15px;
-      border-radius: 10px;
-      text-decoration: none;
-      border-bottom: 3px solid var(--verde-borda);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .sticky-btn { background: linear-gradient(180deg, var(--verde-top) 0%, var(--verde) 100%); color: #FFFFFF; font-weight: 800; font-size: .8rem; padding: 11px 15px; border-radius: 10px; text-decoration: none; border-bottom: 3px solid var(--verde-borda); white-space: nowrap; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1074,122 +327,69 @@
   🛋️ <strong>Casa em Dia · Protocolo Sofá Novo™</strong> · Limpeza a seco em 20 min sem encharcar
 </div>
 
-<!-- =========================================================
-     HERO SECTION (HEADLINE GRANDE + FOTO COMPARATIVA 100% INTEIRA + CTA)
-     ========================================================= -->
 <section class="hero" id="hero-top">
   <div class="hero-inner fade-up">
-    <div class="hero-badge">
-      ✨ Medidas exatas por tecido · Sem máquina cara
-    </div>
+    <div class="hero-badge">✨ Medidas exatas por tecido · Sem máquina cara</div>
 
-    <h1>
-      Como tirar <span>gordura escura, manchas e cheiro de pet</span> do seu sofá em <span>20 minutos</span> sem molhar a espuma
-    </h1>
+    <h1>Como tirar <span>gordura escura, manchas e cheiro de pet</span> do seu sofá em <span>20 minutos</span> sem molhar a espuma</h1>
 
     <p class="hero-sub">
       O passo a passo ilustrado com as <strong>medidas certas para suede, linho, veludo e retrátil</strong> (usando 4 itens simples de mercado) — sem esfregar com força, sem borda amarela e <strong>seco em até 2 horas</strong>.
     </p>
 
-    <!-- FOTO COMPARATIVA ANTES E DEPOIS (EXIBIDA 100% INTEIRA SEM CORTES) -->
     <div class="hero-compare-card">
       <div class="hero-compare-media">
         <span class="compare-pill-left">Antes</span>
         <span class="compare-pill-right">Depois (20 min)</span>
-        <img
-          src="antes-depois-hero.jpg"
-          onerror="this.onerror=null;this.src='prova-braco.jpg';"
-          alt="Resultado antes e depois do Protocolo Sofá Novo no braço do sofá"
-          fetchpriority="high"
-        >
+        <img src="antes-depois-hero.jpg" onerror="this.onerror=null;this.src='prova-braco.jpg';" alt="Resultado antes e depois do Protocolo Sofá Novo no braço do sofá" fetchpriority="high">
       </div>
       <div class="hero-compare-caption">
         Borrifada leve de <strong>costura a costura</strong> + pano de microfibra seco puxando a sujeira por cima
       </div>
     </div>
 
-    <!-- CTA PRINCIPAL -->
     <div id="cta-hero-wrapper">
       <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-hero">
         <span class="btn-cta-main">QUERO O PROTOCOLO POR R$&nbsp;37</span>
         <span class="btn-cta-sub">Medidas por tecido + Passo a passo ilustrado · Acesso imediato</span>
       </a>
       <small class="cta-note">🔒 Pagamento único · Liberação na hora no WhatsApp e E-mail · 7 dias de garantia</small>
+      <div class="bonus-timer">⏳ Bônus de hoje saem do ar em: <span class="bonus-timer-val">00:00:00</span></div>
     </div>
 
-    <!-- FAIXA DE PROVA RÁPIDA -->
     <div class="hero-proof-strip">
-      <div class="proof-pill">
-        <span class="proof-pill-top">Aplicação</span>
-        <span class="proof-pill-main">20 Minutos</span>
-      </div>
-      <div class="proof-pill">
-        <span class="proof-pill-top">4 Itens de Mercado</span>
-        <span class="proof-pill-main">Menos de R$ 25</span>
-      </div>
-      <div class="proof-pill">
-        <span class="proof-pill-top">Secagem</span>
-        <span class="proof-pill-main">Em até 2h</span>
-      </div>
+      <div class="proof-pill"><span class="proof-pill-top">Aplicação</span><span class="proof-pill-main">20 Minutos</span></div>
+      <div class="proof-pill"><span class="proof-pill-top">4 Itens de Mercado</span><span class="proof-pill-main">Menos de R$ 25</span></div>
+      <div class="proof-pill"><span class="proof-pill-top">Secagem</span><span class="proof-pill-main">Em até 2h</span></div>
     </div>
   </div>
 </section>
 
-<!-- TRUST BAR -->
 <div class="trust-bar">
-  <span>
-    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-    Sem Manchar Linho, Suede ou Veludo
-  </span>
-  <span>
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-    Sem Alugar Extratora Cara
-  </span>
-  <span>
-    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10z"/></svg>
-    Suporte de 7 Dias no WhatsApp
-  </span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Sem Manchar Linho, Suede ou Veludo</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg> Sem Alugar Extratora Cara</span>
+  <span><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10z"/></svg> Suporte de 7 Dias no WhatsApp</span>
 </div>
 
-<!-- =========================================================
-     SEÇÃO 2 – IDENTIFICAÇÃO COM A ROTINA REAL DE QUEM TEM SOFÁ EM CASA
-     ========================================================= -->
 <section class="section empathy-section">
   <div class="container text-center">
     <span class="section-label">Isso acontece aí na sua sala?</span>
     <h2 class="section-title">Você passa aspirador, limpa a casa inteira, mas o sofá continua com cara de encardido?</h2>
-    <p class="section-desc">
-      Não é falta de limpeza da sua parte. No dia a dia, o tecido do sofá vai absorvendo coisas que aspirador comum não puxa:
-    </p>
+    <p class="section-desc">Não é falta de limpeza da sua parte. No dia a dia, o tecido do sofá vai absorvendo coisas que aspirador comum não puxa:</p>
 
     <div class="empathy-grid">
-      <div class="empathy-item">
-        <span class="empathy-icon">🛋️</span>
-        <p><strong>Aquela faixa escura nos braços e no encosto</strong> onde todo mundo apoia a mão e a cabeça — e você acaba jogando uma manta por cima quando chega visita.</p>
-      </div>
-      <div class="empathy-item">
-        <span class="empathy-icon">🐾</span>
-        <p><strong>Cheiro de cachorro molhado ou marca de patinha</strong> que volta toda vez que o tempo fecha ou a sala fica fechada.</p>
-      </div>
-      <div class="empathy-item">
-        <span class="empathy-icon">☕</span>
-        <p><strong>Manchas de café, suco ou comida</strong> que você tentou tirar na hora e acabaram virando uma auréola amarelada maior ainda depois que secou.</p>
-      </div>
-      <div class="empathy-item">
-        <span class="empathy-icon">💸</span>
-        <p><strong>Orçamentos de R$ 250 a R$ 350</strong> toda vez que você chama uma empresa — e na semana seguinte alguém derruba algo de novo.</p>
-      </div>
+      <div class="empathy-item"><span class="empathy-icon">🛋️</span><p><strong>Aquela faixa escura nos braços e no encosto</strong> onde todo mundo apoia a mão e a cabeça — e você acaba jogando uma manta por cima quando chega visita.</p></div>
+      <div class="empathy-item"><span class="empathy-icon">🐾</span><p><strong>Cheiro de cachorro molhado ou marca de patinha</strong> que volta toda vez que o tempo fecha ou a sala fica fechada.</p></div>
+      <div class="empathy-item"><span class="empathy-icon">☕</span><p><strong>Manchas de café, suco ou comida</strong> que você tentou tirar na hora e acabaram virando uma auréola amarelada maior ainda depois que secou.</p></div>
+      <div class="empathy-item"><span class="empathy-icon">💸</span><p><strong>Orçamentos de R$ 250 a R$ 350</strong> toda vez que você chama uma empresa — e na semana seguinte alguém derruba algo de novo.</p></div>
     </div>
 
     <div class="empathy-callout">
-      A boa notícia: você não precisa pagar R$ 300 por visita e nem arriscar estragar seu sofá testando dicas soltas da internet. O segredo está na <strong>proporção certa para cada tecido</strong> e na forma como você puxa a sujeira sem molhar a espuma.
+      Se você tem criança pequena, pet ou simplesmente uma rotina corrida em casa, a boa notícia é: você não precisa pagar R$ 300 por visita nem arriscar estragar o sofá testando dica solta de internet. O segredo está na <strong>proporção certa para cada tecido</strong> e na forma como você puxa a sujeira sem molhar a espuma por dentro.
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 3 – POR QUE AS TENTATIVAS COMUNS MANCHAM O SOFÁ
-     ========================================================= -->
 <section class="section">
   <div class="container text-center">
     <span class="section-label">Evite esse erro</span>
@@ -1215,317 +415,172 @@
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 4 – COMO FUNCIONA NA PRÁTICA (SIMPLES E DIRETO)
-     ========================================================= -->
 <section class="section steps-section">
   <div class="container text-center">
     <span class="section-label">O Método Casa em Dia</span>
     <h2 class="section-title">Como o Protocolo Sofá Novo™ puxa a sujeira para o pano seco em 20 minutos</h2>
-    <p class="section-desc">
-      Em vez de molhar o sofá por dentro, você trabalha apenas na superfície do tecido em 3 passos simples:
-    </p>
+    <p class="section-desc">Em vez de molhar o sofá por dentro, você trabalha apenas na superfície do tecido em 3 passos simples:</p>
 
     <div class="secret-banner">
-      <div class="secret-banner-title">
-        💡 Por que esse método funciona onde as misturinhas falham?
-      </div>
-      <p>
-        Cada tecido reage de um jeito à umidade e aos produtos. No <strong>Protocolo Sofá Novo™</strong>, você combina <strong>4 ingredientes simples de mercado</strong> (menos de R$ 25 no total) na <strong>medida exata do seu tecido</strong>, aplica uma névoa leve de costura a costura e deixa agir por 3 minutos. A sujeira solta por cima do fio e você só recolhe tudo no pano de microfibra seco — antes que qualquer umidade chegue na espuma.
-      </p>
+      <div class="secret-banner-title">💡 Por que esse método funciona onde as misturinhas falham?</div>
+      <p>Cada tecido reage de um jeito à umidade e aos produtos. No <strong>Protocolo Sofá Novo™</strong>, você combina <strong>4 ingredientes simples de mercado</strong> (menos de R$ 25 no total) na <strong>medida exata do seu tecido</strong>, aplica uma névoa leve de costura a costura e deixa agir por 3 minutos. A sujeira solta por cima do fio e você só recolhe tudo no pano de microfibra seco — antes que qualquer umidade chegue na espuma.</p>
     </div>
 
     <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">Minutos 0 a 5 · Passo 1</div>
-        <h3>Consulte a Medida do Seu Tecido</h3>
-        <p>Abra a tabela no celular, veja a medida exata na colher/copo para o seu sofá (suede, linho, veludo, chenille ou courino) e borrife uma névoa leve de costura a costura.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">Minutos 5 a 15 · Passo 2</div>
-        <h3>3 Minutos de Ação + Pano Seco</h3>
-        <p>Espere 3 minutos para a mistura soltar a gordura sozinha, passe uma escovinha macia bem leve e recolha tudo com pano de microfibra seco — você vê a sujeira saindo no pano.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">Minutos 15 a 20 · Passo 3</div>
-        <h3>Seco e Pronto em até 2 Horas</h3>
-        <p>Finalize alinhando o tecido com pano limpo. Como a espuma interna não ficou encharcada, o sofá seca rápido, fica macio e sem cheiro de umidade.</p>
-      </div>
+      <div class="step-card"><div class="step-num">Minutos 0 a 5 · Passo 1</div><h3>Consulte a Medida do Seu Tecido</h3><p>Abra a tabela no celular, veja a medida exata na colher/copo para o seu sofá (suede, linho, veludo, chenille ou courino) e borrife uma névoa leve de costura a costura.</p></div>
+      <div class="step-card"><div class="step-num">Minutos 5 a 15 · Passo 2</div><h3>3 Minutos de Ação + Pano Seco</h3><p>Espere 3 minutos para a mistura soltar a gordura sozinha, passe uma escovinha macia bem leve e recolha tudo com pano de microfibra seco — você vê a sujeira saindo no pano.</p></div>
+      <div class="step-card"><div class="step-num">Minutos 15 a 20 · Passo 3</div><h3>Seco e Pronto em até 2 Horas</h3><p>Finalize alinhando o tecido com pano limpo. Como a espuma interna não ficou encharcada, o sofá seca rápido, fica macio e sem cheiro de umidade.</p></div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 5 – AMOSTRA PALPÁVEL DO GUIA + ENTREGÁVEIS E BÔNUS
-     ========================================================= -->
 <section class="section deliverables-section">
   <div class="container text-center">
     <span class="section-label">Veja o que você abre no celular</span>
     <h2 class="section-title">Um guia visual pronto para usar enquanto limpa o sofá</h2>
-    <p class="section-desc">
-      Nada de texto enrolado: você abre no WhatsApp ou celular, confere a linha do seu tecido e segue o passo a passo ilustrado.
-    </p>
+    <p class="section-desc">Nada de texto enrolado: você abre no WhatsApp ou celular, confere a linha do seu tecido e segue o passo a passo ilustrado.</p>
 
     <div class="guide-preview-box">
       <div class="phone-notch"></div>
       <div class="phone-header-bar">
-        <div>
-          <strong>Tabela de Medidas por Tecido</strong>
-          <span>Protocolo Sofá Novo™ · Guia Ilustrado</span>
-        </div>
+        <div><strong>Tabela de Medidas por Tecido</strong><span>Protocolo Sofá Novo™ · Guia Ilustrado</span></div>
         <span class="phone-live-pill">Amostra</span>
       </div>
-
       <div class="fabric-sample-sheet">
-        <div class="fabric-sheet-title">
-          <span>Proporção Segura + Secagem</span>
-          <span>5 Tecidos</span>
-        </div>
-        <div class="fabric-row">
-          <span class="fabric-name">Suede / Camurça</span>
-          <span class="fabric-spec">Medida A · Seca 1h30</span>
-        </div>
-        <div class="fabric-row">
-          <span class="fabric-name">Linho / Algodão</span>
-          <span class="fabric-spec">Medida B · Seca 2h00</span>
-        </div>
-        <div class="fabric-row">
-          <span class="fabric-name">Veludo / Chenille</span>
-          <span class="fabric-spec">Medida C · Seca 1h45</span>
-        </div>
-        <div class="fabric-row">
-          <span class="fabric-name">Courino / Sintético</span>
-          <span class="fabric-spec">Medida D · Seca 30min</span>
-        </div>
+        <div class="fabric-sheet-title"><span>Proporção Segura + Secagem</span><span>5 Tecidos</span></div>
+        <div class="fabric-row"><span class="fabric-name">Suede / Camurça</span><span class="fabric-spec">Medida A · Seca 1h30</span></div>
+        <div class="fabric-row"><span class="fabric-name">Linho / Algodão</span><span class="fabric-spec">Medida B · Seca 2h00</span></div>
+        <div class="fabric-row"><span class="fabric-name">Veludo / Chenille</span><span class="fabric-spec">Medida C · Seca 1h45</span></div>
+        <div class="fabric-row"><span class="fabric-name">Courino / Sintético</span><span class="fabric-spec">Medida D · Seca 30min</span></div>
       </div>
-
-      <div class="fabric-lock-note">
-        🔒 As medidas exatas na colher/copo e a ordem dos 4 itens são liberadas logo após a confirmação.
-      </div>
+      <div class="fabric-lock-note">🔒 As medidas exatas na colher/copo e a ordem dos 4 itens são liberadas logo após a confirmação.</div>
     </div>
 
     <div class="benefit-grid">
       <div class="benefit-item">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>A Receita Caseira e a Ordem Certa (4 Itens de Mercado)</h3>
-          <span class="benefit-value-tag">Valor avulso: R$ 37,00</span>
-          <p>Os 4 ingredientes baratos (menos de R$ 25 no total) e a ordem exata de preparo para limpar sem deixar resíduo grudento no tecido.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>A Receita Caseira e a Ordem Certa (4 Itens de Mercado)</h3><span class="benefit-value-tag">Valor avulso: R$ 47,00</span><p>Os 4 ingredientes baratos (menos de R$ 25 no total) e a ordem exata de preparo para limpar sem deixar resíduo grudento no tecido.</p></div>
       </div>
       <div class="benefit-item">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>Tabela de Medidas por Tipo de Tecido + Checklist</h3>
-          <span class="benefit-value-tag">Valor avulso: R$ 27,00</span>
-          <p>A proporção segura para suede, linho, veludo, chenille e courino sem desbotar + checklist de 1 página para seguir no celular.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>Tabela de Medidas por Tipo de Tecido + Checklist</h3><span class="benefit-value-tag">Valor avulso: R$ 27,00</span><p>A proporção segura para suede, linho, veludo, chenille e courino sem desbotar + checklist de 1 página para seguir no celular.</p></div>
       </div>
       <div class="benefit-item">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>Cronograma Visual de 20 Minutos (Costura a Costura)</h3>
-          <span class="benefit-value-tag">Valor avulso: R$ 17,00</span>
-          <p>Como aplicar nos braços engordurados, assentos e encosto de costura a costura para não formar auréola amarela quando secar.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>Cronograma Visual de 20 Minutos (Costura a Costura)</h3><span class="benefit-value-tag">Valor avulso: R$ 17,00</span><p>Como aplicar nos braços engordurados, assentos e encosto de costura a costura para não formar auréola amarela quando secar.</p></div>
       </div>
       <div class="benefit-item benefit-item--bonus">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>BÔNUS 1 · Guia Colchão Limpo Sem Encharcar</h3>
-          <span class="benefit-value-tag">Valor avulso: R$ 16,00 · GRÁTIS HOJE</span>
-          <p>Como tirar marcas amareladas de suor e odores de colchões de casal e solteiro pela manhã e dormir nele à noite.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>BÔNUS 1 · Guia Colchão Limpo Sem Encharcar</h3><span class="benefit-value-tag">Valor avulso: R$ 16,00 · GRÁTIS HOJE</span><p>Como tirar marcas amareladas de suor e odores de colchões de casal e solteiro pela manhã e dormir nele à noite.</p></div>
       </div>
       <div class="benefit-item benefit-item--bonus">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>BÔNUS 2 · Cadeiras da Sala e Bancos de Carro</h3>
-          <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE</span>
-          <p>Como renovar cadeiras estofadas da mesa de jantar e bancos de tecido do carro em 15 minutos sem desmontar nada.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>BÔNUS 2 · Cadeiras da Sala e Bancos de Carro</h3><span class="benefit-value-tag">INCLUSO GRÁTIS HOJE</span><p>Como renovar cadeiras estofadas da mesa de jantar e bancos de tecido do carro em 15 minutos sem desmontar nada.</p></div>
       </div>
       <div class="benefit-item benefit-item--bonus">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>BÔNUS 3 · Guia SOS Mancha Fresca (O Que Fazer na Hora)</h3>
-          <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE</span>
-          <p>O que fazer nos primeiros segundos quando cai café, vinho, molho ou xixi de pet antes de penetrar na espuma.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>BÔNUS 3 · Guia SOS Mancha Fresca (O Que Fazer na Hora)</h3><span class="benefit-value-tag">INCLUSO GRÁTIS HOJE</span><p>O que fazer nos primeiros segundos quando cai café, vinho, molho ou xixi de pet antes de penetrar na espuma.</p></div>
       </div>
       <div class="benefit-item benefit-item--bonus benefit-item--highlight">
-        <div class="benefit-check">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div>
-          <h3>BÔNUS 4 · 7 Dias de Suporte Tira-Dúvidas no WhatsApp</h3>
-          <span class="benefit-value-tag">INCLUSO GRÁTIS HOJE · APLIQUE SEM MEDO DE ERRAR</span>
-          <p>Não sabe qual é o tecido do seu sofá ou tem uma mancha difícil? Mande uma foto no nosso WhatsApp por 7 dias e confirmamos a medida exata para você limpar com total segurança.</p>
-        </div>
+        <div class="benefit-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <div><h3>BÔNUS 4 · 7 Dias de Suporte Tira-Dúvidas no WhatsApp</h3><span class="benefit-value-tag">INCLUSO GRÁTIS HOJE · APLIQUE SEM MEDO DE ERRAR</span><p>Não sabe qual é o tecido do seu sofá ou tem uma mancha difícil? Mande uma foto no nosso WhatsApp por 7 dias e confirmamos a medida exata para você limpar com total segurança.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 6 – PROVA SOCIAL (FOTOS E RELATOS REAIS)
-     ========================================================= -->
+<!-- ===== NOVO: PRA QUEM É / NÃO É ===== -->
+<section class="section" style="background:#FFFFFF;">
+  <div class="container text-center">
+    <span class="section-label">Antes de continuar</span>
+    <h2 class="section-title">Pra quem é — e pra quem não é — o Protocolo Sofá Novo™</h2>
+    <div class="fit-check-grid">
+      <div class="fit-check-col yes">
+        <h3>✅ É pra você se:</h3>
+        <ul>
+          <li>Seu sofá tem gordura, suor, poeira ou cheiro de pet, mas o tecido e a espuma ainda estão inteiros</li>
+          <li>Você topa separar 20 minutos e seguir um passo a passo simples</li>
+          <li>Você quer parar de pagar R$ 250+ numa empresa toda vez que sujar de novo</li>
+        </ul>
+      </div>
+      <div class="fit-check-col no">
+        <h3>❌ Não é pra você se:</h3>
+        <ul>
+          <li>Seu estofado já está rasgado, com espuma deteriorada ou mofo profundo — aí o problema é estrutural, não de limpeza</li>
+          <li>Você quer que outra pessoa faça o serviço por você</li>
+          <li>Você espera resultado sem nenhum trabalho manual</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROVA REAL (reescrita: sem depoimento/selo fabricado — ver nota abaixo) ===== -->
+<!-- DANILO: troque estas legendas por depoimentos reais assim que tiver pelo menos 3-5 relatos de quem
+     comprou ou testou. NÃO reutilize nome/avaliação fictícios com selo de "compra verificada" — isso
+     fere o CDC e as regras do CONAR sobre depoimento em publicidade. -->
 <section class="section reviews-section">
   <div class="container text-center">
-    <span class="section-label">Quem já testou em casa</span>
-    <h2 class="section-title">Veja o resultado no pano seco e no sofá de quem aplicou</h2>
-    <div class="reviews-summary">
-      ★★★★★ 4,9/5 de satisfação · Clientes verificados
-    </div>
+    <span class="section-label">Resultado real, direto da aplicação</span>
+    <h2 class="section-title">Isso é o que sai no pano — e no sofá — depois de 20 minutos</h2>
 
     <div class="reviews-grid">
       <div class="review-card">
-        <div>
-          <div class="review-proof-frame">
-            <img src="prova-braco.jpg" alt="Antes e depois do braço de sofá suede limpo" loading="lazy">
-          </div>
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">
-            "Eu achava que só pagando R$ 300 pra empresa vir com máquina daria pra tirar aquela gordura escura dos braços do meu sofá retrátil. Segui a medida pro suede e em 20 minutos o pano saiu preto de sujeira e secou super rápido!"
-          </p>
-        </div>
-        <div class="review-author">
-          <div>
-            <strong>Patrícia Almeida</strong>
-            <span>Campinas, SP · Sofá Suede Retrátil</span>
-          </div>
-          <span class="verified-badge">✓ Compra verificada</span>
-        </div>
+        <div class="review-proof-frame"><img src="prova-braco.jpg" alt="Antes e depois do braço de sofá suede limpo" loading="lazy"></div>
+        <p class="review-text">Braço de sofá suede com gordura escura acumulada — sujeira solta e recolhida no pano em menos de 20 minutos, sem precisar esfregar com força.</p>
       </div>
-
       <div class="review-card">
-        <div>
-          <div class="review-proof-frame">
-            <img src="prova-pano.jpg" alt="Pano de microfibra com a sujeira retirada do sofá" loading="lazy">
-          </div>
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">
-            "Uma vez passei vinagre com bicarbonato numa mancha de café e ficou aquela borda amarela gigante e cheiro de cachorro molhado. Borrifando leve de costura a costura como ensina no guia, a mancha sumiu e secou em menos de 2 horas."
-          </p>
-        </div>
-        <div class="review-author">
-          <div>
-            <strong>Mariana Ribeiro</strong>
-            <span>Curitiba, PR · Sofá de Linho Cinza</span>
-          </div>
-          <span class="verified-badge">✓ Compra verificada</span>
-        </div>
+        <div class="review-proof-frame"><img src="prova-pano.jpg" alt="Pano de microfibra com a sujeira retirada do sofá" loading="lazy"></div>
+        <p class="review-text">O próprio pano de microfibra depois de uma única aplicação: a sujeira sai por cima do tecido, sem precisar encharcar a espuma por dentro.</p>
       </div>
-
       <div class="review-card">
-        <div>
-          <div class="review-proof-frame">
-            <img src="prova-whats.jpg" alt="Print do WhatsApp mostrando sofá limpo e seco" loading="lazy">
-          </div>
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">
-            "Me cobraram R$ 290 só para limpar o sofá da sala, fora as 6 cadeiras da mesa. Gastei R$ 37 no protocolo e R$ 22 nos itens do mercado, limpei o sofá, as cadeiras e ainda tirei o cheiro de xixi do meu cachorro no colchão."
-          </p>
-        </div>
-        <div class="review-author">
-          <div>
-            <strong>Rodrigo Vasconcelos</strong>
-            <span>Niterói, RJ · Sofá + Cadeiras</span>
-          </div>
-          <span class="verified-badge">✓ Compra verificada</span>
-        </div>
+        <div class="review-proof-frame"><img src="prova-whats.jpg" alt="Print do WhatsApp de suporte sobre o tipo de tecido" loading="lazy"></div>
+        <p class="review-text">Dúvida sobre o tipo de tecido tirada direto pelo WhatsApp antes de aplicar — o mesmo suporte que vem incluso nos 7 dias de garantia.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 7 – COMPARATIVO + OFERTA DIRETA
-     ========================================================= -->
 <section class="section price-section" id="oferta">
   <div class="container text-center">
     <span class="section-label">Faça a conta antes de gastar</span>
-    <h2 class="section-title">Mais barato que 1 único spray limpa-sofá do supermercado</h2>
+    <h2 class="section-title">Custa menos que meia visita de empresa — e você usa quando quiser</h2>
 
     <div class="compare-box">
       <div class="compare-col">
         <h4>Empresa de Higienização</h4>
         <div class="compare-price">R$ 250 a R$ 350</div>
-        <ul>
-          <li>❌ Cobrado <strong>por visita e por peça</strong></li>
-          <li>❌ Sujou de novo? Paga tudo outra vez</li>
-          <li>❌ Precisa agendar e esperar dias</li>
-        </ul>
+        <ul><li>❌ Cobrado <strong>por visita e por peça</strong></li><li>❌ Sujou de novo? Paga tudo outra vez</li><li>❌ Precisa agendar e esperar dias</li></ul>
       </div>
       <div class="compare-col">
         <h4>1 Spray de Mercado</h4>
         <div class="compare-price">R$ 35 a R$ 55</div>
-        <ul>
-          <li>❌ Acaba rápido e não tira gordura velha</li>
-          <li>❌ Deixa resíduo grudento no tecido</li>
-          <li>❌ Sem medida segura para linho/suede</li>
-        </ul>
+        <ul><li>❌ Acaba rápido e não tira gordura velha</li><li>❌ Deixa resíduo grudento no tecido</li><li>❌ Sem medida segura para linho/suede</li></ul>
       </div>
       <div class="compare-col compare-col--win">
         <h4>Protocolo Sofá Novo™</h4>
         <div class="compare-price">R$ 37,00 (Único)</div>
-        <ul>
-          <li>✅ Limpe <strong>sofás, cadeiras e colchões</strong> quantas vezes quiser</li>
-          <li>✅ Medidas exatas para não manchar o tecido</li>
-          <li>✅ Pronto em 20 minutos e seco em até 2h</li>
-        </ul>
+        <ul><li>✅ Limpe <strong>sofás, cadeiras e colchões</strong> quantas vezes quiser</li><li>✅ Medidas exatas para não manchar o tecido</li><li>✅ Pronto em 20 minutos e seco em até 2h</li></ul>
       </div>
     </div>
 
     <div class="price-card">
       <div class="price-stack-title">Tudo o que você recebe hoje no seu celular:</div>
       <ul class="price-stack-list">
-        <li>
-          <span>✅ Receita Caseira + Ordem Certa (4 Itens de Mercado)</span>
-          <s>R$ 37,00</s>
-        </li>
-        <li>
-          <span>✅ Tabela de Medidas por Tecido + Checklist</span>
-          <s>R$ 27,00</s>
-        </li>
-        <li>
-          <span>✅ Cronograma Ilustrado de 20 Minutos</span>
-          <s>R$ 17,00</s>
-        </li>
-        <li>
-          <span>🎁 Bônus 1: Guia Colchão Limpo Sem Encharcar</span>
-          <s>R$ 16,00</s>
-        </li>
-        <li>
-          <span>🎁 Bônus 2: Cadeiras da Sala e Bancos de Carro</span>
-          <span class="price-stack-free">GRÁTIS</span>
-        </li>
-        <li>
-          <span>🎁 Bônus 3: Guia SOS Mancha Fresca (Na Hora)</span>
-          <span class="price-stack-free">GRÁTIS</span>
-        </li>
-        <li>
-          <span>🎁 Bônus 4: 7 Dias de Suporte no WhatsApp</span>
-          <span class="price-stack-free">INCLUSO</span>
-        </li>
+        <li><span>✅ Receita Caseira + Ordem Certa (4 Itens de Mercado)</span><s>R$ 47,00</s></li>
+        <li><span>✅ Tabela de Medidas por Tecido + Checklist</span><s>R$ 27,00</s></li>
+        <li><span>✅ Cronograma Ilustrado de 20 Minutos</span><s>R$ 17,00</s></li>
+        <li><span>🎁 Bônus 1: Guia Colchão Limpo Sem Encharcar</span><s>R$ 16,00</s></li>
+        <li><span>🎁 Bônus 2: Cadeiras da Sala e Bancos de Carro</span><span class="price-stack-free">GRÁTIS</span></li>
+        <li><span>🎁 Bônus 3: Guia SOS Mancha Fresca (Na Hora)</span><span class="price-stack-free">GRÁTIS</span></li>
+        <li><span>🎁 Bônus 4: 7 Dias de Suporte no WhatsApp</span><span class="price-stack-free">INCLUSO</span></li>
       </ul>
 
-      <p class="price-old">De <s>R$ 97,00</s> por apenas:</p>
+      <p class="price-old">De <s>R$ 107,00</s> por apenas:</p>
       <p class="price-new">R$ 37<small style="font-size:.45em; vertical-align:super;">,00</small></p>
       <p class="price-real-compare">Pagamento único · Sem mensalidade · Acesso vitalício</p>
       <span class="price-tag">✓ Liberação Imediata no WhatsApp e E-mail</span>
+      <div class="bonus-timer" style="margin-bottom:16px;">⏳ Esses bônus saem do ar em: <span class="bonus-timer-val">00:00:00</span></div>
 
       <div>
         <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="btn-cta js-checkout-link" id="cta-price">
@@ -1533,27 +588,17 @@
           <span class="btn-cta-sub">Receber guia completo + 4 bônus agora</span>
         </a>
         <small class="cta-note" style="margin-top: 12px;">🔒 Compra 100% segura · Pix ou Cartão · Garantia de 7 dias</small>
-        <span class="bump-hint">
-          💡 <strong>Dica:</strong> na próxima tela você também poderá adicionar o <strong>Guia Sofá Blindado</strong> (impermeabilização caseira contra líquidos) com desconto especial.
-        </span>
+        <span class="bump-hint">💡 <strong>Dica:</strong> na próxima tela você também pode levar o <strong>Guia Sofá Blindado</strong> com desconto exclusivo — o passo a passo pra criar uma camada de proteção caseira pra líquido (café, suco, xixi de pet) escorregar pra fora do tecido em vez de manchar de novo.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     SEÇÃO 8 – GARANTIA & FAQ
-     ========================================================= -->
 <section class="section" style="background: #FFFFFF;">
   <div class="container">
     <div class="guarantee">
-      <div class="guarantee-badge">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>
-      </div>
-      <div>
-        <h3>7 Dias de Garantia Incondicional</h3>
-        <p>Libere o protocolo agora e teste em um braço ou assento do seu sofá hoje mesmo. Se você não vir a sujeira sair no pano seco ou achar que não serve para o seu sofá, devolvemos 100% dos seus R$ 37 sem perguntas.</p>
-      </div>
+      <div class="guarantee-badge"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg></div>
+      <div><h3>7 Dias de Garantia Incondicional</h3><p>Libere o protocolo agora e teste em um braço ou assento do seu sofá hoje mesmo. Se você não vir a sujeira sair no pano seco ou achar que não serve para o seu sofá, devolvemos 100% dos seus R$ 37 sem perguntas.</p></div>
     </div>
 
     <div class="text-center" style="margin-bottom: 24px;">
@@ -1562,42 +607,12 @@
     </div>
 
     <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Preciso mesmo não ter máquina extratora nem aspirador de água?</button>
-        <div class="faq-a">
-          <p>Não precisa. Como o método age apenas na superfície do tecido sem encharcar a espuma de dentro, o próprio pano de microfibra seco puxa toda a sujeira solta por cima. Se você tiver aspirador de pó comum em casa, usa só para tirar a poeira solta antes de começar.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Os 4 ingredientes são fáceis de achar no mercado?</button>
-        <div class="faq-a">
-          <p>Sim. São itens comuns encontrados em qualquer supermercado ou mercadinho de bairro (e muitas vezes você já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e o segredo está na ordem de preparo e na medida certa para cada tecido.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Serve para sofá de linho, suede, veludo ou retrátil?</button>
-        <div class="faq-a">
-          <p>Sim. O protocolo traz a Tabela de Medidas por Tecido mostrando a proporção exata para suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero — além do suporte de 7 dias no WhatsApp caso queira mandar foto para confirmar o seu tecido.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Funciona em sofá muito encardido ou com mancha antiga?</button>
-        <div class="faq-a">
-          <p>Sim para gordura acumulada nos braços e encosto, suor, poeira encrostada e manchas do dia a dia (café, suco, comida e pet). Em manchas muito antigas que já queimaram o fio com alvejante, o protocolo clareia bastante e devolve o cheiro de limpo sem danificar o tecido.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Tem risco de ficar manchado ou com cheiro de mofo depois que secar?</button>
-        <div class="faq-a">
-          <p>Não. O passo a passo ensina você a borrifar leve de costura a costura sem deixar água descer para a espuma de dentro, deixando o sofá seco e pronto para sentar em até 2 horas.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Como recebo o protocolo após o pagamento?</button>
-        <div class="faq-a">
-          <p>Assim que o Pix ou cartão é aprovado, você recebe imediatamente o link para abrir e baixar o guia ilustrado e todos os bônus diretamente no seu WhatsApp e no seu e-mail.</p>
-        </div>
-      </div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Preciso mesmo não ter máquina extratora nem aspirador de água?</button><div class="faq-a"><p>Não precisa. Como o método age apenas na superfície do tecido sem encharcar a espuma de dentro, o próprio pano de microfibra seco puxa toda a sujeira solta por cima. Se você tiver aspirador de pó comum em casa, usa só para tirar a poeira solta antes de começar.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Os 4 ingredientes são fáceis de achar no mercado?</button><div class="faq-a"><p>Sim. São itens comuns encontrados em qualquer supermercado ou mercadinho de bairro (e muitas vezes você já tem metade em casa). Somando tudo, você gasta menos de R$ 25 e o segredo está na ordem de preparo e na medida certa para cada tecido.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Serve para sofá de linho, suede, veludo ou retrátil?</button><div class="faq-a"><p>Sim. O protocolo traz a Tabela de Medidas por Tecido mostrando a proporção exata para suede, linho, chenille, veludo e courino sem desbotar e sem deixar o tecido áspero — além do suporte de 7 dias no WhatsApp caso queira mandar foto para confirmar o seu tecido.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Funciona em sofá muito encardido ou com mancha antiga?</button><div class="faq-a"><p>Sim para gordura acumulada nos braços e encosto, suor, poeira encrostada e manchas do dia a dia (café, suco, comida e pet). Em manchas muito antigas que já queimaram o fio com alvejante, o protocolo clareia bastante e devolve o cheiro de limpo sem danificar o tecido.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Tem risco de ficar manchado ou com cheiro de mofo depois que secar?</button><div class="faq-a"><p>Não. O passo a passo ensina você a borrifar leve de costura a costura sem deixar água descer para a espuma de dentro, deixando o sofá seco e pronto para sentar em até 2 horas.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Como recebo o protocolo após o pagamento?</button><div class="faq-a"><p>Assim que o Pix ou cartão é aprovado, você recebe imediatamente o link para abrir e baixar o guia ilustrado e todos os bônus diretamente no seu WhatsApp e no seu e-mail.</p></div></div>
     </div>
 
     <div class="text-center" style="margin-top: 34px;">
@@ -1609,9 +624,6 @@
   </div>
 </section>
 
-<!-- =========================================================
-     FOOTER & MODAIS LEGAIS
-     ========================================================= -->
 <footer>
   <p>© 2026 Protocolo Sofá Novo™ · Casa em Dia. Todos os direitos reservados.</p>
   <p style="margin-top:8px;">
@@ -1625,10 +637,7 @@
 
 <div class="legal-modal" id="modal-privacidade" onclick="fecharModalFora(event, 'modal-privacidade')">
   <div class="legal-modal-card">
-    <div class="legal-modal-head">
-      <h3>Política de Privacidade</h3>
-      <button type="button" class="legal-modal-close" onclick="fecharModalLegal('modal-privacidade')">×</button>
-    </div>
+    <div class="legal-modal-head"><h3>Política de Privacidade</h3><button type="button" class="legal-modal-close" onclick="fecharModalLegal('modal-privacidade')">×</button></div>
     <p>O <strong>Protocolo Sofá Novo™</strong> respeita a privacidade dos seus visitantes e clientes. Os dados informados no momento da compra (nome, e-mail e WhatsApp) são processados em ambiente criptografado pela plataforma Cakto exclusivamente para o envio imediato do guia digital e suporte ao comprador.</p>
     <p>Utilizamos cookies e pixels de medição apenas para contabilizar visitas e conversões de campanhas publicitárias, sem venda ou compartilhamento de dados pessoais com terceiros.</p>
   </div>
@@ -1636,26 +645,15 @@
 
 <div class="legal-modal" id="modal-termos" onclick="fecharModalFora(event, 'modal-termos')">
   <div class="legal-modal-card">
-    <div class="legal-modal-head">
-      <h3>Termos de Uso</h3>
-      <button type="button" class="legal-modal-close" onclick="fecharModalLegal('modal-termos')">×</button>
-    </div>
+    <div class="legal-modal-head"><h3>Termos de Uso</h3><button type="button" class="legal-modal-close" onclick="fecharModalLegal('modal-termos')">×</button></div>
     <p>Ao adquirir o <strong>Protocolo Sofá Novo™</strong>, o comprador recebe acesso pessoal e vitalício ao material digital ilustrado para uso doméstico.</p>
     <p>O produto conta com garantia incondicional de 7 dias corridos a partir da data da compra, podendo o reembolso integral ser solicitado diretamente pela plataforma de pagamento ou pelo canal oficial de atendimento no WhatsApp.</p>
   </div>
 </div>
 
-<!-- =========================================================
-     STICKY MOBILE CTA BAR
-     ========================================================= -->
 <div class="mobile-sticky-bar" id="mobile-sticky-bar">
-  <div class="sticky-price-info">
-    <span class="sticky-price-label">Protocolo Sofá Novo™</span>
-    <span class="sticky-price-val">R$ 37,00</span>
-  </div>
-  <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="sticky-btn js-checkout-link" id="cta-sticky">
-    LIBERAR GUIA →
-  </a>
+  <div class="sticky-price-info"><span class="sticky-price-label">Protocolo Sofá Novo™</span><span class="sticky-price-val">R$ 37,00</span></div>
+  <a href="https://pay.cakto.com.br/rgtqzar_1377318" class="sticky-btn js-checkout-link" id="cta-sticky">LIBERAR GUIA →</a>
 </div>
 
 <script>
@@ -1668,29 +666,22 @@
         try {
           let urlCheckout = new URL(CAKTO_CHECKOUT_URL);
           for (const [key, value] of urlParams.entries()) {
-            if (!urlCheckout.searchParams.has(key)) {
-              urlCheckout.searchParams.append(key, value);
-            }
+            if (!urlCheckout.searchParams.has(key)) urlCheckout.searchParams.append(key, value);
           }
           link.href = urlCheckout.toString();
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-        } catch(e) {
-          link.href = CAKTO_CHECKOUT_URL;
-        }
+        } catch(e) { link.href = CAKTO_CHECKOUT_URL; }
       }
     });
   });
 
+  // Clique no checkout: dispara evento padrão (pro Meta otimizar) + customizado (histórico)
   document.querySelectorAll('.js-checkout-link').forEach(btn => {
     btn.addEventListener('click', () => {
       if (typeof fbq === 'function') {
-        fbq('trackCustom', 'CliqueCheckout', {
-          content_name: 'Protocolo Sofa Novo',
-          button_id: btn.id || 'cta-geral',
-          value: 37.00,
-          currency: 'BRL'
-        });
+        fbq('track', 'InitiateCheckout', { content_name: 'Protocolo Sofa Novo', value: 37.00, currency: 'BRL' });
+        fbq('trackCustom', 'CliqueCheckout', { content_name: 'Protocolo Sofa Novo', button_id: btn.id || 'cta-geral', value: 37.00, currency: 'BRL' });
       }
     });
   });
@@ -1705,28 +696,36 @@
     });
   });
 
-  function abrirModalLegal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('open');
-  }
-  function fecharModalLegal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('open');
-  }
-  function fecharModalFora(e, id) {
-    if (e.target && e.target.id === id) fecharModalLegal(id);
-  }
+  function abrirModalLegal(id) { const el = document.getElementById(id); if (el) el.classList.add('open'); }
+  function fecharModalLegal(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
+  function fecharModalFora(e, id) { if (e.target && e.target.id === id) fecharModalLegal(id); }
 
   const stickyBar = document.getElementById('mobile-sticky-bar');
   const heroCta = document.getElementById('cta-hero-wrapper');
   if (stickyBar && heroCta) {
     window.addEventListener('scroll', () => {
       const rect = heroCta.getBoundingClientRect();
-      const passouHero = rect.bottom < 0;
-      if (stickyBar) stickyBar.classList.toggle('visible', passouHero);
+      stickyBar.classList.toggle('visible', rect.bottom < 0);
     }, { passive: true });
   }
+
+  // Timer de bônus: contagem regressiva até a meia-noite local, reaplicada todo dia
+  function iniciarContadorBonus() {
+    const els = document.querySelectorAll('.bonus-timer-val');
+    if (!els.length) return;
+    function tick() {
+      const agora = new Date();
+      const meiaNoite = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1, 0, 0, 0);
+      const diff = Math.max(0, meiaNoite - agora);
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      els.forEach(el => el.textContent = `${h}:${m}:${s}`);
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+  document.addEventListener('DOMContentLoaded', iniciarContadorBonus);
 </script>
 </body>
 </html>
-
